@@ -14,14 +14,14 @@ steps:
       source: read
   - id: project
     title: Select station and temperature
-    operator: script_jsonl_project@1.0
+    operator: script_jsonl_project@1.1
     inputs:
       source: encode
     params:
       fields: [station_id, temperature]
   - id: replace
     title: Rename the station key in the text stream
-    operator: script_text_replace@1.0
+    operator: script_text_replace@1.1
     inputs:
       source: project
     params:
@@ -29,7 +29,7 @@ steps:
       replacement: '"station":'
   - id: number
     title: Number output lines
-    operator: script_line_number@1.0
+    operator: script_line_number@1.1
     inputs:
       source: replace
     params:

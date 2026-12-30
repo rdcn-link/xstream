@@ -8,7 +8,7 @@ libraryDependencies ++= Seq(
   "org.apache.arrow" % "arrow-memory-netty" % "18.3.0" % Provided,
   "com.fasterxml.jackson.core" % "jackson-databind" % "2.18.3" % Provided)
 Compile / mainClass := Some("example.ScalaIdentity")
-libraryDependencies += "io.github.rdcn-link" %% "xstream-operator-sdk" % "0.1.0-SNAPSHOT" % Provided
+libraryDependencies += "cn.conodata" %% "xstream-operator-sdk" % "0.1.0-SNAPSHOT" % Provided
 
 // Bundle SDK and its small public contracts; Arrow/Jackson stay in the runtime.
 Compile / packageBin / mappings ++= {

@@ -1,0 +1,17 @@
+name: Render tabular category counts as an SVG stacked bar chart.
+steps:
+- id: read
+  operator: item_source@1.0
+  inputs: {}
+  params:
+    uri: context:/galaxy/extended/draw_stacked_barplot.txt
+    view: bytes
+- id: process
+  operator: galaxy_draw_stacked_barplot@1.0
+  inputs:
+    source: read
+  params: {}
+- id: client_sink
+  operator: client_sink@1.0
+  inputs:
+    result: process

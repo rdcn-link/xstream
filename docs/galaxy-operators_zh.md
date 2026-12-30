@@ -2,7 +2,13 @@
 
 [English](galaxy-operators.md)
 
-示例仓库已公开发布 200 个不同的 Galaxy 算子，以下按主题列出 180 个扩展适配器。[目录核验](../examples/operators/galaxy/verification-public-catalog.json)记录确切的公开版本及已测试产物哈希。每个算子使用 Arrow bytes 输入（`source`，双输入适配器还有 `reference`）和 `result` bytes 输出，不要求文件系统路径或中间文件。流式接口不代表恒定内存：全流排序、反转采用有界缓冲，生物序列算子可能缓冲一条有界记录。规范化文本输出采用 LF；涉及排序时采用 JVM Unicode 字典顺序。
+公开仓库提供 500 个不同的 Galaxy 算子。其中 208 个为 Scala 算子，以下列出其中的 188 个扩展适配器。[目录核验](../examples/operators/galaxy/verification-public-catalog.json)记录确切的公开版本及已测试产物哈希。每个算子使用 Arrow bytes 输入（`source`，双输入适配器还有 `reference`）和 `result` bytes 输出，不要求文件系统路径或中间文件。流式接口不代表恒定内存：全流排序、反转采用有界缓冲，生物序列算子可能缓冲一条有界记录。规范化文本输出采用 LF；涉及排序时采用 JVM Unicode 字典顺序。
+
+## Python 算子
+
+另外 292 个算子使用 `python-arrow@2.0` 或已注册的 `galaxy-jq@1.0` 运行时。[使用和发布指南](../examples/operators/galaxy/portable/README_zh.md)列出各工具族的输入输出格式和范围，[公开目录核验](../examples/operators/galaxy/verification-portable-catalog.json)记录源码包、构建产物和示例 Job 的校验结果。
+
+## Scala 扩展算子
 
 | 算子 | 用途 | 支持范围 |
 | --- | --- | --- |
@@ -36,6 +42,21 @@
 | `galaxy_find_subsequences@1.0` | 查找核苷酸模体 | FASTA 输入，输出 BED6 左闭右开区间；支持 IUPAC 和双链，反链使用反向互补以修正上游只互补的问题。统一包含重叠命中；每序列比较预算为序列长度×模体长度 <=64000000，每链最多 100000 命中。 |
 | `galaxy_fasta_stats@1.0` | 汇总 scaffold、contig 与碱基统计 | 只输出统计 TSV，不另输出 gap BED。N 连续区段切分 contig，内部 N 段计为 gap；N50 使用 >= 阈值，修正上游严格大于的边界。最多 100000 条序列及 contig，单序列最多 8 MiB 字符；可指定 genome_size 计算 NG50。 |
 | `galaxy_motif_flank_counts@1.0` | 统计 indel 两侧含模体的窗口 | 输入为奇数个制表分隔窗口，中央须为 indel。模体配置为 sequence 或 name=sequence，按不区分大小写的 DNA 字面串匹配，不支持正则。按输入行、模体次序输出以保持流式；上游为模体优先次序。 |
+
+## 表格工具、JSON 与地图输出
+
+这一批 8 个算子使用包含当前 JVM Transform 契约的 `jvm-items@1.0` 构建。示例 Job 读取 bytes，并以 `client_sink@1.0` 结束。`upstream-extended-manifest.json` 记录上游包装器或实现及固定版本的源码哈希。
+
+| 算子 | 支持范围 |
+| --- | --- |
+| `galaxy_concatenate_text@1.0` | 将两路 UTF-8 文本按 source、reference 顺序拼接，行尾统一为 LF，每路输入最多 8 MiB。 |
+| `galaxy_filter_tabular@1.0` | 跳过开头的若干物理行，剔除以井号开头的注释，按顺序选列，可追加保留行的编号。 |
+| `galaxy_table_compute@1.0` | 对 TSV 的单列执行自然对数、常用对数、指数、向下取整、向上取整或平方根，结果保留六位小数。 |
+| `galaxy_summary_statistics@1.0` | 对 TSV 单列最多 100000 个观测值计算总和、均值、样本标准差和 R type-7 四分位数。 |
+| `galaxy_table_to_geojson@1.0` | 将 TSV 表格的 WGS 84 坐标转换为 GeoJSON 点要素集合，其他列保留为字符串属性。 |
+| `galaxy_jq_path@1.0` | 按 JSON Pointer 为每条 JSON 行提取对象字段或数组元素，路径缺失时输出 null。 |
+| `galaxy_interval_weighted_average@1.0` | 依据与第二路半开区间的重叠长度计算加权均值，附加到每条源数据行；无合格值重叠时输出 NA。 |
+| `galaxy_draw_stacked_barplot@1.0` | 生成 SVG 堆叠柱状图，每个指标一根柱，最多支持 24 项指标及 24 行类别数据。 |
 
 ## 开发、验证和运行
 
@@ -78,7 +99,7 @@ python3 examples/operators/galaxy/verify-extended-jobs.py
 python3 examples/operators/galaxy/audit-publication.py --url http://127.0.0.1:8820
 ```
 
-[公开目录核验](../examples/operators/galaxy/verification-public-catalog.json)检查 200 个不同名称、确切版本、完整端口及参数说明、使用示例、匿名可下载的源码与产物哈希、入口类及内嵌许可声明。已记录的核验还将每个产物与其通过的仓库构建测试报告进行匹配。[扩展 Job 验证](../examples/operators/galaxy/verification-extended-jobs.json)将 180 个扩展 Job 的输出与独立指定的测试期望逐项比较。[流水线验证](../examples/operators/galaxy/verification-extended-pipeline.json)覆盖与原有 FASTA 长度算子的组合。[安全测试报告](../examples/operators/galaxy/verification-safety.json)记录四组安全测试全部通过；`ExtendedSafetyCheck` 检查 2039 个用例，包括取消、I/O 异常、非法 UTF-8、行长度限制、上游标准测试及非法生物信息输入。管理员的可信度评分不能代替这些支持范围及资源限制。
+[公开目录核验](../examples/operators/galaxy/verification-public-catalog.json)检查 208 个不同名称、确切版本、完整端口及参数说明、使用示例、匿名可下载的源码与产物哈希、入口类及内嵌许可声明。已记录的核验还将每个产物与其通过的仓库构建测试报告进行匹配。[扩展 Job 验证](../examples/operators/galaxy/verification-extended-jobs.json)将 188 个扩展 Job 的输出与独立指定的测试期望逐项比较。[流水线验证](../examples/operators/galaxy/verification-extended-pipeline.json)覆盖与原有 FASTA 长度算子的组合。[安全测试报告](../examples/operators/galaxy/verification-safety.json)记录四组安全测试全部通过；`ExtendedSafetyCheck` 检查 2039 个用例，包括取消、I/O 异常、非法 UTF-8、行长度限制、上游标准测试及非法生物信息输入。管理员的可信度评分不能代替这些支持范围及资源限制。
 
 ## 坐标与发布格式算子
 
@@ -146,7 +167,7 @@ python3 examples/operators/galaxy/audit-publication.py --url http://127.0.0.1:88
 
 ### 验证与来源
 
-`extended-regressions.json` 包含上游黄金样例及非法输入回归。`upstream-golden-cases.json` 保存固定版本 seqtk 与 BEDTools 程序生成的参考结果；`upstream-dependencies-manifest.json` 除 Galaxy 包装器外，还记录实际 seqtk 与 Galaxy 序列工具实现的源码哈希及许可证。每个发布的 thin JAR 均由仓库构建，并在审批前通过真实分块 Arrow IPC 测试；发布审计将匿名下载与通过测试的产物哈希匹配。完整引擎 Job 报告覆盖 180 个扩展示例。
+`extended-regressions.json` 包含上游黄金样例及非法输入回归。`upstream-golden-cases.json` 保存固定版本 seqtk 与 BEDTools 程序生成的参考结果；`upstream-dependencies-manifest.json` 除 Galaxy 包装器外，还记录实际 seqtk 与 Galaxy 序列工具实现的源码哈希及许可证。每个发布的 thin JAR 均由仓库构建，并在审批前通过真实分块 Arrow IPC 测试；发布审计将匿名下载与通过测试的产物哈希匹配。完整引擎 Job 报告覆盖 188 个扩展示例。
 
 ```mermaid
 flowchart LR

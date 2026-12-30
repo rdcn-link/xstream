@@ -26,6 +26,7 @@ Choose the User guide to manage data, design and run Jobs. Choose the Developmen
 - [Whole-Job retry, timeout and Sink lifecycle](execution-policy.md)
 - [Execution units and fusion](operator-fusion.md)
 - [Embed the engine](xstream.md)
+- [Import as a JVM dependency](maven-dependencies.md)
 - [Execution history](execution-history.md)
 
 ## Development guide · Operators

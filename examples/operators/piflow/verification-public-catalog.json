@@ -1,0 +1,1901 @@
+{
+  "status": "passed",
+  "repository": "https://repo.conox.cn",
+  "pinned_revisions": [
+    "3b751243e8803ccb175b369a090f911ea1ecd474",
+    "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+    "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+    "777361c4e72b2c5457479683916b7c8e635289ff",
+    "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+    "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+    "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+    "f9bb5542e253fddea75a338a8dd476270f86ce59"
+  ],
+  "published_names": 125,
+  "upstream_inventory": 67,
+  "operators": [
+    {
+      "operator": "piflow_add_day_id@1.0",
+      "artifact_sha256": "8b308e8581c96435efba3990ebce2e44f5d2929696bbd5c666c21a60facc66b3",
+      "source_sha256": "85fb6b1be12a9d162e809ed66aa96f1b568b7382dce6e244f52056def06a1823",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_add_day_state@1.0",
+      "artifact_sha256": "a3f9272376f20e1eb9847b91b8c3939c5fd9b9637dc0f55a1ac1d3e39ac0e175",
+      "source_sha256": "6aa5594247808f2da19fde5b70c85fc50ed45bd7d504c7f5789196567c980b03",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_add_uuid_stop@1.0",
+      "artifact_sha256": "51ec81cd2b40dc5de4c755a756431ea73cb67c1c581f23fa9c40911aa898c3a5",
+      "source_sha256": "44269d4d55f76ac384d32171e2bc1947a62d21916b03fb00232e1ceeab1851a0",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_all_fields_clean_neo4j@1.0",
+      "artifact_sha256": "63a3baf24ef754840155d6a44b8614f6d39931903e8fbd1a6b6ac87a5e85d4af",
+      "source_sha256": "f2c070d42a6ae9e149eccf6d8cdc7a02ec1f1f75a15b72e4b0ef7829cbb7b9f3",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "f9bb5542e253fddea75a338a8dd476270f86ce59",
+        "operator": "piflow_all_fields_clean_neo4j",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/neo4j/AllFieldsCleanNeo4j.scala": "952b37263be4a3a0368a0774e2fbc62d85ecd0e1751ea68681bfc979ad3a7d05"
+        },
+        "version": "1.0",
+        "artifact_sha256": "63a3baf24ef754840155d6a44b8614f6d39931903e8fbd1a6b6ac87a5e85d4af",
+        "archive_sha256": "f2c070d42a6ae9e149eccf6d8cdc7a02ec1f1f75a15b72e4b0ef7829cbb7b9f3",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_average_temperature@1.0",
+      "artifact_sha256": "0d35ed5bf484b48762656391fd78775d1f47cff3f58c838c6bcf49bc86755a7e",
+      "source_sha256": "7408727ec5282e4951eeabc0b121614bc106ac571b47063da0164235af868ea8",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+        "operator": "piflow_average_temperature",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/stream/AverageTemperature.scala": "8f5de237b4538b63e8442698cddb561349cb23a4cf4b8fac9127a82872840711",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/SensorReading.scala": "f30f01cddcee1a0ec44e563c8a99dccbdae61906119d23b441934c82bd3a8ff3"
+        },
+        "version": "1.0",
+        "artifact_sha256": "0d35ed5bf484b48762656391fd78775d1f47cff3f58c838c6bcf49bc86755a7e",
+        "archive_sha256": "7408727ec5282e4951eeabc0b121614bc106ac571b47063da0164235af868ea8",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_batch_field_threshold_clean@1.0",
+      "artifact_sha256": "2cb3d5bace30f795dc3cb642f27df34476c9c59b7a0f2e3bc387a08ee0b2a88b",
+      "source_sha256": "74c7c08486b471eb01623ac922f4a1a6d8fb77451bd84f6a6d819f5c496096c8",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_bio_project_data@1.0",
+      "artifact_sha256": "44eb15ad6f20885e53113949d3806e18cca9344594c1cd08f5ab1da0ef320712",
+      "source_sha256": "0c3cd07f18c21e4d5b10d732d7e354c067450929218c2d791b5fc7c173f8cc16",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_bio_project_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/BioProjetData.scala": "471e18caf1a0a92e06e7f60e1c6fd5503adb0cdc8a6e43515475cb2919c69bff"
+        },
+        "version": "1.0",
+        "artifact_sha256": "44eb15ad6f20885e53113949d3806e18cca9344594c1cd08f5ab1da0ef320712",
+        "archive_sha256": "0c3cd07f18c21e4d5b10d732d7e354c067450929218c2d791b5fc7c173f8cc16",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_bio_sample@1.0",
+      "artifact_sha256": "2b8c7e04fd1cc995df2c8ed7156211cb9ba4b431fae14d96bdf198f1c3c5eac5",
+      "source_sha256": "a6be4c8d2e0f3d0210d792eed58b0fd21c5f938651100b3969a6606eae452ca3",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_bio_sample",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/BioSample.scala": "ea1f277c225bd8a2fc161bfeb1183e839b887197afee774744424703ebb30d4a"
+        },
+        "version": "1.0",
+        "artifact_sha256": "2b8c7e04fd1cc995df2c8ed7156211cb9ba4b431fae14d96bdf198f1c3c5eac5",
+        "archive_sha256": "a6be4c8d2e0f3d0210d792eed58b0fd21c5f938651100b3969a6606eae452ca3",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_bisecting_kmeans_prediction@1.1",
+      "artifact_sha256": "811bff922eeab3dbf5baa570b8a7e69b3c08ed3d4883e663d7ed9b30b1713db7",
+      "source_sha256": "07715ad66d23a434e3530c0fdea32737463cb6943674f719afbb4f1b1216fa0b",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_bisecting_kmeans_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/BisectingKMeansPrediction.scala": "63c44a448f98f41a6a9feb2d662f92b82e549285e0dbb52d853084220b97a183"
+        },
+        "version": "1.1",
+        "artifact_sha256": "811bff922eeab3dbf5baa570b8a7e69b3c08ed3d4883e663d7ed9b30b1713db7",
+        "archive_sha256": "07715ad66d23a434e3530c0fdea32737463cb6943674f719afbb4f1b1216fa0b",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_bisecting_kmeans_training@1.0",
+      "artifact_sha256": "6178cf68ac8d6de6dc1dd7cf070798544998b867547fee7155b3d4e1be5e9e5d",
+      "source_sha256": "2fc98bd73fc2dffb7dbdbea27475a3305dd682e9412135de9e9a0b39d89e540c",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_bisecting_kmeans_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/BisectingKMeansTraining.scala": "d05f7419650f40ab171005754ce98d0f6efde679ffac0fff0cb3bf03edb2c5b7"
+        },
+        "version": "1.0",
+        "artifact_sha256": "6178cf68ac8d6de6dc1dd7cf070798544998b867547fee7155b3d4e1be5e9e5d",
+        "archive_sha256": "2fc98bd73fc2dffb7dbdbea27475a3305dd682e9412135de9e9a0b39d89e540c",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_card_code_clean@1.0",
+      "artifact_sha256": "5d0030836c938abe0b3e2163aabba4f2746fdf295309acc1688199ae04d03846",
+      "source_sha256": "4bd7202d0c196b803509656fa23e0b107027bcc06d00cb34074f030012c67043",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "f9bb5542e253fddea75a338a8dd476270f86ce59",
+        "operator": "piflow_card_code_clean",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/clean/CardCodeClean.scala": "f7aeeb4403620ebf34a0a652f335813ac68656195c779cc141991fe4bfd85505",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/CleanUtil.scala": "889d609d87e1a9b88fcc9126a135894473ac4e072e6a13e7375d4942d276a94f"
+        },
+        "version": "1.0",
+        "artifact_sha256": "5d0030836c938abe0b3e2163aabba4f2746fdf295309acc1688199ae04d03846",
+        "archive_sha256": "4bd7202d0c196b803509656fa23e0b107027bcc06d00cb34074f030012c67043",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_column_check@1.0",
+      "artifact_sha256": "85859601d4e68eafd0310107268fe3faf1691d94dd27e2522ea5fe8148aa111a",
+      "source_sha256": "8a0b7d03053833d7cc1a08afde6b958432a2f8efc2e0d2f5571e513de032496f",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_complement_by_memcache@1.0",
+      "artifact_sha256": "b45cc2e3fa3ad4aff55b198b94efd23306a671eb962ff15e0a357780bf70dbeb",
+      "source_sha256": "3c9b891c73c9257a005a10b2ad47d9195d292f968fdbad50ac4fd81a331b69c0",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_complement_by_memcache",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/memcached/ComplementByMemcache.scala": "43c3e2aacf48112602831f624e1e2a47a8db9b79ab1b388a00ac2564f38311f6"
+        },
+        "version": "1.0",
+        "artifact_sha256": "b45cc2e3fa3ad4aff55b198b94efd23306a671eb962ff15e0a357780bf70dbeb",
+        "archive_sha256": "3c9b891c73c9257a005a10b2ad47d9195d292f968fdbad50ac4fd81a331b69c0",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_consistency_check@1.0",
+      "artifact_sha256": "22e2bf16a218fa1f844868f40fab5186cbd0e8a77c686c4e776471c80c8a3290",
+      "source_sha256": "00c3855eb756ddb0974d36345a7a3ef31cddb809e8bf7a1a92344a6b44f05f29",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_convert_schema@1.0",
+      "artifact_sha256": "e8af637cac03ca72fc308682cbbe1bc66bfe1e86aa7d72c725041d5fd5738e47",
+      "source_sha256": "868103cc6fba99051011832f81597e3f02d2961947875b6eae5c15ddcb8b44fd",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_convert_schema_type@1.0",
+      "artifact_sha256": "0645cc89e1b83b334a723475f23cdf50e5ad89c29c3f59f3429605a3299c5e43",
+      "source_sha256": "370fbeadeb2046b9f0d00b4628b8e50216b5f482e94bc21609dc3ad15a4866ea",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "3b751243e8803ccb175b369a090f911ea1ecd474",
+        "operator": "piflow_convert_schema_type",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/common/ConvertSchemaType.scala": "011dcc934448002dd15c0d5ef0dda460e92b712f04c9179b1ce6c7d3745cb73e"
+        },
+        "version": "1.0",
+        "artifact_sha256": "0645cc89e1b83b334a723475f23cdf50e5ad89c29c3f59f3429605a3299c5e43",
+        "archive_sha256": "370fbeadeb2046b9f0d00b4628b8e50216b5f482e94bc21609dc3ad15a4866ea",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_csv_parser@2.0",
+      "artifact_sha256": "841d71c1ee255f9a28ee26e92c914697d049a22517337fab5ed2839ea8dad19c",
+      "source_sha256": "4d3da596efe5ab6e78aaa6975be35e105397b1793de1d1d7533003e944e20694",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_csv_save@2.0",
+      "artifact_sha256": "990d828554b4e178f3427ab2f2ba30cf5c7e189487fad0c56846baefb0a2b231",
+      "source_sha256": "ddef9e61a3b88f59e5ee6a40b71a7e47c63af1664e23e70b74d19920d4a9d77f",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_csv_string_parser@1.0",
+      "artifact_sha256": "14fa74a154d6db4ddc19db4726be6820244ce8193b85525d5b591d040cd226a1",
+      "source_sha256": "36ff61904a1215798cc6c8b507de0b54fb6a24181329f0572ba0819c0a0ce8a8",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_current_and_post_value_interpolation@1.0",
+      "artifact_sha256": "5bd7d5504612207895f11db5aba7c1c4162907509504280ed239e3805d8492b6",
+      "source_sha256": "c7b525a6a89d592feaeaa9e9223e1c0a5c949a82e76d62dc5969d29f6b045e74",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_custom_view@1.0",
+      "artifact_sha256": "6ef9e98871a7fb0852aeb6057b29e2c656572fe77efcc13bce47571f1ae44e80",
+      "source_sha256": "e3d99bad36ecb9ceeb871ad1fee9acb9da0c052a760d603eef51fea653b880a0",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_data_sort@1.0",
+      "artifact_sha256": "291d7277e9bd5ebd0eb08a889572a6d8125fec0fe0108598fbf229874d3e706b",
+      "source_sha256": "6dcdeb3243d971f011a633f6deeefc5a42006a6921f98b247c4383169b8b5dcf",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+        "operator": "piflow_data_sort",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/common/DataSort.scala": "50d95aaa1b3b44efe6ef88e65f51afd0eda97754165db46f85d1077f7d8ace70"
+        },
+        "version": "1.0",
+        "artifact_sha256": "291d7277e9bd5ebd0eb08a889572a6d8125fec0fe0108598fbf229874d3e706b",
+        "archive_sha256": "6dcdeb3243d971f011a633f6deeefc5a42006a6921f98b247c4383169b8b5dcf",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_dataframe_row_parser@1.0",
+      "artifact_sha256": "f0a2fda4915692859217f23f62a2e883affa6b180cf38edca1f8e13fc6498412",
+      "source_sha256": "d8da33d7a0fd087c613db2d4ccd6b86d7653238c251d5a18b061e4b82fe3a4d7",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+        "operator": "piflow_dataframe_row_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/script/DataFrameRowParser.scala": "8a6245b141e36689a753d99410aad3be83652135711463afc35a2bc3229dfe6e"
+        },
+        "version": "1.0",
+        "artifact_sha256": "f0a2fda4915692859217f23f62a2e883affa6b180cf38edca1f8e13fc6498412",
+        "archive_sha256": "d8da33d7a0fd087c613db2d4ccd6b86d7653238c251d5a18b061e4b82fe3a4d7",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_decision_tree_prediction@1.1",
+      "artifact_sha256": "2a1660d869ce289995621688f96cce7e5dd102fdc967ccb2667c39794ee69147",
+      "source_sha256": "6b907e7a961c9704d8bd0b2873aa35fde54f0306288b58609acfee33317c49c5",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_decision_tree_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/DecisionTreePrediction.scala": "2c438dd292c865a6cb51d90af0830b9521b5a318910c2fa414ea0f04232e0bcc"
+        },
+        "version": "1.1",
+        "artifact_sha256": "2a1660d869ce289995621688f96cce7e5dd102fdc967ccb2667c39794ee69147",
+        "archive_sha256": "6b907e7a961c9704d8bd0b2873aa35fde54f0306288b58609acfee33317c49c5",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_decision_tree_training@1.0",
+      "artifact_sha256": "e49b871688f6616530a18f9a2b3ab177e5a7ed773a6b118c5ea8c2ebbfb1373b",
+      "source_sha256": "8a3cc77b8c35cb206a1c88d98246f58703677d48c18a13ed3f301e3f6642620a",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_decision_tree_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/DecisionTreeTraining.scala": "56b5bf89df116afb2fc95537f3f7a51e926d0486d3a748d36c04c12ed2708df6"
+        },
+        "version": "1.0",
+        "artifact_sha256": "e49b871688f6616530a18f9a2b3ab177e5a7ed773a6b118c5ea8c2ebbfb1373b",
+        "archive_sha256": "8a3cc77b8c35cb206a1c88d98246f58703677d48c18a13ed3f301e3f6642620a",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_decompress_gzip@1.0",
+      "artifact_sha256": "92715953ef23cae0405c425ed6235a9428c26b88a643a601daf3b600d951250e",
+      "source_sha256": "ac297f981cdfd2a0e284949c27ab15e302667451b5a3c5a23f6d1869f3fb1aff",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_decompress_gzip",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/hdfs/UnzipFilesOnHDFS.scala": "a2a58919fc85402b1787da675dfc393d2f1926e4143a35366d5886f75f297109"
+        },
+        "version": "1.0",
+        "artifact_sha256": "92715953ef23cae0405c425ed6235a9428c26b88a643a601daf3b600d951250e",
+        "archive_sha256": "ac297f981cdfd2a0e284949c27ab15e302667451b5a3c5a23f6d1869f3fb1aff",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_discretization@1.0",
+      "artifact_sha256": "4ede36d7b9ded08da84f8293cbd8b0d8a5846ed03c57055196d401660007a49b",
+      "source_sha256": "539fc28e01e5d406def88ff86ef60ba332ee1ecb77dca2528464e5052aeb16d8",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_discretization",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/normalization/Discretization.scala": "fe2d5ca9bf6eefb1715daad19aad79d5c636c4a29f9b1f96b049839c9fee115a"
+        },
+        "version": "1.0",
+        "artifact_sha256": "4ede36d7b9ded08da84f8293cbd8b0d8a5846ed03c57055196d401660007a49b",
+        "archive_sha256": "539fc28e01e5d406def88ff86ef60ba332ee1ecb77dca2528464e5052aeb16d8",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_distinct@1.0",
+      "artifact_sha256": "c4c16ae75b27f9709bbb61559059ed267bc2fb15b850ed96a2f0c8875107a034",
+      "source_sha256": "7fd0bbc2e783aef5395d3b44ea43deedafa9663cc75cb18e2e7cf51cbefa7f66",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_docx_parser@1.0",
+      "artifact_sha256": "fc8104e1e563082c75a8dd9e6807b8ca0137231b326afe408ec72b520e4d82f7",
+      "source_sha256": "0c1f0fd1c3db277152810b76c00887492b6fe6edbcc5083bb5501db583304452",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_docx_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/DocxParser.scala": "afbd8391fc5908e81a472d8ec84925bb4140a73878a46f49cbf85e238e792c24"
+        },
+        "version": "1.0",
+        "artifact_sha256": "fc8104e1e563082c75a8dd9e6807b8ca0137231b326afe408ec72b520e4d82f7",
+        "archive_sha256": "0c1f0fd1c3db277152810b76c00887492b6fe6edbcc5083bb5501db583304452",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_dr_coordinate_rotation@1.0",
+      "artifact_sha256": "6cc069ad784db10d1c260060c5c4fa96a3c9d7c5fe1867dfda5c7044460e91a7",
+      "source_sha256": "1eed129561b40b1c3b4b59d3f2a88229c8643ee6b3c897f34b99dced3035887f",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_drop_field@1.0",
+      "artifact_sha256": "97f77c103bfb6d911218e9c6a66af40ea0279fc3d53fc2a3ce3021f541700137",
+      "source_sha256": "671d8427a911e88d816d69ba8e062ea90d5615b78b475b731a79d91a19a6ba0d",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_email_clean@1.0",
+      "artifact_sha256": "319c44438557a7fcbaf6f85e4cb825f845dc81bfc61867a4e7bd904f495ba840",
+      "source_sha256": "c19c24e117b407f51b02e0fb564cdd4f709c77415ab962dfc86c849788090827",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_email_clean",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/EmailClean.scala": "276576a86f1e4b180c51e2029b362e452cf6267d68f206faf852b2c9c362cf8d",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/CleanUtil.scala": "889d609d87e1a9b88fcc9126a135894473ac4e072e6a13e7375d4942d276a94f"
+        },
+        "version": "1.0",
+        "artifact_sha256": "319c44438557a7fcbaf6f85e4cb825f845dc81bfc61867a4e7bd904f495ba840",
+        "archive_sha256": "c19c24e117b407f51b02e0fb564cdd4f709c77415ab962dfc86c849788090827",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_embl_data@1.0",
+      "artifact_sha256": "ee274a069e90b684573a0295be496dcf9b3c365cca07bcd3fbbc7b46750542de",
+      "source_sha256": "393f3e8e182220f1e409fa0ac0a98ae006d670ec281cc8ae762ae8310f16c67f",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_embl_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/EmblData.scala": "46b52ed4ae076b2477b0ab071f77b3695725ca4b82880056d40a56bef046a460",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/util/Process.java": "434f727b288d4eda71cb430aa2ad360ecdb5d62fff6ad9ab1d8a508aa6e5f5fa"
+        },
+        "version": "1.0",
+        "artifact_sha256": "ee274a069e90b684573a0295be496dcf9b3c365cca07bcd3fbbc7b46750542de",
+        "archive_sha256": "393f3e8e182220f1e409fa0ac0a98ae006d670ec281cc8ae762ae8310f16c67f",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_ensembl@1.0",
+      "artifact_sha256": "3210bb49740ee8b0dc09f8e239f0c2adeab22e09ca6436e8d679a143a441798c",
+      "source_sha256": "0f4dd4aebb7cc71d82dc66209ba21c23430c91279a7f99d86b7d3b479ebbf78c",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_ensembl",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/Ensembl.scala": "e6ab730714df55585c1e12a31063e934d54e4cd8baa434404aa04aef6c3a597c",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/util/ParserGff3Data.scala": "bf76bd12092bef064fc9611b1bcd568eea7fb0f884e64f493aa260b8e9a0ff09"
+        },
+        "version": "1.0",
+        "artifact_sha256": "3210bb49740ee8b0dc09f8e239f0c2adeab22e09ca6436e8d679a143a441798c",
+        "archive_sha256": "0f4dd4aebb7cc71d82dc66209ba21c23430c91279a7f99d86b7d3b479ebbf78c",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_evaluate_json_path@1.0",
+      "artifact_sha256": "018d7cac66bbd8bf177566bebd9ddf01782abb59c7e4b90c844e2684b8918148",
+      "source_sha256": "1a1e184059f4b9b51c2d871b63e3b164f3b08c2f00a33b6be9779378586d25e2",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_evaluate_json_path",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/json/EvaluateJsonPath.scala": "61fc2a160237f5285f66f7e781b80c018901ff5bbd1a0cdce40ae0ac9d1b8a6f"
+        },
+        "version": "1.0",
+        "artifact_sha256": "018d7cac66bbd8bf177566bebd9ddf01782abb59c7e4b90c844e2684b8918148",
+        "archive_sha256": "1a1e184059f4b9b51c2d871b63e3b164f3b08c2f00a33b6be9779378586d25e2",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_excel_parser@1.0",
+      "artifact_sha256": "9afd776776618286c1bbbaeee07ecb65249643bcce31bee8d8e63c85d4fd2196",
+      "source_sha256": "150cf5455ff5097dffde8eae22012fe4fe222ea05a90123af65f85af206fb957",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_excel_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/excel/ExcelParser.scala": "ca6782544bf51d7d2157ef3e295d8b00529fed6c8e291c70346b4645efcc2307",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/ExcelToJson.java": "dac7277cc22226b5116a3f8d0ab9ceadde50d7b4d2a803bf595c8e2ec03c4236"
+        },
+        "version": "1.0",
+        "artifact_sha256": "9afd776776618286c1bbbaeee07ecb65249643bcce31bee8d8e63c85d4fd2196",
+        "archive_sha256": "150cf5455ff5097dffde8eae22012fe4fe222ea05a90123af65f85af206fb957",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_excel_read@1.0.1",
+      "artifact_sha256": "0c5d07ac929c47aa083bbf6311001365f3c11356ea163f6168630838db133931",
+      "source_sha256": "3607b31e9cda83974cb171f56193eab833ea339838e4bd5b83a650cb110e87c3",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_excel_write@1.0",
+      "artifact_sha256": "b1cb6420e6fc16b2108314785093654c33f1b3b092fc68bee06a57e488393b54",
+      "source_sha256": "1cbe58f732e1c4bf857f9e6a08ba3e3f36da654c95116b33652f3727d318a51c",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_excel_write_multiple_sheets@1.0",
+      "artifact_sha256": "73e5b1567200295a5938d53b127c1affd0752e7c68120d10e278d9d0c62b0589",
+      "source_sha256": "7bf7b1672ff23b37fe03351c0946ce8c9d9eabe0efcdb4ffd8dedbb68fa81f79",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_excel_write_multiple_sheets",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/excel/ExcelWriteMultipleSheets.scala": "d15536ed9486db236c2ab904a9df8d31b3a141c547fb28215aaaed61d12806a8"
+        },
+        "version": "1.0",
+        "artifact_sha256": "73e5b1567200295a5938d53b127c1affd0752e7c68120d10e278d9d0c62b0589",
+        "archive_sha256": "7bf7b1672ff23b37fe03351c0946ce8c9d9eabe0efcdb4ffd8dedbb68fa81f79",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_excel_write_sort@1.0",
+      "artifact_sha256": "0b6565aadaafe459b1d363957ca65462e6fc3a27bf2f42fc81ad724c4de34a0d",
+      "source_sha256": "f8a68a5fbcb1e45968786748a92a8bfce58437ab7e9c002aa585cd021efea84c",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+        "operator": "piflow_excel_write_sort",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/excel/ExcelWriteSort.scala": "3cf8373b2c63bfb62d361ed6f28ef19051822472e4359eee727cde7e062fa8d7"
+        },
+        "version": "1.0",
+        "artifact_sha256": "0b6565aadaafe459b1d363957ca65462e6fc3a27bf2f42fc81ad724c4de34a0d",
+        "archive_sha256": "f8a68a5fbcb1e45968786748a92a8bfce58437ab7e9c002aa585cd021efea84c",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_execute_sql_stop@2.0",
+      "artifact_sha256": "09d8e07835633d42259af6fabb4ced69aabc65180bec5a02aa34bb278d41e6d1",
+      "source_sha256": "1d4417dceebd6e57671376f314aa7b69051173a826f3f8013aa77c016ee39676",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_field_type_conversion@1.0",
+      "artifact_sha256": "e3ddd9928ecadc611b7d2724de882d9d57e39a5bdb815cb83c7e4c77c610be4f",
+      "source_sha256": "2ed60244b5e0203525d5533d552ddf62697879cc1a84e11d3ca9da8109a683c4",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+        "operator": "piflow_field_type_conversion",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/common/FieldTypeConversion.scala": "3a367bad93a5227fe43231cf8d81e34d8b9b2cab9bd5539e7c97c19601339d78"
+        },
+        "version": "1.0",
+        "artifact_sha256": "e3ddd9928ecadc611b7d2724de882d9d57e39a5bdb815cb83c7e4c77c610be4f",
+        "archive_sha256": "2ed60244b5e0203525d5533d552ddf62697879cc1a84e11d3ca9da8109a683c4",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_filter@2.0",
+      "artifact_sha256": "c8039cc7bf98d81ce0e60ca5c1e88a5fa9e0b6db07f97d86615f6d423e86a674",
+      "source_sha256": "1d4417dceebd6e57671376f314aa7b69051173a826f3f8013aa77c016ee39676",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_flatten_xml_parser@1.0",
+      "artifact_sha256": "d6540b0546db576740747c3d676f43207d6e5b21551a6d1a7b09a1d1372aa750",
+      "source_sha256": "5ad44d1638fcc3356a64560152c70809371d8d98a02d4742989a711f086c4392",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_flatten_xml_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/FlattenXmlParser.scala": "0b5115a605154735f3fbc66922e0b6a5dba8a4ff605565adc9dfbf885d8bd5dd"
+        },
+        "version": "1.0",
+        "artifact_sha256": "d6540b0546db576740747c3d676f43207d6e5b21551a6d1a7b09a1d1372aa750",
+        "archive_sha256": "5ad44d1638fcc3356a64560152c70809371d8d98a02d4742989a711f086c4392",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_folder_csv_parser@1.0",
+      "artifact_sha256": "bcf3480ad58a8fd6b03bb5a996e4984eb31d92d90ed1d5a1e663bc4a492f569d",
+      "source_sha256": "0e2b5bd519bd368cdf6e77e3ec6c7f1154ed388d8b13ddfac05491b95161923d",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_folder_csv_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/csv/FolderCsvParser.scala": "4fd582497e45fef34e779d125fa465fd55c071c0c59584f622ddbff111efcfc7"
+        },
+        "version": "1.0",
+        "artifact_sha256": "bcf3480ad58a8fd6b03bb5a996e4984eb31d92d90ed1d5a1e663bc4a492f569d",
+        "archive_sha256": "0e2b5bd519bd368cdf6e77e3ec6c7f1154ed388d8b13ddfac05491b95161923d",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_folder_json_parser@1.0",
+      "artifact_sha256": "b8f3031cc2de9d8779d573c4d49a2e72cdf30469d6edeca7359176760882e939",
+      "source_sha256": "a271b902b985eafb4282b7228024d25ffd258ff16164d37fcbe83af984e92907",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_folder_json_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/json/FolderJsonParser.scala": "ec12bd13cf8926d116bad11cc2eb901ac1c519aedd805a304ae8647e93e2f601"
+        },
+        "version": "1.0",
+        "artifact_sha256": "b8f3031cc2de9d8779d573c4d49a2e72cdf30469d6edeca7359176760882e939",
+        "archive_sha256": "a271b902b985eafb4282b7228024d25ffd258ff16164d37fcbe83af984e92907",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_fork@1.0",
+      "artifact_sha256": "f4c9d0529e13a73fce975b63b47f97da27c133dea8cc032bd5c0cd7844875d97",
+      "source_sha256": "e6bb8322cb75d9ecfe179104e520fdda89d0a3bf472fa471a84d20b5c5f5a5aa",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_front_and_back_values_are_valid@1.0",
+      "artifact_sha256": "6625f7c6e2868319617c9703400beeac4e401219eacdbff41aff05842902d741",
+      "source_sha256": "ae5dd63718522a87d554eb435f41ce4448d2ee5f80c930884d65de0ba80274b1",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_gaussian_mixture_prediction@1.1",
+      "artifact_sha256": "03bc3e3d19a4a16a12a3671db9fb207ce739ee7533a78b042d149fbefa8e7f3c",
+      "source_sha256": "f22a7a9808267c22b5fb0e68ccdbb572dfa6c2cc35ab1274e323c43adee12af4",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_gaussian_mixture_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/GaussianMixturePrediction.scala": "55d25c0bd88e0f7fccaeedfcdb66ceb3dbf2e16d9c5195ea5081c677bb46e6c9"
+        },
+        "version": "1.1",
+        "artifact_sha256": "03bc3e3d19a4a16a12a3671db9fb207ce739ee7533a78b042d149fbefa8e7f3c",
+        "archive_sha256": "f22a7a9808267c22b5fb0e68ccdbb572dfa6c2cc35ab1274e323c43adee12af4",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_gaussian_mixture_training@1.0",
+      "artifact_sha256": "52adbda829b39c692176a86b2d0917c9ba8445aca89ce86ffbe197fc95657fc3",
+      "source_sha256": "3510f4c4d1a2b6dcea177ff8f8971cf68a0b8b46afc45822d690c8443e164aec",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_gaussian_mixture_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/GaussianMixtureTraining.scala": "5df88ba964d13f95c004e88be6e71047b16e4424b9bfd6d33fc7c5b7bbf50eb3"
+        },
+        "version": "1.0",
+        "artifact_sha256": "52adbda829b39c692176a86b2d0917c9ba8445aca89ce86ffbe197fc95657fc3",
+        "archive_sha256": "3510f4c4d1a2b6dcea177ff8f8971cf68a0b8b46afc45822d690c8443e164aec",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_gbt_prediction@1.1",
+      "artifact_sha256": "6c22c0a64f820bb8f26933b0cda3c64bffd3cd61b0c716ba8fa1acafa9f74ec9",
+      "source_sha256": "39dfe4b34d956da7af51a1d4bc61df2887720f52fc398d6f1796c81352c8785b",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_gbt_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/GBTPrediction.scala": "96c5a02e5b66281eb3078f9e0bbe10a5806646b1701495456548bd9ac67aac6a"
+        },
+        "version": "1.1",
+        "artifact_sha256": "6c22c0a64f820bb8f26933b0cda3c64bffd3cd61b0c716ba8fa1acafa9f74ec9",
+        "archive_sha256": "39dfe4b34d956da7af51a1d4bc61df2887720f52fc398d6f1796c81352c8785b",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_gbt_training@1.0",
+      "artifact_sha256": "7effa50e7e22d68008292f3ea0ad9cec79ca24162cb76a2c091c1732a382c7ba",
+      "source_sha256": "b71f1bf7b231c89057086e3330ec12781ec36cdfcd513df3837bd522506171ee",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_gbt_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/GBTTraining.scala": "3581a19331be0daeb21f88f4e08833207fea73b976db9802eed41720d77cc9e5"
+        },
+        "version": "1.0",
+        "artifact_sha256": "7effa50e7e22d68008292f3ea0ad9cec79ca24162cb76a2c091c1732a382c7ba",
+        "archive_sha256": "b71f1bf7b231c89057086e3330ec12781ec36cdfcd513df3837bd522506171ee",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_genbank_data@1.0",
+      "artifact_sha256": "22a0711bfa761c3d90ed06fcf761555a06b66346474046c8d16a2196d36caab8",
+      "source_sha256": "f9c50ee03529e9dc28779bf4cc8963b53d597c1c2a5f901c643111e0ceb6ffa0",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_genbank_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/GenBankData.scala": "9719f3f230bd5f40cf82271e3d7fc2acafe6805a32428735b69a07c6842c3d95",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/util/Process.java": "434f727b288d4eda71cb430aa2ad360ecdb5d62fff6ad9ab1d8a508aa6e5f5fa"
+        },
+        "version": "1.0",
+        "artifact_sha256": "22a0711bfa761c3d90ed06fcf761555a06b66346474046c8d16a2196d36caab8",
+        "archive_sha256": "f9c50ee03529e9dc28779bf4cc8963b53d597c1c2a5f901c643111e0ceb6ffa0",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_gene@1.0",
+      "artifact_sha256": "af52acf9fa07dd6edfe167d04ff6bf773854ac3cd9a5238086402c0ab4915eb4",
+      "source_sha256": "87022a86790a5d7050e0daef2eebf8a4cde8ebe1bce3528805ed7d79066222b3",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_gene",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/Gene.scala": "cc9456153cc293e238999667fa025f4afcda912bdfe65952d16376fc85175e20"
+        },
+        "version": "1.0",
+        "artifact_sha256": "af52acf9fa07dd6edfe167d04ff6bf773854ac3cd9a5238086402c0ab4915eb4",
+        "archive_sha256": "87022a86790a5d7050e0daef2eebf8a4cde8ebe1bce3528805ed7d79066222b3",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_go_data@1.0",
+      "artifact_sha256": "42b80b1dbca76cff4f45815e4e243f291f0df0dc71df6f9361ecd569d83c23d8",
+      "source_sha256": "4cee19147cf98cb3a0c043fd6c0059edbeabecbc0a2de6b41ec20d617dd75664",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_go_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/GoData.scala": "95a080f494ef1aa47e37bc7db65f07da1fc964b02b6ac57704415cf18e7d601d"
+        },
+        "version": "1.0",
+        "artifact_sha256": "42b80b1dbca76cff4f45815e4e243f291f0df0dc71df6f9361ecd569d83c23d8",
+        "archive_sha256": "4cee19147cf98cb3a0c043fd6c0059edbeabecbc0a2de6b41ec20d617dd75664",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_histogram@1.0",
+      "artifact_sha256": "55643ac595cdce52f8a9903e14fab36c0b5bb5340e3e0b9a66e81a04b673fa99",
+      "source_sha256": "c7982e37e2fc74902fc6462f764f28c979b771a9a274d47c7bd88786817a80e7",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_html_parser@1.0",
+      "artifact_sha256": "83efe6fe06e1828b3dd82ce106cbeda7fa9620ed7d785a1e34db73829a76bed4",
+      "source_sha256": "f5499d6c7a9091c38726faeb4d5a7cedc96a606b386a6388a00306626045d64d",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_html_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/HtmlParser.scala": "8bd7bb561e42f952580432c5d7c46d079fa7eb1e5ff48fbd68a40288ef72e9c1"
+        },
+        "version": "1.0",
+        "artifact_sha256": "83efe6fe06e1828b3dd82ce106cbeda7fa9620ed7d785a1e34db73829a76bed4",
+        "archive_sha256": "f5499d6c7a9091c38726faeb4d5a7cedc96a606b386a6388a00306626045d64d",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_identity_number_clean@1.0",
+      "artifact_sha256": "6a6811039947db40ab515ad49548c1f50445ce4af73a8de0df9a9e92c9a4a8a9",
+      "source_sha256": "2313e97153c70db988ad968d224f60ca24c17144b1af5e62d3b9a590b597e7f7",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_identity_number_clean",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/IdentityNumberClean.scala": "7228e200c21d40591d95b6eb4ca288481758122ad88dd2215cfe42bc92b23a4a",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/CleanUtil.scala": "889d609d87e1a9b88fcc9126a135894473ac4e072e6a13e7375d4942d276a94f"
+        },
+        "version": "1.0",
+        "artifact_sha256": "6a6811039947db40ab515ad49548c1f50445ce4af73a8de0df9a9e92c9a4a8a9",
+        "archive_sha256": "2313e97153c70db988ad968d224f60ca24c17144b1af5e62d3b9a590b597e7f7",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_interpro_data@1.0",
+      "artifact_sha256": "8e6c3b28203056ef3e0c26ca4ce0cf6b62208d45a52a91d11432c8083e7df306",
+      "source_sha256": "7ca990255a543a0700b7124ede1d4c64b42ebb71f931606e5b8acffac1ab6570",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_interpro_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/InterproData.scala": "2bca42afc9e69f02e5eab467e501d1d7b261104b48279c54e4fa11c63daf4575"
+        },
+        "version": "1.0",
+        "artifact_sha256": "8e6c3b28203056ef3e0c26ca4ce0cf6b62208d45a52a91d11432c8083e7df306",
+        "archive_sha256": "7ca990255a543a0700b7124ede1d4c64b42ebb71f931606e5b8acffac1ab6570",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_join@2.0",
+      "artifact_sha256": "9536e3a8c47a93fc65d4046072c2818f436915ce0183f338a757ccf5400a92e5",
+      "source_sha256": "ad1c265d1b37a53effab956925f3c9c69325a29327bb04225b0e8fb0a16b3cf7",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_json_parser@1.0",
+      "artifact_sha256": "d0206155b8dd140ce992966d47ba5f2132cc9c6b9bb2fc6b462de64d651fcb89",
+      "source_sha256": "718ca5eee04c916f3c04582687830a9088ebdab8af7dd70ece9b71386da4a5de",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_json_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/json/JsonParser.scala": "6be630bc0eb7ac641f73aec7757cc62f141b359d5fb805c6e886dd9a5238096f"
+        },
+        "version": "1.0",
+        "artifact_sha256": "d0206155b8dd140ce992966d47ba5f2132cc9c6b9bb2fc6b462de64d651fcb89",
+        "archive_sha256": "718ca5eee04c916f3c04582687830a9088ebdab8af7dd70ece9b71386da4a5de",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_json_save@1.0",
+      "artifact_sha256": "03ec396cb1b5a9928f3a27745cbb39c26c57f5c2274f3ee436e8c214fe8ad432",
+      "source_sha256": "ace495534b9a35218e88d10b9c3d56a556bff82fad6accbd2abdb4155f26b771",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_json_save",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/json/JsonSave.scala": "b782adc5969b7b94b28e53c000e63b84d1af967a7e79ad88be033c9c6d37b74a"
+        },
+        "version": "1.0",
+        "artifact_sha256": "03ec396cb1b5a9928f3a27745cbb39c26c57f5c2274f3ee436e8c214fe8ad432",
+        "archive_sha256": "ace495534b9a35218e88d10b9c3d56a556bff82fad6accbd2abdb4155f26b771",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_json_string_parser@1.0",
+      "artifact_sha256": "76d9e2a17b9f1708baaba5ae0e31066867b5c5f47d688b89516e2f09a463c49f",
+      "source_sha256": "3d95e0a884d8bd32fefac992795c056f61469d16d0b484c49211d58bc1e4d6c0",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_json_string_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/json/JsonStringParser.scala": "6be57699946cd5e1abc6a584cfd7d1e51419e5db7327e60f01d5be684bbe2d55"
+        },
+        "version": "1.0",
+        "artifact_sha256": "76d9e2a17b9f1708baaba5ae0e31066867b5c5f47d688b89516e2f09a463c49f",
+        "archive_sha256": "3d95e0a884d8bd32fefac992795c056f61469d16d0b484c49211d58bc1e4d6c0",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_kmeans_prediction@1.1",
+      "artifact_sha256": "f0dbb8aecaba76424eafc514011f4f4e126202eaed26ac3b6705d5767c986deb",
+      "source_sha256": "951d8c7e51e37bf483eea3f831e24f6ee419d6e5c9479f5616ef4be7e0d58d26",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_kmeans_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/KmeansPrediction.scala": "4ee55291ad0efc3ffd7f858f3fec6037b42efbc35ea5f8dc9cb7487cfb18bb26"
+        },
+        "version": "1.1",
+        "artifact_sha256": "f0dbb8aecaba76424eafc514011f4f4e126202eaed26ac3b6705d5767c986deb",
+        "archive_sha256": "951d8c7e51e37bf483eea3f831e24f6ee419d6e5c9479f5616ef4be7e0d58d26",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_kmeans_training@1.0",
+      "artifact_sha256": "d5899e9733d8e97cde96c74dc523b79b8ea2e84cba349ba2c0efbbe6d38677f2",
+      "source_sha256": "4560f61529f64f645066713af80617656f682619f6b532a82a0907f3788dce0c",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_kmeans_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/KmeansTraining.scala": "ff831508fe68afd1b1ce0053cd2490555d3c2f09769c089efc3a36a854b29a7b"
+        },
+        "version": "1.0",
+        "artifact_sha256": "d5899e9733d8e97cde96c74dc523b79b8ea2e84cba349ba2c0efbbe6d38677f2",
+        "archive_sha256": "4560f61529f64f645066713af80617656f682619f6b532a82a0907f3788dce0c",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_label_propagation@1.1",
+      "artifact_sha256": "e76447b80eba3f8f46737feed125d7e68e0f24fdb12eebe6b14a8b52f974ab67",
+      "source_sha256": "fcd741d65b8c597e847defecc3cceb231ac06a2436c49c6e72c8b1e2b45425ff",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_label_propagation",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/graphx/LabelPropagation.scala": "760031ef334cafe9a34e3c218f67e22d6bf43ac27aecb63d189a673e38835780"
+        },
+        "version": "1.1",
+        "artifact_sha256": "e76447b80eba3f8f46737feed125d7e68e0f24fdb12eebe6b14a8b52f974ab67",
+        "archive_sha256": "fcd741d65b8c597e847defecc3cceb231ac06a2436c49c6e72c8b1e2b45425ff",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_lda_prediction@1.1",
+      "artifact_sha256": "e2941f8383763e5f6a31c748d400629fe14395cc622904cead3daf063ea45348",
+      "source_sha256": "a710aacd04670a8d3f5d9438c7b15b2424340f9045f8fedbed19c244ef8f806e",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_lda_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/LDAPrediction.scala": "0c45f7c9267e25054a63d20ca617bd954fb2cb829d9238eef13c282382b15bff"
+        },
+        "version": "1.1",
+        "artifact_sha256": "e2941f8383763e5f6a31c748d400629fe14395cc622904cead3daf063ea45348",
+        "archive_sha256": "a710aacd04670a8d3f5d9438c7b15b2424340f9045f8fedbed19c244ef8f806e",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_lda_training@1.0",
+      "artifact_sha256": "7a98abe012faa9d8b1794a41c47f63f9c3b642643d3c0ea50eef61c63158eb1d",
+      "source_sha256": "e01187c3e6691375453ee0c4a31ed421d9d5a38a8c684b6548883967f16edc47",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_lda_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/LDATraining.scala": "3427169ce36adac9b7184ebca18ffdb65acb72830e105d67fc6f95ace58c0d3c"
+        },
+        "version": "1.0",
+        "artifact_sha256": "7a98abe012faa9d8b1794a41c47f63f9c3b642643d3c0ea50eef61c63158eb1d",
+        "archive_sha256": "e01187c3e6691375453ee0c4a31ed421d9d5a38a8c684b6548883967f16edc47",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_line_chart@1.0",
+      "artifact_sha256": "dc37ca89ee015298af63ec4e5437d85b21e4b333e8df1ec2634bb79b1991d140",
+      "source_sha256": "92a5f70ec1e6dfc74cda69b019fce7f1e0be712cdd96a71e830850dc9338ecc0",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_load_graph@1.1",
+      "artifact_sha256": "24d68d39452ef7099f9909600f72bf30a36ccbb11d4a7129d787a78e4c850589",
+      "source_sha256": "12999067c67be30a6532235cbe6c9ebbb31b419ae49b84b7b8e2424d08010704",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_load_graph",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/graphx/LoadGraph.scala": "956d0a1e47342b95b59887cff1b3ffde16fab852aad9a33224abeb7db3650146"
+        },
+        "version": "1.1",
+        "artifact_sha256": "24d68d39452ef7099f9909600f72bf30a36ccbb11d4a7129d787a78e4c850589",
+        "archive_sha256": "12999067c67be30a6532235cbe6c9ebbb31b419ae49b84b7b8e2424d08010704",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_logistic_regression_prediction@1.1",
+      "artifact_sha256": "2483da2b82fe71e1c0953c1a41ab98e07b78f37ad07c313f4c30048fd0e179ae",
+      "source_sha256": "4e8ab2eb429ff2f501d65aea90ca171946accc056e0fc32948f2bf5f135fa398",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_logistic_regression_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/LogisticRegressionPrediction.scala": "f1be04d6883513407556d16bcf25e5b3b1539b70cd57fadb7d484e2ef5822d93"
+        },
+        "version": "1.1",
+        "artifact_sha256": "2483da2b82fe71e1c0953c1a41ab98e07b78f37ad07c313f4c30048fd0e179ae",
+        "archive_sha256": "4e8ab2eb429ff2f501d65aea90ca171946accc056e0fc32948f2bf5f135fa398",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_logistic_regression_training@1.0",
+      "artifact_sha256": "0b0c4ed5f1b251577c49dd65eb43382ccaaeff2e9bc064fa8442c58530de44d4",
+      "source_sha256": "b99c296c7f4812a1bf0c23e72d40c265eafd9e6c5dac6a3eaa340db8608f851c",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_logistic_regression_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/LogisticRegressionTraining.scala": "65ac0a9d7d19c1fadfaaf7927f6f886a73af9c59128e050f527fd2468399b6da"
+        },
+        "version": "1.0",
+        "artifact_sha256": "0b0c4ed5f1b251577c49dd65eb43382ccaaeff2e9bc064fa8442c58530de44d4",
+        "archive_sha256": "b99c296c7f4812a1bf0c23e72d40c265eafd9e6c5dac6a3eaa340db8608f851c",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_max_min_normalization@1.0",
+      "artifact_sha256": "a1c2dbdf39c8bae7b532c6e0e82bb3faeec1efc490195d11187efb7feab5a3a0",
+      "source_sha256": "88a8a95684951c5185be7f5343630ef7293cd442c8c48406e70e9e933d135e5b",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_max_min_normalization",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/normalization/MaxMinNormalization.scala": "3f48560d0a6b95ede3c78a29076c6edd927f7a6574f23a785c438c94638aa814"
+        },
+        "version": "1.0",
+        "artifact_sha256": "a1c2dbdf39c8bae7b532c6e0e82bb3faeec1efc490195d11187efb7feab5a3a0",
+        "archive_sha256": "88a8a95684951c5185be7f5343630ef7293cd442c8c48406e70e9e933d135e5b",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_mdv_g@1.0",
+      "artifact_sha256": "bca813491536358be9b57ba3bfa8b3396da92d451d8eb3a67c7b45c8fe16668a",
+      "source_sha256": "505b893d62b3768d9bc3f15c724ba1ed19038b08e9db0f33843911a576454bd8",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_mdv_i@1.0",
+      "artifact_sha256": "650cf7a57c2d68865531eb4951ed5d27aa9474b374c71d27afa2f2275f3850f0",
+      "source_sha256": "392ea4c819e0684812364f65d2f4e35c8977c75a2ee96d8a538e56417be94a52",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_medline_data@1.0",
+      "artifact_sha256": "ffbd8249773a0cce808945bb5f1d5c4a1b6f6c008910a0a5277bc4727f74945f",
+      "source_sha256": "18601c56297df3d907c7a5da807bafefe5367a761f4ac36f14057010eca31140",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_medline_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/MedlineData.scala": "bff8fc3cd2f9834bd02e673ca21abfefcaa5def29c2e2a678e0367a7b97cfb76"
+        },
+        "version": "1.0",
+        "artifact_sha256": "ffbd8249773a0cce808945bb5f1d5c4a1b6f6c008910a0a5277bc4727f74945f",
+        "archive_sha256": "18601c56297df3d907c7a5da807bafefe5367a761f4ac36f14057010eca31140",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_merge@2.0",
+      "artifact_sha256": "73bba254e52dde93bd598b737077ea244795d9f965f28a335793b22a974ad52c",
+      "source_sha256": "ad1c265d1b37a53effab956925f3c9c69325a29327bb04225b0e8fb0a16b3cf7",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_mock_data@1.0",
+      "artifact_sha256": "4de6de7240e6a8521f74c1b31399ade7be75e2a4d6ee4e8ad95e2afb6fa3ddff",
+      "source_sha256": "9684f387ae865e90d40bb7480a2461370ad7f359d0ed0b11c654391ae35d2f98",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_multi_folder_json_parser@1.0",
+      "artifact_sha256": "cd706b31ac745b5c73c35b77c020f3f210237db475a4079942246eeff0f33d00",
+      "source_sha256": "a92db33346b3bdc1d914201e230da735f708fba55ef07c1b30068e09118ebc1e",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_multi_folder_json_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/json/MultiFolderJsonParser.scala": "02d6bf0a2575b1252b8d3763c2477f5ec658b63eaac835c72c11efcca64a05dd"
+        },
+        "version": "1.0",
+        "artifact_sha256": "cd706b31ac745b5c73c35b77c020f3f210237db475a4079942246eeff0f33d00",
+        "archive_sha256": "a92db33346b3bdc1d914201e230da735f708fba55ef07c1b30068e09118ebc1e",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_multilayer_perceptron_prediction@1.1",
+      "artifact_sha256": "6248eb31f72e9d66b162ae77314c921895e7498ce14c13b12870c9a40ab4dc91",
+      "source_sha256": "649164841bc40483caee7b6eeb38e41c9e419c6d1ae10ab4a995dbedc03f6e3c",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_multilayer_perceptron_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/MultilayerPerceptronPrediction.scala": "fbec0eec1d60346fc330a6a2e7f353fd6d0743f3148f6b64042fc7b3444a14a2"
+        },
+        "version": "1.1",
+        "artifact_sha256": "6248eb31f72e9d66b162ae77314c921895e7498ce14c13b12870c9a40ab4dc91",
+        "archive_sha256": "649164841bc40483caee7b6eeb38e41c9e419c6d1ae10ab4a995dbedc03f6e3c",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_multilayer_perceptron_training@1.0",
+      "artifact_sha256": "e99c6905f4660aadec54ec291743747c1772610e03d346b1d7436ac0d2b60a75",
+      "source_sha256": "0c3c4f096457830d70f0f95559875b78e1cc89609073c20ac0ae3cba9b214902",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_multilayer_perceptron_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/MultilayerPerceptronTraining.scala": "4a1935b3ed31f171aaf3974c7a41eec25957795356c11fe035eb807601ff3c80"
+        },
+        "version": "1.0",
+        "artifact_sha256": "e99c6905f4660aadec54ec291743747c1772610e03d346b1d7436ac0d2b60a75",
+        "archive_sha256": "0c3c4f096457830d70f0f95559875b78e1cc89609073c20ac0ae3cba9b214902",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_naive_bayes_prediction@1.1",
+      "artifact_sha256": "ddb275903384e528a83013b8578e8fabed64241b4bb0a4d15aabf59b490f9f12",
+      "source_sha256": "074eafd55fe17b5648d415ecfddfb6fc196ba2fa77de8243210f6a4f601bb6db",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_naive_bayes_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/NaiveBayesPrediction.scala": "3724a90d2bb60b5a6803e90f938bfeae8cbc7807849a121f8983d9364761eb24"
+        },
+        "version": "1.1",
+        "artifact_sha256": "ddb275903384e528a83013b8578e8fabed64241b4bb0a4d15aabf59b490f9f12",
+        "archive_sha256": "074eafd55fe17b5648d415ecfddfb6fc196ba2fa77de8243210f6a4f601bb6db",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_naive_bayes_training@1.0",
+      "artifact_sha256": "88e5e40080884676062d43269fd00da8f6b7b5b9794c81ce88019a898089dc9f",
+      "source_sha256": "0630a77198ef8584ef36861bcae0e3a673058f0a6042dbaf797cb78c7a4b800a",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_naive_bayes_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/NaiveBayesTraining.scala": "8059c426a9d73ff1755ebac6df956f76fa7c118a864653c0e0d8e5b1e505ef45"
+        },
+        "version": "1.0",
+        "artifact_sha256": "88e5e40080884676062d43269fd00da8f6b7b5b9794c81ce88019a898089dc9f",
+        "archive_sha256": "0630a77198ef8584ef36861bcae0e3a673058f0a6042dbaf797cb78c7a4b800a",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_pathway@1.0",
+      "artifact_sha256": "8451f6df8f3a10e60f0795a830072325ceb63950da8486e361877072f853c158",
+      "source_sha256": "94779bacb83b69b9ace67b56f51cf3910e5b25969cf3cac12545249fb5141ec6",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_pathway",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/Pathway.scala": "c85664382600c898fa8d21608b8a7e973ea60cf9e45fc90c60d4cbcd96aaa896",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/util/KeggPathway.java": "47da5d3ec1cc4c7bf90ee583ee531c049eda451ebe1d9eea3c3b340920b37e05",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/util/ReadSection.java": "71432c131ce20a41bfe69ad10d070039f59165223b128f2dd2204326ab536ee5"
+        },
+        "version": "1.0",
+        "artifact_sha256": "8451f6df8f3a10e60f0795a830072325ceb63950da8486e361877072f853c158",
+        "archive_sha256": "94779bacb83b69b9ace67b56f51cf3910e5b25969cf3cac12545249fb5141ec6",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_pdb_data@1.0",
+      "artifact_sha256": "2f27194b3a4c9c750d5b26371a7fffec47ddae16d2662bc154a2c83b5d39e96f",
+      "source_sha256": "3497b5c805c334e40c30709316e413ec8e210830c544752f9d4ad467f88664fc",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_pdb_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/PDBData.scala": "119e5b44bb590d2938208f1433e8c15ea705b2f0a5085763302565edbccdb028",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/util/PDB.java": "b16fcfea77083de8441a51dcfcb9a0b5c7e00622e7ab947552bd6a356cbed423"
+        },
+        "version": "1.0",
+        "artifact_sha256": "2f27194b3a4c9c750d5b26371a7fffec47ddae16d2662bc154a2c83b5d39e96f",
+        "archive_sha256": "3497b5c805c334e40c30709316e413ec8e210830c544752f9d4ad467f88664fc",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_pdf_parser@1.0",
+      "artifact_sha256": "7813f7b7df9655c03ff56bcda33a4e36573071eb3d1de2f0ee7bb7d65d92c53a",
+      "source_sha256": "6e887b87f4db6f930fc9f5c5707da9485b2a7b0e6403535bd2b807b2dd30b07f",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_pdf_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/PdfParser.scala": "6d79f7cdb6d9564c55f5659e9fc691b731e4131c0c71a9b332c26fa9dbd2da72"
+        },
+        "version": "1.0",
+        "artifact_sha256": "7813f7b7df9655c03ff56bcda33a4e36573071eb3d1de2f0ee7bb7d65d92c53a",
+        "archive_sha256": "6e887b87f4db6f930fc9f5c5707da9485b2a7b0e6403535bd2b807b2dd30b07f",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_person_id_expansion@1.0",
+      "artifact_sha256": "3e932ccb603a5e4b4bd70ea2460995b9dc84a4dd850efd89b6fd162af633de18",
+      "source_sha256": "620a51a3047068519f577555f7e45cec7e9fc02062d89c96087da6f67f417c5c",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "f9bb5542e253fddea75a338a8dd476270f86ce59",
+        "operator": "piflow_person_id_expansion",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/distinct/PersonIdExpansion.scala": "2fe207b8aa47209b5e52a90c2975aae643e834556976f4e0d128dafd6d8b68c4",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/NSFCUtil.scala": "b3cec0f17aa3f930f25975dc5143867598ed39461018100a9dba5c7b6ecd3f4a"
+        },
+        "version": "1.0",
+        "artifact_sha256": "3e932ccb603a5e4b4bd70ea2460995b9dc84a4dd850efd89b6fd162af633de18",
+        "archive_sha256": "620a51a3047068519f577555f7e45cec7e9fc02062d89c96087da6f67f417c5c",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_pf_coordinate_rotation@1.0",
+      "artifact_sha256": "1f2cb0733a6d4235c13231a5762664fb6697985909b89d54f8a9e97adf63418a",
+      "source_sha256": "0608292daf55fda89dfb3d0eed98c7f7385bad8d7912c999179606fa08e5c9de",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_pfam_data@1.0",
+      "artifact_sha256": "528cd04732c69c276e3346c55ac33b31c037e664206b648f83579392cfc6865b",
+      "source_sha256": "c3a5363c942bb8fea9de56716c1d819a3639f009d8ca6386c974c009903cb00a",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_pfam_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/PfamData.scala": "49bf8a69c33c8038f9b9365dd032db08c92dad10264e9de33e0b9f060169fd3e",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/util/Pfam.java": "c82d022037fa64b87e114be1f40373e5e3844c16c79f485ec2e63544fac64548"
+        },
+        "version": "1.0",
+        "artifact_sha256": "528cd04732c69c276e3346c55ac33b31c037e664206b648f83579392cfc6865b",
+        "archive_sha256": "c3a5363c942bb8fea9de56716c1d819a3639f009d8ca6386c974c009903cb00a",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_phone_number_clean@1.0",
+      "artifact_sha256": "9e329ca2c11ef0309627e2e5f115279a43d38b5aa6ef7f6f94e8b19a663cc239",
+      "source_sha256": "3d29ed9627f9343dddb614d840afe5c9aa2006eadc3647a9f1610c41b551e2ce",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_phone_number_clean",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/PhoneNumberClean.scala": "6b1ec5a9a466300c97a3c6b4dec35c0de7d7cc2c8757cc426bd12ed8d0d51a9d",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/CleanUtil.scala": "889d609d87e1a9b88fcc9126a135894473ac4e072e6a13e7375d4942d276a94f"
+        },
+        "version": "1.0",
+        "artifact_sha256": "9e329ca2c11ef0309627e2e5f115279a43d38b5aa6ef7f6f94e8b19a663cc239",
+        "archive_sha256": "3d29ed9627f9343dddb614d840afe5c9aa2006eadc3647a9f1610c41b551e2ce",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_pie_chart@1.0",
+      "artifact_sha256": "d32ad7abc3cc25f4a0de9d2223cd1fd939cd1799612bbee57ba48d08a9c207ca",
+      "source_sha256": "18dd19cfd5d9649c5b8b51e42056dba1b28efde11547134d5080a4e1130544de",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_pptx_parser@1.0",
+      "artifact_sha256": "7376175921035ff8de3f1d826655be2d49eb78c5ac5d943d6071c394fe90c8fe",
+      "source_sha256": "a941cd77a5f78a9fa375a2d8d5d099bc8f5b7a3c336333d94dd1e8849047fe08",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_pptx_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/PptxParser.scala": "968749356d7545d0d784d58aa1c1817aa08644f7b314f5df576d9e2d905d6318"
+        },
+        "version": "1.0",
+        "artifact_sha256": "7376175921035ff8de3f1d826655be2d49eb78c5ac5d943d6071c394fe90c8fe",
+        "archive_sha256": "a941cd77a5f78a9fa375a2d8d5d099bc8f5b7a3c336333d94dd1e8849047fe08",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_province_clean@1.0",
+      "artifact_sha256": "fdeb43c18f8e8ab0771b97c1955baed2388e4335eabd9304372e845ea354b446",
+      "source_sha256": "ee5636056ac9771652f61fc1ca64ce6b02b9d266bb21e385ecce1f5b405cd1a1",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_province_clean",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/ProvinceClean.scala": "f4754faaa656e83e703fee844ed0a0821368766fe2d2271b5344e48d389d4b71",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/CleanUtil.scala": "889d609d87e1a9b88fcc9126a135894473ac4e072e6a13e7375d4942d276a94f"
+        },
+        "version": "1.0",
+        "artifact_sha256": "fdeb43c18f8e8ab0771b97c1955baed2388e4335eabd9304372e845ea354b446",
+        "archive_sha256": "ee5636056ac9771652f61fc1ca64ce6b02b9d266bb21e385ecce1f5b405cd1a1",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_rainfall_data_culling@1.0",
+      "artifact_sha256": "cfc1adf8fbbd3372660978d5a2d2fec66a9a4ce4b41c6e5145ea398d7d09205e",
+      "source_sha256": "d6907c490b38624883b24062adfcf9a8cfd06d60ca8155012a3db087772b52ca",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_random_forest_prediction@1.1",
+      "artifact_sha256": "c4080e4775a23e38b9eca7708c6521b6642da0af68c53b1732087b26fd932e10",
+      "source_sha256": "04ff983d607aa601eb20b1c194463022700d430433f696cce30cc2c5b261b439",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_random_forest_prediction",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/RandomForestPrediction.scala": "544c56485967373964d0ac5a850d7670f53d42300896c55277abc9c140450188"
+        },
+        "version": "1.1",
+        "artifact_sha256": "c4080e4775a23e38b9eca7708c6521b6642da0af68c53b1732087b26fd932e10",
+        "archive_sha256": "04ff983d607aa601eb20b1c194463022700d430433f696cce30cc2c5b261b439",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_random_forest_training@1.0",
+      "artifact_sha256": "356160fc58f634dfc67d16e0960feb05378b4f146e6ab11a9dcb0b6cc782dbec",
+      "source_sha256": "8f0c693530a0b6dc08235350aef07c43146be42a25576b1f635595a85bdde884",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_random_forest_training",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/RandomForestTraining.scala": "fbd215f6f5660657f72c4cc0239ea4fcdc9c8417e9d0102b4dda58d6db21099d"
+        },
+        "version": "1.0",
+        "artifact_sha256": "356160fc58f634dfc67d16e0960feb05378b4f146e6ab11a9dcb0b6cc782dbec",
+        "archive_sha256": "8f0c693530a0b6dc08235350aef07c43146be42a25576b1f635595a85bdde884",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_rdf_to_df@1.0",
+      "artifact_sha256": "13e4fa467a542fa77bcacda370f4f3c3d4dbeb282cd150dc35b07e9975ca4c36",
+      "source_sha256": "2630ce43236330ac421ee9d45af933ed21959d76d06618dd8570162507441061",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_rdf_to_df",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/rdf/RdfToDF.scala": "88d7cabfc964fbb94fb3c7b9e4031fe79177a56c54d384e5f567d3c289cd1916"
+        },
+        "version": "1.0",
+        "artifact_sha256": "13e4fa467a542fa77bcacda370f4f3c3d4dbeb282cd150dc35b07e9975ca4c36",
+        "archive_sha256": "2630ce43236330ac421ee9d45af933ed21959d76d06618dd8570162507441061",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_regex_text_process@1.0",
+      "artifact_sha256": "259d04239faf0dad430853c3a70be51d596d72556e8344435114db51aed9443a",
+      "source_sha256": "921d16610b825457eb6531fff08e3905a762ef6d536987919facb1cef5f04fc5",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_regex_text_process",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/file/RegexTextProcess.scala": "b2414406d767ab930ef302e49d909c2f0b4c67d01660ea4a8540468c2f2de838"
+        },
+        "version": "1.0",
+        "artifact_sha256": "259d04239faf0dad430853c3a70be51d596d72556e8344435114db51aed9443a",
+        "archive_sha256": "921d16610b825457eb6531fff08e3905a762ef6d536987919facb1cef5f04fc5",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_reichstein_check@1.0",
+      "artifact_sha256": "96077cb63e2da0f6119c77924a1f0eb2a09456ca4fd3ef38470e15098bf94141",
+      "source_sha256": "197714c64ba09d6733e58f367b5c16ce5ddb9e21cc631730610d0290a7676009",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_route@1.0",
+      "artifact_sha256": "fba48ba2cf00228b64eb4faf22a52adcdcb825722062249c5435f34a66465aac",
+      "source_sha256": "c6ed84f32c2fa09ad88cb49052ad6fe86e356e9e58a627a1457eeea48b1cb78b",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_scatter_plot_chart@1.0",
+      "artifact_sha256": "5a0d5325a90d4f3f080c24368f1c90783d72ec02c73cb723e89b21d5e79296a8",
+      "source_sha256": "bbcaba7f9f2d834a2e7cbc6fe44b8b48d0419e743d942ca3a4f0657238268d78",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_scope_normalization@1.0",
+      "artifact_sha256": "8d02ffbb8766ac8c0fdc92c6a8a0d7f33c726cf20929d5baa8321437d118c009",
+      "source_sha256": "a5242cf473572f0b2a53e47880637c77d8b19835d0917ce68d1ef5c282ad2fd8",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_scope_normalization",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/normalization/ScopeNormalization.scala": "01dc0c7157a96c001ef1d113db8ec1061f1a5c29ef383eb550e69fcbe977c758"
+        },
+        "version": "1.0",
+        "artifact_sha256": "8d02ffbb8766ac8c0fdc92c6a8a0d7f33c726cf20929d5baa8321437d118c009",
+        "archive_sha256": "a5242cf473572f0b2a53e47880637c77d8b19835d0917ce68d1ef5c282ad2fd8",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_select_field@1.0",
+      "artifact_sha256": "fe10ac16ac58a6896343a933b8847d9d3393789eb64ba2fbb0b3ca503f765fd0",
+      "source_sha256": "98f67778aaf5d8d2a20eaa2a6ec82865c7b8593dcd4be9d3b6340c0e7882017a",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_select_files_by_name@1.0",
+      "artifact_sha256": "5f96e1b30befd0eff38502fbbd0f68994861a36384c5b47059a527961d71a9b3",
+      "source_sha256": "b8737baa9a2e7a67d78b7cc1cb2795c989f7a27e79bc2d7958dff5dd772631a5",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_select_files_by_name",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/hdfs/SelectFilesByName.scala": "fb315d597f5117cef52d60324c39804f85e1ad392904d8cf98fdb64b614e56fc"
+        },
+        "version": "1.0",
+        "artifact_sha256": "5f96e1b30befd0eff38502fbbd0f68994861a36384c5b47059a527961d71a9b3",
+        "archive_sha256": "b8737baa9a2e7a67d78b7cc1cb2795c989f7a27e79bc2d7958dff5dd772631a5",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_single_field_threshold_clean@1.0",
+      "artifact_sha256": "93ff229008214cb4187aba3b5b2e5fabefc3454b78400fd6142cd2bce7c01f31",
+      "source_sha256": "609cb8d1b6dba6c879f480ca375dd8ff9b1ed04cc7304da19119629cc560b8e4",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_storage_item_ec@1.0",
+      "artifact_sha256": "87b396aff27a1403d1df8d46b766bb1a453b9b951a0c615b93b5a5ef3c2a32ca",
+      "source_sha256": "10d504ae149af61027f330f99e1292c022586aaad4c8e438dab6dd0e7f513028",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_storage_item_pm__hs@1.0",
+      "artifact_sha256": "bacc81235f7a354c59042bb9f53cd0f4ac1d097d55bfee37475ff897fb516792",
+      "source_sha256": "b66fc7d3665f337253b4d3f70910fbc84b8c46af6ca48b9b931a508261529404",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_storage_item_pm_le@1.0",
+      "artifact_sha256": "fbb217517be74e231390fcf82f150e36169973d0dcdd2475c29ee10e4ffa51b5",
+      "source_sha256": "a0fb1bdcd5e4d2d4dfa63912caaeba51f28f628a855eb8edde9e9394d8121c64",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_subtract@1.0",
+      "artifact_sha256": "82d54dbf844514c587e42de34d2509477bf20735c65d6b929132d0faef945b3a",
+      "source_sha256": "22a79271f044758538d96ae401fd91b44df628c033a1d1660ca15226541fa28e",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_swissprot_data@1.0",
+      "artifact_sha256": "7f15c0b555a2fba75a4a8958747ba421f7e79b1a7d5f4bfea258ea0a6199f6bf",
+      "source_sha256": "4960632718be8782be4c03c06e1ff74c7842fe5606df25960c4c0c508f467b8b",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_swissprot_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/SwissprotData.scala": "6d5b7115dc6cf198f2bd0783bb3e639fa60155309bb3cad4e69d1da65390e528",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/util/Process.java": "434f727b288d4eda71cb430aa2ad360ecdb5d62fff6ad9ab1d8a508aa6e5f5fa"
+        },
+        "version": "1.0",
+        "artifact_sha256": "7f15c0b555a2fba75a4a8958747ba421f7e79b1a7d5f4bfea258ea0a6199f6bf",
+        "archive_sha256": "4960632718be8782be4c03c06e1ff74c7842fe5606df25960c4c0c508f467b8b",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_table_show@1.0",
+      "artifact_sha256": "2358e063272ead17e95d01347c5d1f8fbed7351272b6f04a8c57385853a88c93",
+      "source_sha256": "5c6fbfc97f50579e6736efd03776a5ea5645168145bf69291f49863952b67eab",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_taxonomy_data@1.0",
+      "artifact_sha256": "72eb91a77a42fc6a8ceb18479eea2bb17cd3d1a6c06bab36f94431d0ef9fe748",
+      "source_sha256": "aba97a7e8afe3b90debe941db5ff3771933d3f78c7a5d530fadf616e8237ce67",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+        "operator": "piflow_taxonomy_data",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/TaxonomyData.scala": "ee1fbc0adbeb6eaffb14b9cdcc6f1d5af79660aa61bd18c495088e9cf64607ef"
+        },
+        "version": "1.0",
+        "artifact_sha256": "72eb91a77a42fc6a8ceb18479eea2bb17cd3d1a6c06bab36f94431d0ef9fe748",
+        "archive_sha256": "aba97a7e8afe3b90debe941db5ff3771933d3f78c7a5d530fadf616e8237ce67",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_title_clean@1.0",
+      "artifact_sha256": "7ab8bcabdf81fb0df0cc8fc9eda12fca364bc9a21f303e65f5c822616b21bfc9",
+      "source_sha256": "43ceea662cdf35c3c225b60755850236025f73f927ff1323df4636aab4fb878a",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_title_clean",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/TitleClean.scala": "6da04ab4e21dfc53c7701a35aec336b893967d2fdf8bb4d639a17a863b0a0e31",
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/util/CleanUtil.scala": "889d609d87e1a9b88fcc9126a135894473ac4e072e6a13e7375d4942d276a94f"
+        },
+        "version": "1.0",
+        "artifact_sha256": "7ab8bcabdf81fb0df0cc8fc9eda12fca364bc9a21f303e65f5c822616b21bfc9",
+        "archive_sha256": "43ceea662cdf35c3c225b60755850236025f73f927ff1323df4636aab4fb878a",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_wild_spot_culling_mdv_g@1.0",
+      "artifact_sha256": "984320279829f72bcee279d851ad0b82318df169ac3111ff5a3d9036e0266cf0",
+      "source_sha256": "93d45d1b5061b3945b3ef0e0e651d1b6484bf6604917aff05cc84a6c37966676",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_wild_spot_culling_mdv_i@1.0",
+      "artifact_sha256": "e75b8d902dab4227c44f2b0de9d0125f0a91cfc8a5505a974608a06e97f3b204",
+      "source_sha256": "1f542c0960ac1c063e71e141a0bb76d5955d263c078c451b81753274cfb611bf",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_word_spliter@1.0",
+      "artifact_sha256": "1b1cdc5c13138744ed97ee06977f21cba0ed48ef3962fb16b49c58b5d05f63cd",
+      "source_sha256": "3e897a7e8c783dd1549039b364771a36815bd936701b170c2d948a0ef650c89e",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_word_spliter",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/nlp/WordSpliter.scala": "ec256d88b76a3f869c9af3f28ada6cffb0e049543daf6c01a290b37ab63f958c"
+        },
+        "version": "1.0",
+        "artifact_sha256": "1b1cdc5c13138744ed97ee06977f21cba0ed48ef3962fb16b49c58b5d05f63cd",
+        "archive_sha256": "3e897a7e8c783dd1549039b364771a36815bd936701b170c2d948a0ef650c89e",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_word_to_vec@1.0",
+      "artifact_sha256": "1857e86f1eaa6abe3cab37238276ad72d6856dd93d92b6948865de94791ac059",
+      "source_sha256": "83692af5c6f6e08bee4572fe928b97b17cac98777958f3c9a18dfa704971efbb",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_word_to_vec",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_feature/WordToVec.scala": "c507b684dfe24bf40642a749b188f99eda445eec10bb1002067d692087281ccb"
+        },
+        "version": "1.0",
+        "artifact_sha256": "1857e86f1eaa6abe3cab37238276ad72d6856dd93d92b6948865de94791ac059",
+        "archive_sha256": "83692af5c6f6e08bee4572fe928b97b17cac98777958f3c9a18dfa704971efbb",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_wpl_correction@1.0",
+      "artifact_sha256": "dc23909bc24861227c0ec48b22446f01caf05e5411f05513264b1257ee5ba669",
+      "source_sha256": "76b553ab14195883c3425b55d7e30d473a08f5d08ec67e5519e27f43b6b4222b",
+      "status": "passed"
+    },
+    {
+      "operator": "piflow_xml_parser@1.0",
+      "artifact_sha256": "d183813e6278f9e8f3e141c72108c0068983a22de7359ca34cc28b7ab42eb066",
+      "source_sha256": "10922a8793bcf079519a3c325ddcca6b73ddef86f192cb4a83597245ad01bfa1",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_xml_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlParser.scala": "6fc5dc3ae55884238aed84f524d6a61226170db9f052c322f874eccf2e0fc3f2"
+        },
+        "version": "1.0",
+        "artifact_sha256": "d183813e6278f9e8f3e141c72108c0068983a22de7359ca34cc28b7ab42eb066",
+        "archive_sha256": "10922a8793bcf079519a3c325ddcca6b73ddef86f192cb4a83597245ad01bfa1",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_xml_parser_columns@1.0",
+      "artifact_sha256": "8a32a126cefb345c396984e7e074e21bc3172b7daa918ad37853a44da266b418",
+      "source_sha256": "5f9fd5e98f101bb34304d6325695552d769be87f25d510ca12d33c8d5eb970b4",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_xml_parser_columns",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlParserColumns.scala": "5d7533c63378a4c1515ffbcaad470c2587a02748cbb06fd880f564372eca293e"
+        },
+        "version": "1.0",
+        "artifact_sha256": "8a32a126cefb345c396984e7e074e21bc3172b7daa918ad37853a44da266b418",
+        "archive_sha256": "5f9fd5e98f101bb34304d6325695552d769be87f25d510ca12d33c8d5eb970b4",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_xml_parser_folder@1.0",
+      "artifact_sha256": "364f09c2ca99e988ce73153da01ca987c80cfa68bcc8820efe08f1c8d69f5d7c",
+      "source_sha256": "bbca3f2d496fce18a181c609c0d2b67742a1b9f7cc4caed537c82de5bf040e87",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_xml_parser_folder",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlParserFolder.scala": "a43beca48d3c65a8e51d5c61dfd9cc7f4fc0be5bf8fd35a9e19a6440e6359e75"
+        },
+        "version": "1.0",
+        "artifact_sha256": "364f09c2ca99e988ce73153da01ca987c80cfa68bcc8820efe08f1c8d69f5d7c",
+        "archive_sha256": "bbca3f2d496fce18a181c609c0d2b67742a1b9f7cc4caed537c82de5bf040e87",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_xml_parser_generate_new_field@1.0",
+      "artifact_sha256": "9853b2b628e04397088060f6dd0d8c3a249e112d969cd20859b2ea4b86025e0d",
+      "source_sha256": "c2c216153a8a4d835d2faf8569de1f24544eb34de48d9f7594cb1548746ea1e6",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "f9bb5542e253fddea75a338a8dd476270f86ce59",
+        "operator": "piflow_xml_parser_generate_new_field",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/XmlParserGenerateNewField.scala": "cc0715a8e94dd945d754df4ee47d4dfa7b0e68f113bfef8497935cbe6c812754"
+        },
+        "version": "1.0",
+        "artifact_sha256": "9853b2b628e04397088060f6dd0d8c3a249e112d969cd20859b2ea4b86025e0d",
+        "archive_sha256": "c2c216153a8a4d835d2faf8569de1f24544eb34de48d9f7594cb1548746ea1e6",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_xml_save@1.0",
+      "artifact_sha256": "7fca8a0784c41ba5c0d7058b14cd8b88c7525681927e94e92a0d7e36fc74b06a",
+      "source_sha256": "a4ab53ca2bcdc7c601b97a588ad04f59f6754d39e4b4c65440345c85881f203d",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_xml_save",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlSave.scala": "92186f3df7286cf6b8ea5b3d7cea7cf19315a02d6cda0c5e0b4a8439bf7ee051"
+        },
+        "version": "1.0",
+        "artifact_sha256": "7fca8a0784c41ba5c0d7058b14cd8b88c7525681927e94e92a0d7e36fc74b06a",
+        "archive_sha256": "a4ab53ca2bcdc7c601b97a588ad04f59f6754d39e4b4c65440345c85881f203d",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_xml_string_parser@1.0",
+      "artifact_sha256": "d15cea6fa2a111acb82de5dcc05ff7cfab9da3111a407f0eb8498b4d97c41592",
+      "source_sha256": "f917e562778d8a4f1d1880d9a0187765233395700ba3693899fc9acde01df0c3",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_xml_string_parser",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlStringParser.scala": "6e210854118656394c834bb966a35aed04f6fbf0af5bf2be74ed7f4b9d5ecae7"
+        },
+        "version": "1.0",
+        "artifact_sha256": "d15cea6fa2a111acb82de5dcc05ff7cfab9da3111a407f0eb8498b4d97c41592",
+        "archive_sha256": "f917e562778d8a4f1d1880d9a0187765233395700ba3693899fc9acde01df0c3",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "piflow_z_score@1.0",
+      "artifact_sha256": "841b530ecc44b39d1c5b6a27f6dd53a18bc7c8afded316893d8007a407e74129",
+      "source_sha256": "af54c7ba0f7c94c660cc8046f98a203bfc9b0db834f95886f4cda8a4441161d3",
+      "status": "passed",
+      "checks": {
+        "repository": "https://github.com/cas-bigdatalab/piflow",
+        "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+        "operator": "piflow_z_score",
+        "sources": {
+          "piflow-bundle/src/main/scala/cn/piflow/bundle/normalization/ZScore.scala": "bb3512ac92aa05fd517afacdd63c2e00639953555ab53f66fa83411b0127f4a8"
+        },
+        "version": "1.0",
+        "artifact_sha256": "841b530ecc44b39d1c5b6a27f6dd53a18bc7c8afded316893d8007a407e74129",
+        "archive_sha256": "af54c7ba0f7c94c660cc8046f98a203bfc9b0db834f95886f4cda8a4441161d3",
+        "status": "passed"
+      }
+    }
+  ],
+  "published_data_operator_names": 95,
+  "new_data_operators_in_latest_batch": 11,
+  "standalone_jobs": [
+    {
+      "operator": "piflow_select_field@1.0",
+      "rows": 3,
+      "output_sha256": "f958fe43a5628875c64f2c363f21fd1c6ff0dafb0aa70cee6b8e180cef9463a1"
+    },
+    {
+      "operator": "piflow_fork@1.0",
+      "rows": 3,
+      "output_sha256": "8bffae52b4e4aac3fdf6e16d7a2b155d3f4feb3f745ddc348be4a6f487d98627"
+    },
+    {
+      "operator": "piflow_excel_read@1.0.1",
+      "rows": 2,
+      "output_sha256": "4872a8ceece95f83364ae40a1062abaaa0bc91dff068c897fa3bca2d4ff7fc41"
+    },
+    {
+      "operator": "piflow_add_day_id@1.0",
+      "rows": 3,
+      "output_sha256": "84ae8e10add6fa20caa057c2e9316a4955d64891d68838e45f8ed0cac614d261"
+    },
+    {
+      "operator": "piflow_average_temperature@1.0",
+      "rows": 2,
+      "output_sha256": "90e1d72d978ba2946c5bc7066c1b9b5e84a97917e4487513a53b09cd15e5662a"
+    },
+    {
+      "operator": "piflow_complement_by_memcache@1.0",
+      "rows": 2,
+      "output_sha256": "8a28c46f8d64aa1b900e2dc45c116b6d03915fd0115d61bcbd7b64d8b087c685"
+    },
+    {
+      "operator": "piflow_data_sort@1.0",
+      "rows": 3,
+      "output_sha256": "3f7630fec83014b2487a6824a037670d9989df9a7e5ba453a62e56882b32eb7e"
+    },
+    {
+      "operator": "piflow_excel_parser@1.0",
+      "rows": 2,
+      "output_sha256": "dcf9a74caf251a3ca4967f8fd12531cbb0fee2afcf62e8286fabab782e90a396"
+    },
+    {
+      "operator": "piflow_folder_csv_parser@1.0",
+      "rows": 2,
+      "output_sha256": "2822a3499f159bdeb19b6da38de5683f58c6de9afa6fd5ef1b598e155d154bdb"
+    },
+    {
+      "operator": "piflow_load_graph@1.1",
+      "rows": 2,
+      "output_sha256": "a50a9196fc0dc73a21515e6ccefb1f050966df76ad43f2753da87956b818e7c2"
+    },
+    {
+      "operator": "piflow_pdf_parser@1.0",
+      "rows": 1,
+      "output_sha256": "a4290c31f926079d58810cbf56adf51ffd29041c6d4047cc8d73d91c911cf907"
+    },
+    {
+      "operator": "piflow_rdf_to_df@1.0",
+      "rows": 2,
+      "output_sha256": "53eefe9cf0d245ceaf6ab548c03483ba74b34efb2e37a7920d31b3ee036ab2b6"
+    },
+    {
+      "operator": "piflow_word_spliter@1.0",
+      "rows": 2,
+      "output_sha256": "7846e0ab2c7f8b27153bb36ac6a73bedc8d1b5bec149a796ace670c77b8fec13"
+    },
+    {
+      "operator": "piflow_bio_project_data@1.0",
+      "rows": 1,
+      "output_sha256": "ba1ee8844e8fce72fe49b192d9853cfd7db321298d304295994860f230f618b9"
+    },
+    {
+      "operator": "piflow_bio_sample@1.0",
+      "rows": 1,
+      "output_sha256": "c3bdd2c1912f58195f0d60741b7bbb8d5bf8ab2c1a63a229cede57969fbf4939"
+    },
+    {
+      "operator": "piflow_go_data@1.0",
+      "rows": 1,
+      "output_sha256": "d1a338a5e6cc9429473b939c992625eb8cdd031628073d66a9e7ef1f8eb33fb4"
+    },
+    {
+      "operator": "piflow_medline_data@1.0",
+      "rows": 1,
+      "output_sha256": "620305bdf3d9588b0073f8e7703e7a8cd0e96b2a060994741bdc773779d0e369"
+    },
+    {
+      "operator": "piflow_dataframe_row_parser@1.0",
+      "rows": 2,
+      "output_sha256": "b636ef1ed454d92146c224d4d2ba547ee0fade852d9ffb156c3832c328eaaf0b"
+    },
+    {
+      "operator": "piflow_embl_data@1.0",
+      "rows": 1,
+      "output_sha256": "d2ef0465d9c7543edf4f5685567fd2fe8547a6040f4afc2a0e3be47e05fb3c38"
+    },
+    {
+      "operator": "piflow_ensembl@1.0",
+      "rows": 1,
+      "output_sha256": "278cd82b27c510c18511b0bb90c8022e32bbab6e467007e6c5c2547d6068afea"
+    },
+    {
+      "operator": "piflow_genbank_data@1.0",
+      "rows": 1,
+      "output_sha256": "06542b3015895754ee585f379874b1fadaa716d20eef48da8476a54829a822f4"
+    },
+    {
+      "operator": "piflow_gene@1.0",
+      "rows": 1,
+      "output_sha256": "222768d8a08f35e36b0ea963bed9fcecaac4cbc59ab4b1cce63101f998d1dc7c"
+    },
+    {
+      "operator": "piflow_interpro_data@1.0",
+      "rows": 1,
+      "output_sha256": "205a0b8a819e66365fbe5098bc81901382e6a015c972b3cea179f0a2021acf3a"
+    },
+    {
+      "operator": "piflow_pathway@1.0",
+      "rows": 1,
+      "output_sha256": "14db2e5ba4ebcae8b90b83fe0f6e48f86150ebd139bc4f6cd6b0024310fe0e3e"
+    },
+    {
+      "operator": "piflow_pdb_data@1.0",
+      "rows": 1,
+      "output_sha256": "c951d5c55fc2b88bd8d575dde680330c15099b01904cdc3fb8f87082cd08c98a"
+    },
+    {
+      "operator": "piflow_pfam_data@1.0",
+      "rows": 1,
+      "output_sha256": "d2ea1c4dfeca2b02bda1c5073b05b29fe72c8adbb9355b478935eca3f1d55211"
+    },
+    {
+      "operator": "piflow_swissprot_data@1.0",
+      "rows": 1,
+      "output_sha256": "052af10ea24f2397638aa84081100e827e8575adceb5c3c1dbafc5ba69d8cea8"
+    },
+    {
+      "operator": "piflow_taxonomy_data@1.0",
+      "rows": 1,
+      "output_sha256": "b94358833bf9e22a9429262088d58866b6abda1fd7b7e3b5e82d4564cf29f8b4"
+    }
+  ]
+}

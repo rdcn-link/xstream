@@ -44,7 +44,7 @@ steps:
 上下游以有界缓冲并发运行。故障、取消、超时会终止本次尝试并释放资源。整 Job 重试与超时通过独立的[执行策略 YAML](execution-policy_zh.md) 配置。重试可能重复外部副作用，业务算子需要提供适当的幂等机制。
 
 
-当前协作示例已发布的算子、参数和完整输入输出示例见[算子库清单](https://github.com/rdcn-link/xstream-codex/blob/main/docs/operator-catalog_zh.md)。
+当前协作示例已发布的算子、参数和完整输入输出示例见[算子库清单](https://github.com/rdcn-link/xstream/blob/main/docs/operator-catalog_zh.md)。
 
 
 步骤可选 `description` 为最多 8192 个字符的多行说明，随 Job 保存及下发，不影响执行。示例：

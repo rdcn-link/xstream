@@ -20,7 +20,7 @@ Requires JDK 17, sbt, Python 3 and PyArrow. Publish local dependencies from the 
 
 The builder generates independent entrypoints, compiles the thin JAR and verifies 100 input/output examples. Output is `examples/operators/common-scala/target/catalog`. Publication shares code, runtime and source blobs, submitting each operator through the token-authenticated HTTP API; every successful entry is immediately browsable. Versions cannot be overwritten; use a new version when changing code. Repeated publication accepts only identical manifests. Use HTTPS remotely. Downloadable sources contain implementation, build files, entrypoints, test samples and bilingual instructions. They depend on this project's SDK and build helpers; build from the project root using the commands above.
 
-Reference `operator: scala_text_uppercase@1.0` in an existing workflow, bind input to `source` and consume output with `port: result`. For example, `scala_text_replace@1.0` takes `params: {old: ",", new: ";"}`. See the [complete Union workflow](https://github.com/rdcn-link/xstream-codex/blob/main/examples/xstream/read.yaml) and [operator authoring guide](../../../docs/operator-authoring.md).
+Reference `operator: scala_text_uppercase@1.0` in an existing workflow, bind input to `source` and consume output with `port: result`. For example, `scala_text_replace@1.0` takes `params: {old: ",", new: ";"}`. See the [complete Union workflow](https://github.com/rdcn-link/xstream/blob/main/examples/xstream/read.yaml) and [operator authoring guide](../../../docs/operator-authoring.md).
 
 ## Parameters and input/output examples
 

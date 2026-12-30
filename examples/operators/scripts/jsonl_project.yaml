@@ -1,5 +1,7 @@
 name: script_jsonl_project
-version: '1.0'
+version: '1.1'
+role: transform
+type: script
 description: Select top-level fields from JSONL objects without buffering the complete
   stream.
 icon:
@@ -9,6 +11,9 @@ inputs:
     representations:
     - bytes
     formats: []
+outputs:
+  result:
+    view: bytes
 parameters:
   type: object
   properties:
@@ -33,7 +38,43 @@ parameters:
   additionalProperties: false
 language: python
 entrypoint: script_jsonl_project
-runtime: python-arrow@2.0
+runtime: python-arrow@2.1
 source_public: true
-dependencies:
-  provider: python
+documentation:
+  inputs:
+    source: UTF-8 JSONL with one object per nonblank line.
+  outputs:
+    result: UTF-8 JSONL with selected fields in the requested order.
+  parameters:
+    fields:
+      help: Provide unique top-level field names in the desired order.
+      example:
+      - station_id
+      - temperature
+    missing:
+      help: Use null to fill missing fields or error to stop on the first missing field.
+      example: 'null'
+  example_job: |
+    # Replace the context: URI with an accessible Item.
+    name: Select observation fields
+    steps:
+    - id: read
+      operator: item_source@1.0
+      inputs: {}
+      params:
+        uri: context:/examples/observations.jsonl
+        view: bytes
+    - id: transform
+      operator: script_jsonl_project@1.1
+      inputs:
+        source: read:result
+      params:
+        fields:
+        - station_id
+        - temperature
+        missing: 'null'
+    - id: receive
+      operator: client_sink@1.0
+      inputs:
+        result: transform:result
+      params: {}

@@ -1,0 +1,14 @@
+datasets:
+  rag_demo:
+    provider: directory
+    source:
+      root: examples/operators/rag/data
+remote_operator_library_urls: [http://127.0.0.1:8820]
+operator_cache: .xstream-operators/rag-demo
+execution_directory: .xstream-executions/rag-demo
+inline_runtimes:
+  rag_python:
+    image: xstream/operator-python:1.0
+    executor: python
+operator_fusion: isolated
+max_concurrent_tasks: 10

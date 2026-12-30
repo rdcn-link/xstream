@@ -11,7 +11,7 @@ for path in root.rglob('*.sbt'):
     if 'target' in path.parts:
         continue
     source = path.read_text()
-    for name in re.findall(r'"io.github.rdcn-link"\s*%%?\s*"([^"]+)"', source):
+    for name in re.findall(r'"cn.conodata"\s*%%?\s*"([^"]+)"', source):
         if not name.startswith('xstream-'):
             errors.append(f'{path.relative_to(root)}: external project artifact {name}')
     for reference in re.findall(r'RootProject\(file\("([^"]+)"\)\)', source):

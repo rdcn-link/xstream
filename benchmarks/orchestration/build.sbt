@@ -13,4 +13,4 @@ lazy val catalog = RootProject(file("../../xstream-data/xstream-data-catalog-sta
 lazy val formats = RootProject(file("../../xstream-data/xstream-data-formats-basic"))
 lazy val executors = RootProject(file("../../plugins/xstream-plugin-operator-executors"))
 dependsOn(files, catalog, formats, executors)
-libraryDependencies += "io.github.rdcn-link" %% "xstream-plugin-execution-file" % "0.1.0-SNAPSHOT"
+libraryDependencies += "cn.conodata" %% "xstream-plugin-execution-file" % "0.1.0-SNAPSHOT"

@@ -96,7 +96,7 @@ python3 scripts/test-job-designer.py --url http://localhost:8840 \
 
 属性面板采用固定右侧栏，默认隐藏，双击步骤或选择 Client Sink 时展开，占用独立列而不遮挡画布；关闭后空间还给画布。左右侧栏均通过边缘窄条箭头折叠与展开。右侧展开时显示 `>`，折叠后显示 `<`；左侧方向相反。点击画布空白处、连线或按 Esc 不会自动隐藏属性侧栏。顶部直接展示具有清晰边框和立体层次的 **Step** 与 **Parameters** 标签页。底部编辑区默认收起，点击标签展开，使用箭头按钮收起；画布优先占用窗口空间，页面本身不滚动。
 
-属性面板分为 **Step**、**Parameters** 和 **Outputs** 三个标签页。Parameters 根据算子必需的静态 `parameters` 契约生成：名称和类型来自声明，同时显示说明、默认值、枚举及范围。可选参数需显式启用，未启用的参数不写入 Job。对象、数组及完整值变量（`$VAR_NAME`）通过表单配置。属性和参数的合法修改自动保存并同步 YAML，保留类型；连续输入合并为可撤销的编辑操作。详见[参数契约](https://github.com/rdcn-link/xstream-codex/blob/main/docs/operator-parameters_zh.md)。
+属性面板分为 **Step**、**Parameters** 和 **Outputs** 三个标签页。Parameters 根据算子必需的静态 `parameters` 契约生成：名称和类型来自声明，同时显示说明、默认值、枚举及范围。可选参数需显式启用，未启用的参数不写入 Job。对象、数组及完整值变量（`$VAR_NAME`）通过表单配置。属性和参数的合法修改自动保存并同步 YAML，保留类型；连续输入合并为可撤销的编辑操作。详见[参数契约](https://github.com/rdcn-link/xstream/blob/main/docs/operator-parameters_zh.md)。
 
 启动配置提供 `local_catalog`、`nodes` 和 `remote_operator_library_urls`。浏览器 Target 默认为 Local，可切换到配置节点；不能输入任意服务地址或凭据。打开页面时独立加载两个服务，精简页头显示状态及故障信息；上游恢复后刷新页面即可重试。
 
@@ -154,7 +154,7 @@ npm run build
 
 输出预览位于右侧 **Outputs** 标签页。参数和连线变化自动更新各端口的结构。未接齐输入的步骤单独显示缺失端口，上游及无关分支的成功结构不受影响。
 
-样例由算子的 `previewOutputs`（JVM）或 `preview_outputs`（Python）接口提供，不由界面依据 Schema 合成。所有算子必须实现样例接口；当前输入无法生成样例时明确报告原因。每个端口默认最多 10 行、16 KiB（按序列化后的 UTF-8 JSON 计），单次图预览的样例总量最多 256 KiB；截断会明确标记。结构推导与样例请求分离：结构逐步骤返回后，后续样例请求附带 `preview: {max_rows: 10, max_bytes: 16384}`。样例方法不调用完整作业的处理入口。`item_source` 的样例来自受限源读取，records 保留字段结构，bytes 用 Base64 展示。详见[结构推导与样例接口](https://github.com/rdcn-link/xstream-codex/blob/main/docs/structure-inference_zh.md)。
+样例由算子的 `previewOutputs`（JVM）或 `preview_outputs`（Python）接口提供，不由界面依据 Schema 合成。所有算子必须实现样例接口；当前输入无法生成样例时明确报告原因。每个端口默认最多 10 行、16 KiB（按序列化后的 UTF-8 JSON 计），单次图预览的样例总量最多 256 KiB；截断会明确标记。结构推导与样例请求分离：结构逐步骤返回后，后续样例请求附带 `preview: {max_rows: 10, max_bytes: 16384}`。样例方法不调用完整作业的处理入口。`item_source` 的样例来自受限源读取，records 保留字段结构，bytes 用 Base64 展示。详见[结构推导与样例接口](https://github.com/rdcn-link/xstream/blob/main/docs/structure-inference_zh.md)。
 
 `item_source` 未显式选择 `view` 时，根据 Item 元信息优先选择 records，不支持时使用 bytes；显式选择始终保留。设计器展示自动选择的实际视图，YAML 中省略自动选择的 `view`，执行端也采用相同规则。例如 `dacp://localhost:19860/ds-6zmr-crvh/benchmark` 的 records 视图可返回站点、时间、温度、湿度及质量字段的 Schema。
 
@@ -162,7 +162,7 @@ npm run build
 
 结构推导按步骤跟踪。算子、参数、输入绑定和被引用的变量发生变化时，使该步骤及其下游结果失效；独立分支和上游结果继续展示并复用。删除下游步骤不会重新推导保留的步骤。移动、选中、重命名、调整步骤顺序、切换侧栏或修改 Job 输出绑定不会触发推导。结构与样例结果分别跟踪。服务端比较变量解析后的参数和依赖指纹，因此修改无关变量不会调用未变化的算子。
 
-Schema 的界面类型名称参见[结构推导文档](https://github.com/rdcn-link/xstream-codex/blob/main/docs/structure-inference_zh.md#界面中的-schema-类型名称)，步骤框与 Outputs 统一展示，保留嵌套层级、时间单位与可空性。
+Schema 的界面类型名称参见[结构推导文档](https://github.com/rdcn-link/xstream/blob/main/docs/structure-inference_zh.md#界面中的-schema-类型名称)，步骤框与 Outputs 统一展示，保留嵌套层级、时间单位与可空性。
 
 步骤框的结构采用紧凑的两列表格，分别展示字段名和统一类型名，无额外表头。字段较多时在表格区域滚动，长字段名和类型省略显示，悬停查看完整内容；右侧 Outputs 提供完整结构。
 

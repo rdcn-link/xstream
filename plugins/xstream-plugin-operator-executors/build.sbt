@@ -1,8 +1,9 @@
-organization := "io.github.rdcn-link"
+organization := "cn.conodata"
 version := "0.1.0-SNAPSHOT"
 name := "xstream-plugin-operator-executors"
 scalaVersion := "2.13.16"
-libraryDependencies += "io.github.rdcn-link" %% "xstream-execution-api" % "0.1.0-SNAPSHOT"
+lazy val executionApi = RootProject(file("../../xstream-execution-api"))
+dependsOn(executionApi)
 libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.19" % Test
 
 lazy val operatorSdk = RootProject(file("../../xstream-operator-sdk/jvm"))

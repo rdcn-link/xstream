@@ -101,7 +101,7 @@ final class JvmDependencies extends DependencyEnvironmentProvider {
       }}
     }
     require(values.forall(_.matches("[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[A-Za-z0-9_.+-]+")),"use exact Maven coordinates; export resolved versions instead of properties or ranges")
-    require(!values.exists(v=>v.startsWith("org.apache.arrow:") || v.startsWith("io.github.rdcn-link:xstream-")),"shared Arrow and XStream APIs belong to the runtime")
+    require(!values.exists(v=>v.startsWith("org.apache.arrow:") || v.startsWith("cn.conodata:xstream-")),"shared Arrow and XStream APIs belong to the runtime")
     values.distinct.sorted
   }
   def resolve(r:DependencyRequest,work:Path,check:()=>Unit):JsonNode={

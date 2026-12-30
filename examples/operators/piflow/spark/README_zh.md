@@ -33,3 +33,9 @@ tar -xzf /tmp/dacp-piflow-deps/pyspark-4.0.1.tar.gz \
 当前适配关闭自适应查询与自动广播关联，限制 RPC/shuffle 线程，并将 EC 的二十个分区调整为两个，以减少容器线程压力。完整修正和未移植项见 [移植审阅表](../review_zh.md)。Reichstein 使用父目录的 Python 实现，不通过此 Spark 构建器构建。
 
 仓库只接收源码，旧示例中的本地构建仅用于开发验证；公开发布采用[源码提交与审核流程](../../../../docs/operator-submission_zh.md)。
+
+## 已发布的共享运行时
+
+仓库运行时 `piflow-ecoflow-spark@1.0` 使用 `RepositoryRuntime.Dockerfile` 将当前的 XStream 执行 API、JVM 算子 SDK、算子契约、数据核心库、Scala 编译器和上游最小二乘辅助类加入 Spark 基础运行时。把这些 JAR 置于构建上下文的 `lib/` 目录，保持基础运行时中的 Spark 发行包，并将基础镜像的本地标识作为 `SPARK_BASE`。将产物保存为 gzip 压缩的 Docker 归档，连同镜像标识传给 `register_runtime.py`。编译和执行共享此归档。源码包由仓库构建，依赖由运行时提供。
+
+适配器接收简单列标识符和表示数值的字符串。可选的阈值条件支持用 `AND` 和 `OR` 组合字段与数值的比较。设计器可展示声明的 records 输出，Spark 步骤执行时确定具体输出结构。

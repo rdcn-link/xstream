@@ -1,5 +1,6 @@
 """Replace literal text within UTF-8 lines without buffering a complete stream."""
 from script_support import parameters, lines, infer, preview
+from script_transforms import replace_text
 from xstream_operator import run_operator
 
 
@@ -17,13 +18,8 @@ def validate(params):
 def process(ctx):
     p = validate(ctx.params)
     out = ctx.bytes_output('result', 'text')
-    for line in lines(ctx.input('source')):
-        # Split/join avoids allocating an expanded line when a short match repeats.
-        for index, part in enumerate(line.split(p['find'])):
-            if index:
-                out.write(p.get('replacement', '').encode('utf-8'))
-            if part:
-                out.write(part.encode('utf-8'))
+    for chunk in replace_text(lines(ctx.input('source')), p['find'], p.get('replacement', '')):
+        out.write(chunk.encode('utf-8'))
 
 
 def infer_outputs(inputs, params):

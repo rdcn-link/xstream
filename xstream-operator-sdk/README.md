@@ -22,7 +22,7 @@ cd examples/operators/scala
 sbt package
 ```
 
-The build dependency is `"io.github.rdcn-link" %% "xstream-operator-sdk" % "0.1.0-SNAPSHOT" % Provided`. The shared JVM runtime supplies the SDK through `/opt/lib/*`; rebuild its image after updating.
+The build dependency is `"cn.conodata" %% "xstream-operator-sdk" % "0.1.0-SNAPSHOT" % Provided`. The shared JVM runtime supplies the SDK through `/opt/lib/*`; rebuild its image after updating.
 
 ```scala
 import com.fasterxml.jackson.databind.JsonNode

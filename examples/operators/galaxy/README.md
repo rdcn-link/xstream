@@ -2,11 +2,13 @@
 
 [中文](README_zh.md)
 
-200 source-published Scala operators adapt reviewed Galaxy Devteam, Community and IUC tools for Arrow bytes streams. This page covers twenty text and core genomics adapters; the [complete extension reference](../../../docs/galaxy-operators.md) describes the remaining 180 text, table and biological adapters, their supported scope and limitations. Original scripts, XML definitions, golden fixtures and licenses are retained in `upstream/` and `upstream-extended/` and `upstream-dependencies/`; the corresponding manifests record pinned revisions and SHA-256 hashes. These are independent adaptations of selected tools, not the complete Galaxy tool collection or a Galaxy workflow importer.
+The Scala suite provides 208 source-published operators that adapt reviewed Galaxy Devteam, Community and IUC tools for Arrow bytes streams. This page covers twenty text and core genomics adapters; the [complete extension reference](../../../docs/galaxy-operators.md) describes the remaining 188 text, table and biological adapters, their supported scope and limitations. Original scripts, XML definitions, golden fixtures and licenses are retained in `upstream/` and `upstream-extended/` and `upstream-dependencies/`; the corresponding manifests record pinned revisions and SHA-256 hashes. These are independent adaptations of selected tools, not the complete Galaxy tool collection or a Galaxy workflow importer.
+
+The [Python adapters](portable/README.md) add 292 steps for Datamash, image processing, text, jq, SQLite queries, BIOM tables, graph exchange and rolling statistics. Both suites use the Arrow bytes View.
 
 ## Choose an operator
 
-For the remaining 180 adapters, see [Galaxy streaming operator adapters](../../../docs/galaxy-operators.md).
+For the remaining 188 adapters, see [Galaxy streaming operator adapters](../../../docs/galaxy-operators.md).
 
 The twenty operators below use version `1.0` (`galaxy_tabular_to_fasta`: `1.0.1`), one `source` bytes input and one `result` bytes output. Text is UTF-8. They implement structure inference and bounded output samples using the JVM SDK. A `bytes` output describes tabular text; these tools do not claim an Arrow records schema. Connect a suitable text/TSV parser when records are required. The shared runtime is `jvm-arrow@2.1`; artifacts are thin JARs with no new runtime dependencies.
 
@@ -77,11 +79,11 @@ The line-oriented tools in the table above read input across Arrow batches witho
 ## Publish sources
 
 ```bash
-python3 publish.py --url http://localhost:8820 \
+python3 publish.py --url http://localhost:8820 --runtime jvm-items@1.0 \
   --token-file /secure/publisher.token --output /tmp/galaxy-publication
 ```
 
-This submits 200 source archives for the repository's isolated Scala build and leaves them pending review. To submit one tool, append its short name, such as `cut_columns`. An administrator can add `--approve-password-file /secure/admin-password`; this mode waits for the build, downloads and verifies each candidate artifact, assigns the `Galaxy`, `Text processing` and `Tabular data` categories (or `Galaxy`, `FASTA` and `Bioinformatics` for FASTA tools, and `Galaxy`, `SAM`, `Bioinformatics` for SAM tools) and a trust score of 4, approves it, and checks that the public download matches the verified candidate. Test failure stops publication. Credentials are read from separate files and never packaged or printed. HTTPS is required for remote publication. The trust score is an assessment, not a safety guarantee. Review records and artifact test reports are written under `--output`.
+This submits 208 source archives for the repository's isolated Scala build and leaves them pending review. To submit one tool, append its short name, such as `cut_columns`. An administrator can add `--approve-password-file /secure/admin-password`; this mode waits for the build, downloads and verifies each candidate artifact, assigns the `Galaxy`, `Text processing` and `Tabular data` categories (or `Galaxy`, `FASTA` and `Bioinformatics` for FASTA tools, and `Galaxy`, `SAM`, `Bioinformatics` for SAM tools) and a trust score of 4, approves it, and checks that the public download matches the verified candidate. Test failure stops publication. Credentials are read from separate files and never packaged or printed. HTTPS is required for remote publication. The trust score is an assessment, not a safety guarantee. Review records and artifact test reports are written under `--output`.
 
 Each archive contains the Scala implementation, upstream evidence, bilingual instructions, validation scripts and complete license texts; the published JAR includes `META-INF/LICENSE`, `META-INF/NOTICE` and its operator definition. Source visibility is public. See [source submission](../../../docs/operator-submission.md) for repository administration and build prerequisites.
 
@@ -187,7 +189,7 @@ xstream-engine/target/universal/stage/bin/xstream-runner examples/operators/gala
 
 ## Extended collection
 
-See [Galaxy operators](../../../docs/galaxy-operators.md) for 180 additional adapters, supported scope, memory bounds, provenance and run commands. Every tool has a complete Job, input fixture and regression expectation. Reviewed sources and license notices accompany the submission.
+See [Galaxy operators](../../../docs/galaxy-operators.md) for 188 additional adapters, supported scope, memory bounds, provenance and run commands. Every tool has a complete Job, input fixture and regression expectation. Reviewed sources and license notices accompany the submission.
 
 ## Composed examples
 

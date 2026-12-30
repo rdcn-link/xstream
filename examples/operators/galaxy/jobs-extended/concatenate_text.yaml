@@ -1,0 +1,24 @@
+name: Concatenate two UTF-8 text streams in order.
+steps:
+- id: read
+  operator: item_source@1.0
+  inputs: {}
+  params:
+    uri: context:/galaxy/extended/concatenate_text.txt
+    view: bytes
+- id: read_reference
+  operator: item_source@1.0
+  inputs: {}
+  params:
+    uri: context:/galaxy/extended/concatenate_text-reference.txt
+    view: bytes
+- id: process
+  operator: galaxy_concatenate_text@1.0
+  inputs:
+    source: read
+    reference: read_reference
+  params: {}
+- id: client_sink
+  operator: client_sink@1.0
+  inputs:
+    result: process

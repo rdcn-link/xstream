@@ -1,7 +1,7 @@
 {
   "status": "passed",
-  "completed": 180,
-  "total": 180,
+  "completed": 188,
+  "total": 188,
   "jobs": [
     {
       "operator": "galaxy_reverse_lines@1.0",
@@ -1082,6 +1082,54 @@
       "job": "jobs-extended/emboss_pepwheel.yaml",
       "status": "passed",
       "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><circle cx=\"200\" cy=\"200\" r=\"150\" fill=\"none\" stroke=\"#94a3b8\"/><circle cx=\"350.000000\" cy=\"200.000000\" r=\"13\" fill=\"#cffafe\"/><text x=\"350.000000\" y=\"204.000000\" text-anchor=\"middle\" font-size=\"12\">A</text></svg>\n"
+    },
+    {
+      "operator": "galaxy_concatenate_text@1.0",
+      "job": "jobs-extended/concatenate_text.yaml",
+      "status": "passed",
+      "output": "a\t1\nb\t2\nc\t3\n"
+    },
+    {
+      "operator": "galaxy_filter_tabular@1.0",
+      "job": "jobs-extended/filter_tabular.yaml",
+      "status": "passed",
+      "output": "7\tred\t1\n8\tblue\t2\n"
+    },
+    {
+      "operator": "galaxy_table_compute@1.0",
+      "job": "jobs-extended/table_compute.yaml",
+      "status": "passed",
+      "output": "site\tvalue\nnorth\t2.000000\nsouth\t3.000000\n"
+    },
+    {
+      "operator": "galaxy_summary_statistics@1.0",
+      "job": "jobs-extended/summary_statistics.yaml",
+      "status": "passed",
+      "output": "#sum\tmean\tstdev\t0%\t25%\t50%\t75%\t100%\n10.000000\t2.500000\t1.290994\t1.000000\t1.750000\t2.500000\t3.250000\t4.000000\n"
+    },
+    {
+      "operator": "galaxy_table_to_geojson@1.0",
+      "job": "jobs-extended/table_to_geojson.yaml",
+      "status": "passed",
+      "output": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[20.0,10.0]},\"properties\":{\"name\":\"Lake\"}}]}\n"
+    },
+    {
+      "operator": "galaxy_jq_path@1.0",
+      "job": "jobs-extended/jq_path.yaml",
+      "status": "passed",
+      "output": "8\nnull\n"
+    },
+    {
+      "operator": "galaxy_interval_weighted_average@1.0",
+      "job": "jobs-extended/interval_weighted_average.yaml",
+      "status": "passed",
+      "output": "chr1\t0\t10\t3.6000\nchr2\t0\t1\tNA\n"
+    },
+    {
+      "operator": "galaxy_draw_stacked_barplot@1.0",
+      "job": "jobs-extended/draw_stacked_barplot.yaml",
+      "status": "passed",
+      "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 340\" role=\"img\">\n<title>Stacked counts by criterion</title>\n<rect x=\"42\" y=\"26.000000\" width=\"66\" height=\"230.000000\" fill=\"#2563eb\"><title>A&amp;B: 2.0</title></rect>\n<text x=\"42\" y=\"276\">morning</text>\n<text x=\"42\" y=\"310\" fill=\"#2563eb\">A&amp;B</text>\n</svg>\n"
     }
   ]
 }

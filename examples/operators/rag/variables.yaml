@@ -1,0 +1,6 @@
+CORPUS_URI: context:/rag_demo/corpus.jsonl
+QUESTION: How can RAG lose information during parsing, chunking and indexing?
+CHUNK_SIZE: 240
+OVERLAP: 40
+TOP_K: 3
+GENERATION: extractive

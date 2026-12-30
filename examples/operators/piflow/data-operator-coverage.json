@@ -1,0 +1,2156 @@
+{
+  "repository": "https://github.com/cas-bigdatalab/piflow",
+  "branches": {
+    "EcoFlow": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+    "PiFlow-1.5": "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+    "PiFlow-V0.9-Flink": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+    "PiFlow-datacenter": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+    "PiFlow-spark3": "366dbed0f65ff8f3301ade2e9b24ade8e07d95d1",
+    "PiFlow-v0.6": "3b751243e8803ccb175b369a090f911ea1ecd474",
+    "PiFlow-v0.7": "192fec43ee852b5e1ffb9577ec8ccbf3023c2ef6",
+    "PiFlow-v0.8": "577a9af306090695dff43ad0ff90c8dbe936aa0d",
+    "PiFlow-v0.9": "5bb7d64efd04128b84b3448ef17b5df91b9b15a3",
+    "PiFlow-v1.0": "fac970feb390b86a999ec259fa7c181ab501d1f8",
+    "PiFlow-v1.1": "bb7ba68b4e8c09ed761d68874c809f3473ef8143",
+    "PiFlow-v1.2": "8466c655f6a75673e9c3bdbe0e57a5fce0b3766d",
+    "PiFlow-v1.3": "78e249e578f73982d58d2faa8349df5bd2b85944",
+    "PiFlow-v1.4": "6fc9d3779b78784b7322aec1b3c1e623f172fc98",
+    "PiFlow-v1.5": "bc0201e0dc5a5e3d3999d62a080f4ca9a96f75c1",
+    "PiFlow-v1.6": "a679dc3ca7c6d804e5265e6b35fdd33a0840e161",
+    "PiFlow-v1.8": "711e57f577440bde8f36f1ef4c4986073f370b69",
+    "PiFlow-v1.9": "e0242513a064dc51440e748861f51fdb0c6f6286",
+    "PiFlow-v1.9.5": "777361c4e72b2c5457479683916b7c8e635289ff",
+    "PiFlow_NADC": "f9bb5542e253fddea75a338a8dd476270f86ce59",
+    "ScientificBigData": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+    "cross_dag": "7f6cf42e091415d29196f4236598e5dba2162574",
+    "cross_dag_172": "9ad3c4cc0e045881d1d9285d8061016d94aea76c",
+    "dev": "da1ce1ebab18fd50488bb4eaba0db37c15e1ae1d",
+    "dev_python": "1df501f3e07d814b84a35527905f1895d3afa54a",
+    "master": "ad8d0108a54a4257307d4946dc9250e26f24c63f",
+    "merge_20230924": "64c291c94148486c3bf5bac64139d494d2bfb8ea",
+    "piflow-ai": "ee90608147afcae4e4ad9b5c40b0410176176825",
+    "piflow-stable": "3a805c8d706d94a44807d1b2ad2ef263861aefac",
+    "piflow_spark-3.0.0": "04d4b6e44375fb59be3c565bcbce2034941c5509"
+  },
+  "counts": {
+    "existing_capability": 10,
+    "external_backend": 94,
+    "no_working_upstream": 3,
+    "outside_scope": 46,
+    "published": 95
+  },
+  "operators": [
+    {
+      "component": "FlowPort/FlowHttpInportReader",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/FlowPort/FlowHttpInportReader.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "FlowPort/FlowInportReader",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/FlowPort/FlowInportReader.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "FlowPort/FlowOutportWriter",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/FlowPort/FlowOutportWriter.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "TDengine/TDengineRead",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/TDengine/TDengineRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "TDengine/TDengineWrite",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/TDengine/TDengineWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "asr/ASR",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/asr/ASR.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "asr/ChineseSpeechRecognition",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/asr/ChineseSpeechRecognition.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "ceph/CephRead",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ceph/CephRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "ceph/CephWrite",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ceph/CephWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "clean/EmailClean",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/EmailClean.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_email_clean"
+    },
+    {
+      "component": "clean/IdentityNumberClean",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/IdentityNumberClean.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_identity_number_clean"
+    },
+    {
+      "component": "clean/PhoneNumberClean",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/PhoneNumberClean.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_phone_number_clean"
+    },
+    {
+      "component": "clean/ProvinceClean",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/ProvinceClean.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_province_clean"
+    },
+    {
+      "component": "clean/TitleClean",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/clean/TitleClean.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_title_clean"
+    },
+    {
+      "component": "clickhouse/ClickhouseRead",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/clickhouse/ClickhouseRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "clickhouse/ClickhouseWrite",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/clickhouse/ClickhouseWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "common/AddCache",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/AddCache.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "common/AddUUIDStop",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/AddUUIDStop.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_add_uuid_stop"
+    },
+    {
+      "component": "common/CheckPoint",
+      "branch": "PiFlow-1.5",
+      "commit": "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/common/CheckPoint.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "common/ConvertSchema",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/ConvertSchema.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_convert_schema"
+    },
+    {
+      "component": "common/ConvertSchemaType",
+      "branch": "PiFlow-v0.6",
+      "commit": "3b751243e8803ccb175b369a090f911ea1ecd474",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/common/ConvertSchemaType.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_convert_schema_type"
+    },
+    {
+      "component": "common/DataSort",
+      "branch": "PiFlow-1.5",
+      "commit": "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/common/DataSort.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_data_sort"
+    },
+    {
+      "component": "common/Distinct",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/Distinct.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_distinct"
+    },
+    {
+      "component": "common/DoFlatMapStop",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/common/DoFlatMapStop.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "common/DoMapStop",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/common/DoMapStop.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "common/DropField",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/DropField.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_drop_field"
+    },
+    {
+      "component": "common/ExecuteSQLStop",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/ExecuteSQLStop.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_execute_sql_stop"
+    },
+    {
+      "component": "common/FieldTypeConversion",
+      "branch": "PiFlow-1.5",
+      "commit": "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/common/FieldTypeConversion.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_field_type_conversion"
+    },
+    {
+      "component": "common/Filter",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/Filter.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_filter"
+    },
+    {
+      "component": "common/Fork",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/Fork.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_fork"
+    },
+    {
+      "component": "common/Join",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/Join.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_join"
+    },
+    {
+      "component": "common/Merge",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/Merge.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_merge"
+    },
+    {
+      "component": "common/MockData",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/MockData.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_mock_data"
+    },
+    {
+      "component": "common/Route",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/Route.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_route"
+    },
+    {
+      "component": "common/SelectField",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/SelectField.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_select_field"
+    },
+    {
+      "component": "common/Subtract",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/Subtract.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_subtract"
+    },
+    {
+      "component": "common/Trager",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/common/Trager.scala",
+      "status": "no_working_upstream",
+      "reason": "The upstream processing method is empty or has no working implementation."
+    },
+    {
+      "component": "csv/CsvParser",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/csv/CsvParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_csv_parser"
+    },
+    {
+      "component": "csv/CsvSave",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/csv/CsvSave.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_csv_save"
+    },
+    {
+      "component": "csv/CsvStringParser",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/csv/CsvStringParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_csv_string_parser"
+    },
+    {
+      "component": "csv/FolderCsvParser",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/csv/FolderCsvParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_folder_csv_parser"
+    },
+    {
+      "component": "elasticsearch/PutElasticsearch",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/elasticsearch/PutElasticsearch.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "elasticsearch/QueryElasticsearch",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/elasticsearch/QueryElasticsearch.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "elasticsearch/ReadElasticsearch",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/elasticsearch/ReadElasticsearch.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "es/FetchEs",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/es/FetchEs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "es/PutEs",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/es/PutEs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "es/QueryEs",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/es/QueryEs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "excel/ExcelParser",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/excel/ExcelParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_excel_parser"
+    },
+    {
+      "component": "excel/ExcelRead",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/excel/ExcelRead.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_excel_read"
+    },
+    {
+      "component": "excel/ExcelWrite",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/excel/ExcelWrite.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_excel_write"
+    },
+    {
+      "component": "excel/ExcelWriteMultipleSheets",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/excel/ExcelWriteMultipleSheets.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_excel_write_multiple_sheets"
+    },
+    {
+      "component": "excel/ExcelWriteSort",
+      "branch": "PiFlow-1.5",
+      "commit": "db177aa6d9b84d91078caa9a591574b1fe3cf20c",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/excel/ExcelWriteSort.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_excel_write_sort"
+    },
+    {
+      "component": "file/FetchFile",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/file/FetchFile.scala",
+      "status": "existing_capability",
+      "reason": "Read bytes from a logical Item URI.",
+      "operator": "item_source"
+    },
+    {
+      "component": "file/GetFile",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/file/GetFile.scala",
+      "status": "existing_capability",
+      "reason": "Read bytes from a logical Item URI.",
+      "operator": "item_source"
+    },
+    {
+      "component": "file/PutFile",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/file/PutFile.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "file/RegexTextProcess",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/file/RegexTextProcess.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_regex_text_process"
+    },
+    {
+      "component": "flux/dataCheck/ColumnCheck",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/dataCheck/ColumnCheck.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_column_check"
+    },
+    {
+      "component": "flux/dataCheck/ConsistencyCheck",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/dataCheck/ConsistencyCheck.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_consistency_check"
+    },
+    {
+      "component": "flux/dataCorrection/DRCoordinateRotation",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/dataCorrection/DRCoordinateRotation.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_dr_coordinate_rotation"
+    },
+    {
+      "component": "flux/dataCorrection/PFCoordinateRotation",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/dataCorrection/PFCoordinateRotation.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_pf_coordinate_rotation"
+    },
+    {
+      "component": "flux/dataCorrection/StorageItemEC",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/dataCorrection/StorageItemEC.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_storage_item_ec"
+    },
+    {
+      "component": "flux/dataCorrection/StorageItemPM_Hs",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/dataCorrection/StorageItemPM_Hs.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_storage_item_pm__hs"
+    },
+    {
+      "component": "flux/dataCorrection/StorageItemPM_LE",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/dataCorrection/StorageItemPM_LE.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_storage_item_pm_le"
+    },
+    {
+      "component": "flux/dataCorrection/WplCorrection",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/dataCorrection/WplCorrection.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_wpl_correction"
+    },
+    {
+      "component": "flux/exceptionValueHandling/DifferentialFiltering",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/exceptionValueHandling/DifferentialFiltering.scala",
+      "status": "no_working_upstream",
+      "reason": "The upstream processing method is empty or has no working implementation."
+    },
+    {
+      "component": "flux/exceptionValueHandling/RainfallDataCulling",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/exceptionValueHandling/RainfallDataCulling.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_rainfall_data_culling"
+    },
+    {
+      "component": "flux/exceptionValueHandling/ReichsteinCheck",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/exceptionValueHandling/ReichsteinCheck.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_reichstein_check"
+    },
+    {
+      "component": "flux/exceptionValueHandling/WildSpotCullingMDV_G",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/exceptionValueHandling/WildSpotCullingMDV_G.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_wild_spot_culling_mdv_g"
+    },
+    {
+      "component": "flux/exceptionValueHandling/WildSpotCullingMDV_I",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/exceptionValueHandling/WildSpotCullingMDV_I.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_wild_spot_culling_mdv_i"
+    },
+    {
+      "component": "flux/interpolationCalculation/CurrentAndPostValueInterpolation",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/interpolationCalculation/CurrentAndPostValueInterpolation.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_current_and_post_value_interpolation"
+    },
+    {
+      "component": "flux/interpolationCalculation/FrontAndBackValuesAreValid",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/interpolationCalculation/FrontAndBackValuesAreValid.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_front_and_back_values_are_valid"
+    },
+    {
+      "component": "flux/interpolationCalculation/MDV_G",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/interpolationCalculation/MDV_G.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_mdv_g"
+    },
+    {
+      "component": "flux/interpolationCalculation/MDV_I",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/interpolationCalculation/MDV_I.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_mdv_i"
+    },
+    {
+      "component": "flux/pretreatment/AddDayID",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/pretreatment/AddDayID.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_add_day_id"
+    },
+    {
+      "component": "flux/pretreatment/AddDayState",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/pretreatment/AddDayState.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_add_day_state"
+    },
+    {
+      "component": "flux/pretreatment/BatchFieldThresholdClean",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/pretreatment/BatchFieldThresholdClean.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_batch_field_threshold_clean"
+    },
+    {
+      "component": "flux/pretreatment/SingleFieldThresholdClean",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/flux/pretreatment/SingleFieldThresholdClean.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_single_field_threshold_clean"
+    },
+    {
+      "component": "ftp/DownloadFromFtpToHDFS",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ftp/DownloadFromFtpToHDFS.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "ftp/LoadFromFtpToHDFS",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ftp/LoadFromFtpToHDFS.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "ftp/UploadFromHdfsToFtp",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ftp/UploadFromHdfsToFtp.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "ftp/UploadToFtp",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ftp/UploadToFtp.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "graphx/LabelPropagation",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/graphx/LabelPropagation.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_label_propagation"
+    },
+    {
+      "component": "graphx/LoadGraph",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/graphx/LoadGraph.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_load_graph"
+    },
+    {
+      "component": "hbase/FetchHbase",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hbase/FetchHbase.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hbase/GetHbase",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hbase/GetHbase.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hbase/PutHbase",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hbase/PutHbase.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hbase/ReadHbase",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hbase/ReadHbase.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hdfs/DeleteHdfs",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hdfs/DeleteHdfs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hdfs/FileDownHdfs",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/hdfs/FileDownHdfs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hdfs/GetHdfs",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/hdfs/GetHdfs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hdfs/ListHdfs",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/hdfs/ListHdfs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hdfs/PutHdfs",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/hdfs/PutHdfs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hdfs/SaveToHdfs",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/hdfs/SaveToHdfs.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hdfs/SelectFilesByName",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/hdfs/SelectFilesByName.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_select_files_by_name"
+    },
+    {
+      "component": "hdfs/UnzipFilesOnHDFS",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hdfs/UnzipFilesOnHDFS.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_decompress_gzip"
+    },
+    {
+      "component": "hive/OptionalSelectHiveQL",
+      "branch": "PiFlow-v0.6",
+      "commit": "3b751243e8803ccb175b369a090f911ea1ecd474",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hive/OptionalSelectHiveQL.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hive/PutHive",
+      "branch": "PiFlow-v0.6",
+      "commit": "3b751243e8803ccb175b369a090f911ea1ecd474",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hive/PutHive.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hive/PutHiveMode",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/hive/PutHiveMode.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hive/PutHiveQL",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hive/PutHiveQL.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hive/PutHiveStreaming",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hive/PutHiveStreaming.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hive/SelectHiveQL",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/hive/SelectHiveQL.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hive/SelectHiveQLAppend",
+      "branch": "PiFlow-V0.9-Flink",
+      "commit": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hive/SelectHiveQLAppend.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hive/SelectHiveQLByJDBC",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hive/SelectHiveQLByJDBC.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "hive/SelectHiveQLRetract",
+      "branch": "PiFlow-V0.9-Flink",
+      "commit": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/hive/SelectHiveQLRetract.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "http/FileDownHDFS",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/http/FileDownHDFS.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "http/GetUrl",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/http/GetUrl.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "http/InvokeUrl",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/http/InvokeUrl.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "http/PostUrl",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/http/PostUrl.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "imageProcess/AnimalClassification",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/imageProcess/AnimalClassification.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "imageProcess/ImageProcess",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/imageProcess/ImageProcess.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "inner/StopTrigger",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/inner/StopTrigger.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "internetWorm/spider",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/internetWorm/spider.scala",
+      "status": "external_backend",
+      "reason": "Requires a graph database, document service or network acquisition service."
+    },
+    {
+      "component": "jdbc/DamengRead",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/DamengRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/DamengWrite",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/DamengWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/ExcuteSql",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/ExcuteSql.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/ImpalaRead",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/ImpalaRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/JdbcRead",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/JdbcRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/JdbcReadFromOracle",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/JdbcReadFromOracle.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/JdbcWrite",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/JdbcWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/JdbcWriteToOracle",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/JdbcWriteToOracle.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/KingbaseESRead",
+      "branch": "piflow-stable",
+      "commit": "3a805c8d706d94a44807d1b2ad2ef263861aefac",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/KingbaseESRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/KingbaseESWrite",
+      "branch": "piflow-stable",
+      "commit": "3a805c8d706d94a44807d1b2ad2ef263861aefac",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/KingbaseESWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/MysqlRead",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/MysqlRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/MysqlWrite",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/MysqlWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/OpenGaussRead",
+      "branch": "piflow-stable",
+      "commit": "3a805c8d706d94a44807d1b2ad2ef263861aefac",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/OpenGaussRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/OpenGaussWrite",
+      "branch": "piflow-stable",
+      "commit": "3a805c8d706d94a44807d1b2ad2ef263861aefac",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/OpenGaussWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/OpenTenBaseRead",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/OpenTenBaseRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/OpenTenBaseWrite",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/OpenTenBaseWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/OracleRead",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/OracleRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/OracleReadByPartition",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/OracleReadByPartition.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/OracleWrite",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/OracleWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/PostgresqlRead",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/PostgresqlRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/PostgresqlWrite",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/jdbc/PostgresqlWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/SelectImpala",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/SelectImpala.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/TbaseRead",
+      "branch": "PiFlow-v1.6",
+      "commit": "a679dc3ca7c6d804e5265e6b35fdd33a0840e161",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/TbaseRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "jdbc/TbaseWrite",
+      "branch": "PiFlow-v1.6",
+      "commit": "a679dc3ca7c6d804e5265e6b35fdd33a0840e161",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/jdbc/TbaseWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "json/EvaluateJsonPath",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/json/EvaluateJsonPath.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_evaluate_json_path"
+    },
+    {
+      "component": "json/FolderJsonParser",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/json/FolderJsonParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_folder_json_parser"
+    },
+    {
+      "component": "json/JsonParser",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/json/JsonParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_json_parser"
+    },
+    {
+      "component": "json/JsonSave",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/json/JsonSave.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_json_save"
+    },
+    {
+      "component": "json/JsonStringParser",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/json/JsonStringParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_json_string_parser"
+    },
+    {
+      "component": "json/MultiFolderJsonParser",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/json/MultiFolderJsonParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_multi_folder_json_parser"
+    },
+    {
+      "component": "kafka/ReadFromKafka",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/kafka/ReadFromKafka.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "kafka/ReadFromKafkaV2",
+      "branch": "PiFlow-V0.9-Flink",
+      "commit": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/kafka/ReadFromKafkaV2.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "kafka/WriteToKafka",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/kafka/WriteToKafka.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "kafka/WriteToKafkaV2",
+      "branch": "PiFlow-V0.9-Flink",
+      "commit": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/kafka/WriteToKafkaV2.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "memcached/ComplementByMemcache",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/memcached/ComplementByMemcache.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_complement_by_memcache"
+    },
+    {
+      "component": "memcached/GetMemcache",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/memcached/GetMemcache.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "memcached/PutMemcache",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/memcached/PutMemcache.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "microorganism/BioProjetData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/BioProjetData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_bio_project_data"
+    },
+    {
+      "component": "microorganism/BioSample",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/BioSample.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_bio_sample"
+    },
+    {
+      "component": "microorganism/EmblData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/EmblData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_embl_data"
+    },
+    {
+      "component": "microorganism/Ensembl",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/Ensembl.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_ensembl"
+    },
+    {
+      "component": "microorganism/GenBankData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/GenBankData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_genbank_data"
+    },
+    {
+      "component": "microorganism/Gene",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/Gene.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_gene"
+    },
+    {
+      "component": "microorganism/GoData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/GoData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_go_data"
+    },
+    {
+      "component": "microorganism/GoldData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/GoldData.scala",
+      "status": "existing_capability",
+      "reason": "The upstream implementation forwards its input records unchanged. Connect the original stream directly to the consumer."
+    },
+    {
+      "component": "microorganism/InterproData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/InterproData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_interpro_data"
+    },
+    {
+      "component": "microorganism/MedlineData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/MedlineData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_medline_data"
+    },
+    {
+      "component": "microorganism/MicrobeGenomeData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/MicrobeGenomeData.scala",
+      "status": "existing_capability",
+      "reason": "The upstream reads GenBank-format protein records. The verified GenPept input uses the same flat-file parser.",
+      "operator": "piflow_genbank_data"
+    },
+    {
+      "component": "microorganism/PDBData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/PDBData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_pdb_data"
+    },
+    {
+      "component": "microorganism/Pathway",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/Pathway.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_pathway"
+    },
+    {
+      "component": "microorganism/PfamData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/PfamData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_pfam_data"
+    },
+    {
+      "component": "microorganism/RefseqData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/RefseqData.scala",
+      "status": "existing_capability",
+      "reason": "The upstream reads GenBank-format protein records. The verified GenPept input uses the same flat-file parser.",
+      "operator": "piflow_genbank_data"
+    },
+    {
+      "component": "microorganism/SwissprotData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/SwissprotData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_swissprot_data"
+    },
+    {
+      "component": "microorganism/TaxonomyData",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/microorganism/TaxonomyData.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_taxonomy_data"
+    },
+    {
+      "component": "ml_classification/DecisionTreePrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/DecisionTreePrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_decision_tree_prediction"
+    },
+    {
+      "component": "ml_classification/DecisionTreeTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/DecisionTreeTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_decision_tree_training"
+    },
+    {
+      "component": "ml_classification/GBTPrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/GBTPrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_gbt_prediction"
+    },
+    {
+      "component": "ml_classification/GBTTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/GBTTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_gbt_training"
+    },
+    {
+      "component": "ml_classification/LogisticRegressionPrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/LogisticRegressionPrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_logistic_regression_prediction"
+    },
+    {
+      "component": "ml_classification/LogisticRegressionTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/LogisticRegressionTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_logistic_regression_training"
+    },
+    {
+      "component": "ml_classification/MultilayerPerceptronPrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/MultilayerPerceptronPrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_multilayer_perceptron_prediction"
+    },
+    {
+      "component": "ml_classification/MultilayerPerceptronTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/MultilayerPerceptronTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_multilayer_perceptron_training"
+    },
+    {
+      "component": "ml_classification/NaiveBayesPrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/NaiveBayesPrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_naive_bayes_prediction"
+    },
+    {
+      "component": "ml_classification/NaiveBayesTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/NaiveBayesTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_naive_bayes_training"
+    },
+    {
+      "component": "ml_classification/RandomForestPrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/RandomForestPrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_random_forest_prediction"
+    },
+    {
+      "component": "ml_classification/RandomForestTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_classification/RandomForestTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_random_forest_training"
+    },
+    {
+      "component": "ml_clustering/BisectingKMeansPrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/BisectingKMeansPrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_bisecting_kmeans_prediction"
+    },
+    {
+      "component": "ml_clustering/BisectingKMeansTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/BisectingKMeansTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_bisecting_kmeans_training"
+    },
+    {
+      "component": "ml_clustering/GaussianMixturePrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/GaussianMixturePrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_gaussian_mixture_prediction"
+    },
+    {
+      "component": "ml_clustering/GaussianMixtureTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/GaussianMixtureTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_gaussian_mixture_training"
+    },
+    {
+      "component": "ml_clustering/KmeansPrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/KmeansPrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_kmeans_prediction"
+    },
+    {
+      "component": "ml_clustering/KmeansTraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/KmeansTraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_kmeans_training"
+    },
+    {
+      "component": "ml_clustering/LDAPrediction",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/LDAPrediction.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_lda_prediction"
+    },
+    {
+      "component": "ml_clustering/LDATraining",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_clustering/LDATraining.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_lda_training"
+    },
+    {
+      "component": "ml_feature/WordToVec",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/ml_feature/WordToVec.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test.",
+      "operator": "piflow_word_to_vec"
+    },
+    {
+      "component": "mongodb/GetMongo",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/mongodb/GetMongo.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "mongodb/GetMongoDB",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/mongodb/GetMongoDB.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "mongodb/PutMongo",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/mongodb/PutMongo.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "mongodb/PutMongoDB",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/mongodb/PutMongoDB.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "neo4j/AllFieldsCleanNeo4j",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/neo4j/AllFieldsCleanNeo4j.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_all_fields_clean_neo4j"
+    },
+    {
+      "component": "neo4j/HiveToNeo4j",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/neo4j/HiveToNeo4j.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "neo4j/PutNeo4j",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/neo4j/PutNeo4j.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "neo4j/RunCypher",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/neo4j/RunCypher.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "nlp/NLP",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nlp/NLP.scala",
+      "status": "existing_capability",
+      "reason": "Same search-mode text segmentation as WordSpliter.",
+      "operator": "piflow_word_spliter"
+    },
+    {
+      "component": "nlp/WordSpliter",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nlp/WordSpliter.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_word_spliter"
+    },
+    {
+      "component": "normalization/Discretization",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/normalization/Discretization.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_discretization"
+    },
+    {
+      "component": "normalization/MaxMinNormalization",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/normalization/MaxMinNormalization.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_max_min_normalization"
+    },
+    {
+      "component": "normalization/ScopeNormalization",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/normalization/ScopeNormalization.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_scope_normalization"
+    },
+    {
+      "component": "normalization/ZScore",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/normalization/ZScore.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_z_score"
+    },
+    {
+      "component": "nsfc/XmlParserGenerateNewField",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/XmlParserGenerateNewField.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_xml_parser_generate_new_field"
+    },
+    {
+      "component": "nsfc/clean/CardCodeClean",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/clean/CardCodeClean.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_card_code_clean"
+    },
+    {
+      "component": "nsfc/distinct/HivePRDDistinct",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/distinct/HivePRDDistinct.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "nsfc/distinct/HivePSNDistinct",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/distinct/HivePSNDistinct.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "nsfc/distinct/HiveTableJoinOn",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/distinct/HiveTableJoinOn.scala",
+      "status": "existing_capability",
+      "reason": "Join the two materialized table streams on declared keys.",
+      "operator": "piflow_join"
+    },
+    {
+      "component": "nsfc/distinct/PersonIdExpansion",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/distinct/PersonIdExpansion.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_person_id_expansion"
+    },
+    {
+      "component": "nsfc/distinct/RedisDistinctCachePersist",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/distinct/RedisDistinctCachePersist.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "nsfc/distinct/foreignKeyWash",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/distinct/foreignKeyWash.scala",
+      "status": "no_working_upstream",
+      "reason": "The upstream processing method is empty or has no working implementation."
+    },
+    {
+      "component": "nsfc/externalAcquisition/CSCDSearchArticleAndExtractXML",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/externalAcquisition/CSCDSearchArticleAndExtractXML.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "nsfc/externalAcquisition/ScopusSearchArticle",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/nsfc/externalAcquisition/ScopusSearchArticle.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "oceanbase/OceanBaseRead",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/oceanbase/OceanBaseRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "oceanbase/OceanBaseWrite",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/oceanbase/OceanBaseWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "openLooKeng/OpenLooKengRead",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/openLooKeng/OpenLooKengRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "python/PythonExecutor",
+      "branch": "PiFlow-v0.6",
+      "commit": "3b751243e8803ccb175b369a090f911ea1ecd474",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/python/PythonExecutor.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "rdf/CsvToNeo4J",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/rdf/CsvToNeo4J.scala",
+      "status": "external_backend",
+      "reason": "Requires a graph database, document service or network acquisition service."
+    },
+    {
+      "component": "rdf/RdfToDF",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/rdf/RdfToDF.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_rdf_to_df"
+    },
+    {
+      "component": "redis/ReadFromRedis",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/redis/ReadFromRedis.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "redis/WriteToRedis",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/redis/WriteToRedis.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "script/DataFrameRowParser",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/script/DataFrameRowParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_dataframe_row_parser"
+    },
+    {
+      "component": "script/DockerExecute",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/script/DockerExecute.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "script/ExecutePython",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/script/ExecutePython.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "script/ExecutePythonWithDataFrame",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/script/ExecutePythonWithDataFrame.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "script/ExecuteScala",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/script/ExecuteScala.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "script/ExecuteShell",
+      "branch": "EcoFlow",
+      "commit": "84de10436a0d382e0d8d2ce1ab3a82f71ebafc29",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/generic/script/ExecuteShell.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "script/PythonExecutor",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/script/PythonExecutor.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "script/PythonRun",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/script/PythonRun.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "script/ShellExecutor",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/script/ShellExecutor.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "solr/GetFromSolr",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/solr/GetFromSolr.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "solr/PutIntoSolr",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/solr/PutIntoSolr.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "stream/AverageTemperature",
+      "branch": "PiFlow-V0.9-Flink",
+      "commit": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/stream/AverageTemperature.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_average_temperature"
+    },
+    {
+      "component": "stream/FileSink",
+      "branch": "PiFlow-V0.9-Flink",
+      "commit": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/stream/FileSink.scala",
+      "status": "existing_capability",
+      "reason": "Send the result stream to the caller, which chooses the output file.",
+      "operator": "client_sink"
+    },
+    {
+      "component": "stream/SensorSourceStop",
+      "branch": "PiFlow-V0.9-Flink",
+      "commit": "6adc7ef5c9d7a4a636e4730ebcc1fa7e88397abe",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/stream/SensorSourceStop.scala",
+      "status": "outside_scope",
+      "reason": "Training, workflow control, code execution, visualization, or a test."
+    },
+    {
+      "component": "tidb/TidbRead",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/tidb/TidbRead.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "tidb/TidbWrite",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/tidb/TidbWrite.scala",
+      "status": "external_backend",
+      "reason": "Requires an external storage, messaging, database or reference service."
+    },
+    {
+      "component": "unstructured/DocxParser",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/DocxParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_docx_parser"
+    },
+    {
+      "component": "unstructured/HtmlParser",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/HtmlParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_html_parser"
+    },
+    {
+      "component": "unstructured/ImageParser",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/ImageParser.scala",
+      "status": "external_backend",
+      "reason": "Requires a graph database, document service or network acquisition service."
+    },
+    {
+      "component": "unstructured/PdfParser",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/PdfParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_pdf_parser"
+    },
+    {
+      "component": "unstructured/PptxParser",
+      "branch": "PiFlow-v1.9.5",
+      "commit": "777361c4e72b2c5457479683916b7c8e635289ff",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/unstructured/PptxParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_pptx_parser"
+    },
+    {
+      "component": "xml/FlattenXmlParser",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/FlattenXmlParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_flatten_xml_parser"
+    },
+    {
+      "component": "xml/FolderXmlParser",
+      "branch": "ScientificBigData",
+      "commit": "6f254537683a4af28c2b89ca5f5ad51fb71153dd",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/FolderXmlParser.scala",
+      "status": "existing_capability",
+      "reason": "Parse and combine rows from XML items.",
+      "operator": "piflow_xml_parser_folder"
+    },
+    {
+      "component": "xml/XmlParser",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_xml_parser"
+    },
+    {
+      "component": "xml/XmlParserColumns",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlParserColumns.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_xml_parser_columns"
+    },
+    {
+      "component": "xml/XmlParserFolder",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlParserFolder.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_xml_parser_folder"
+    },
+    {
+      "component": "xml/XmlParserWithJson",
+      "branch": "PiFlow-v0.6",
+      "commit": "3b751243e8803ccb175b369a090f911ea1ecd474",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlParserWithJson.scala",
+      "status": "existing_capability",
+      "reason": "Converts selected XML string fields to JSON text.",
+      "operator": "piflow_xml_parser_columns"
+    },
+    {
+      "component": "xml/XmlSave",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlSave.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_xml_save"
+    },
+    {
+      "component": "xml/XmlStringParser",
+      "branch": "PiFlow-datacenter",
+      "commit": "bbb4887c8d221318f9dd44263481c3b1bcde4299",
+      "source": "piflow-bundle/src/main/scala/cn/piflow/bundle/xml/XmlStringParser.scala",
+      "status": "published",
+      "reason": "Verified XStream operator with public source and usage contract.",
+      "operator": "piflow_xml_string_parser"
+    }
+  ]
+}

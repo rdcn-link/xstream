@@ -1,5 +1,7 @@
 name: script_line_number
-version: '1.0'
+version: '1.1'
+role: transform
+type: script
 description: Prefix each UTF-8 line with a consecutive line number.
 icon:
   path: M3 5h2v4M3 13h3l-3 4h3M10 6h11M10 15h11
@@ -8,6 +10,9 @@ inputs:
     representations:
     - bytes
     formats: []
+outputs:
+  result:
+    view: bytes
 parameters:
   type: object
   properties:
@@ -26,7 +31,39 @@ parameters:
   additionalProperties: false
 language: python
 entrypoint: script_line_number
-runtime: python-arrow@2.0
+runtime: python-arrow@2.1
 source_public: true
-dependencies:
-  provider: python
+documentation:
+  inputs:
+    source: UTF-8 text with LF or CRLF line endings.
+  outputs:
+    result: UTF-8 text with a number and separator before every line.
+  parameters:
+    start:
+      help: Enter the first nonnegative line number.
+      example: 10
+    separator:
+      help: Enter the text between the line number and its content.
+      example: ': '
+  example_job: |
+    # Replace the context: URI with an accessible Item.
+    name: Number log lines
+    steps:
+    - id: read
+      operator: item_source@1.0
+      inputs: {}
+      params:
+        uri: context:/examples/messages.txt
+        view: bytes
+    - id: transform
+      operator: script_line_number@1.1
+      inputs:
+        source: read:result
+      params:
+        start: 10
+        separator: ': '
+    - id: receive
+      operator: client_sink@1.0
+      inputs:
+        result: transform:result
+      params: {}

@@ -1,0 +1,24 @@
+name: Compute interval overlap-weighted averages from a reference stream.
+steps:
+- id: read
+  operator: item_source@1.0
+  inputs: {}
+  params:
+    uri: context:/galaxy/extended/interval_weighted_average.txt
+    view: bytes
+- id: read_reference
+  operator: item_source@1.0
+  inputs: {}
+  params:
+    uri: context:/galaxy/extended/interval_weighted_average-reference.txt
+    view: bytes
+- id: process
+  operator: galaxy_interval_weighted_average@1.0
+  inputs:
+    source: read
+    reference: read_reference
+  params: {}
+- id: client_sink
+  operator: client_sink@1.0
+  inputs:
+    result: process

@@ -17,7 +17,7 @@
 | `xstream-engine` | 嵌入式执行及 `xstream-runner` |
 | `xstream-designer` | 可视化编排及预览 |
 
-使用 JDK 17 和 sbt 1.10.x。运行 `scripts/bootstrap-local.sh` 发布开发依赖，再运行 `sbt test`。通过 `(cd xstream-engine && sbt stage)` 和 `(cd xstream-designer && sbt stage)` 生成应用发行目录。制品组织名为 `io.github.rdcn-link`，版本为 `0.1.0-SNAPSHOT`。
+使用 JDK 17 和 sbt 1.10.x。运行 `scripts/bootstrap-local.sh` 发布开发依赖，再运行 `sbt test`。通过 `(cd xstream-engine && sbt stage)` 和 `(cd xstream-designer && sbt stage)` 生成应用发行目录。制品组织名为 `cn.conodata`，版本为 `0.1.0-SNAPSHOT`。
 
 
 数据契约测试位于 `xstream-data/xstream-data-tests`。`scripts/test-designer-*.py` 浏览器测试需要 Playwright 和 Chromium。执行 `python3 scripts/check-doc-translations.py` 检查翻译配对。第三方格式依赖属于插件，详见[插件开发](plugins_zh.md)。

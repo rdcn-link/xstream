@@ -2602,9 +2602,7 @@
         "representations": [
           "bytes"
         ],
-        "formats": [
-          "xlsx"
-        ]
+        "formats": []
       }
     },
     "outputs": {

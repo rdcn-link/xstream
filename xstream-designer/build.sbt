@@ -1,8 +1,9 @@
-organization := "io.github.rdcn-link"
+organization := "cn.conodata"
 name := "xstream-designer"
 version := "0.1.0-SNAPSHOT"
 scalaVersion := "2.13.16"
-libraryDependencies += "io.github.rdcn-link" %% "xstream-dacp-client" % "0.1.0-SNAPSHOT"
+lazy val dacpClient = RootProject(file("../connectors/xstream-dacp-client"))
+dependsOn(dacpClient)
 enablePlugins(JavaAppPackaging)
 Compile / mainClass := Some("xstream.designer.Main")
 Test / fork := true

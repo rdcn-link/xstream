@@ -13981,5 +13981,621 @@
     "icon": {
       "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
     }
+  },
+  "concatenate_text": {
+    "name": "galaxy_concatenate_text",
+    "version": "1.0",
+    "entrypoint": "xstream.galaxy.ConcatenateText",
+    "description": "Concatenate two UTF-8 text streams in order.",
+    "implementation": "ConcatenatedText",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false,
+      "required": []
+    },
+    "params": {},
+    "upstream": {
+      "repository": "https://github.com/bgruening/galaxytools",
+      "path": "tools/text_processing/text_processing/cat.xml"
+    },
+    "scope": "Exactly two inputs of the same logical format, source then reference. Normalizes line endings to LF and terminates the last line. Each input is limited to 8 MiB.",
+    "fixture": {
+      "data": "a\t1\r\nb\t2\n",
+      "expected": "a\t1\nb\t2\nc\t3\n",
+      "params": {},
+      "inputs": {
+        "reference": "c\t3"
+      }
+    },
+    "categories": [
+      "Galaxy",
+      "Text processing"
+    ],
+    "inputs": {
+      "source": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      },
+      "reference": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      }
+    },
+    "documentation": {
+      "inputs": {
+        "source": "UTF-8 bytes stream. Exactly two inputs of the same logical format, source then reference. Normalizes line endings to LF and terminates the last line. Each input is limited to 8 MiB.",
+        "reference": "UTF-8 bytes stream. Exactly two inputs of the same logical format, source then reference. Normalizes line endings to LF and terminates the last line. Each input is limited to 8 MiB."
+      },
+      "outputs": {
+        "result": "Concatenate two UTF-8 text streams in order. Exactly two inputs of the same logical format, source then reference. Normalizes line endings to LF and terminates the last line. Each input is limited to 8 MiB."
+      },
+      "parameters": {},
+      "example_job": "name: Concatenate two UTF-8 text streams in order.\nsteps:\n- id: read\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/concatenate_text.txt\n    view: bytes\n- id: read_reference\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/concatenate_text-reference.txt\n    view: bytes\n- id: process\n  operator: galaxy_concatenate_text@1.0\n  inputs:\n    source: read\n    reference: read_reference\n  params: {}\n- id: client_sink\n  operator: client_sink@1.0\n  inputs:\n    result: process\n"
+    },
+    "icon": {
+      "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
+    }
+  },
+  "filter_tabular": {
+    "name": "galaxy_filter_tabular",
+    "version": "1.0",
+    "entrypoint": "xstream.galaxy.FilterTabular",
+    "description": "Select and number columns after skipping tabular input lines.",
+    "implementation": "TabularUtilities",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "skip": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000000,
+          "description": "Number of physical lines to skip before filtering."
+        },
+        "drop_comments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Drop lines beginning with #."
+        },
+        "columns": {
+          "type": "array",
+          "default": [],
+          "maxItems": 128,
+          "items": {
+            "type": "integer",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 1024,
+            "description": "One-based field number."
+          },
+          "description": "Columns in output order. An empty array keeps the whole line."
+        },
+        "append_number": {
+          "type": "boolean",
+          "default": false,
+          "description": "Append the one-based retained row number."
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "params": {
+      "skip": 1,
+      "columns": [
+        2,
+        1
+      ],
+      "append_number": true
+    },
+    "upstream": {
+      "repository": "https://github.com/galaxyproject/tools-iuc",
+      "path": "tools/query_tabular/filter_tabular.xml"
+    },
+    "scope": "UTF-8 TSV. Supports the upstream skip, comment removal, ordered column selection, and append line number filters. Line numbers count retained rows. No executable expressions or regular-expression filters.",
+    "fixture": {
+      "data": "header\n# remove\nred\t7\nblue\t8\n",
+      "expected": "7\tred\t1\n8\tblue\t2\n",
+      "params": {
+        "skip": 1,
+        "columns": [
+          2,
+          1
+        ],
+        "append_number": true
+      }
+    },
+    "categories": [
+      "Galaxy",
+      "Tabular data"
+    ],
+    "inputs": {
+      "source": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      }
+    },
+    "documentation": {
+      "inputs": {
+        "source": "UTF-8 bytes stream. UTF-8 TSV. Supports the upstream skip, comment removal, ordered column selection, and append line number filters. Line numbers count retained rows. No executable expressions or regular-expression filters."
+      },
+      "outputs": {
+        "result": "Select and number columns after skipping tabular input lines. UTF-8 TSV. Supports the upstream skip, comment removal, ordered column selection, and append line number filters. Line numbers count retained rows. No executable expressions or regular-expression filters."
+      },
+      "parameters": {
+        "skip": {
+          "description": "Number of physical lines to skip before filtering.",
+          "help": "Number of physical lines to skip before filtering. UTF-8 TSV. Supports the upstream skip, comment removal, ordered column selection, and append line number filters. Line numbers count retained rows. No executable expressions or regular-expression filters.",
+          "example": 1
+        },
+        "drop_comments": {
+          "description": "Drop lines beginning with #.",
+          "help": "Drop lines beginning with #. UTF-8 TSV. Supports the upstream skip, comment removal, ordered column selection, and append line number filters. Line numbers count retained rows. No executable expressions or regular-expression filters.",
+          "example": true
+        },
+        "columns": {
+          "description": "Columns in output order. An empty array keeps the whole line.",
+          "help": "Columns in output order. An empty array keeps the whole line. UTF-8 TSV. Supports the upstream skip, comment removal, ordered column selection, and append line number filters. Line numbers count retained rows. No executable expressions or regular-expression filters.",
+          "example": [
+            2,
+            1
+          ]
+        },
+        "append_number": {
+          "description": "Append the one-based retained row number.",
+          "help": "Append the one-based retained row number. UTF-8 TSV. Supports the upstream skip, comment removal, ordered column selection, and append line number filters. Line numbers count retained rows. No executable expressions or regular-expression filters.",
+          "example": true
+        }
+      },
+      "example_job": "name: Select and number columns after skipping tabular input lines.\nsteps:\n- id: read\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/filter_tabular.txt\n    view: bytes\n- id: process\n  operator: galaxy_filter_tabular@1.0\n  inputs:\n    source: read\n  params:\n    skip: 1\n    columns:\n    - 2\n    - 1\n    append_number: true\n- id: client_sink\n  operator: client_sink@1.0\n  inputs:\n    result: process\n"
+    },
+    "icon": {
+      "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
+    }
+  },
+  "table_compute": {
+    "name": "galaxy_table_compute",
+    "version": "1.0",
+    "entrypoint": "xstream.galaxy.ComputeTableColumn",
+    "description": "Apply a numeric function to one tabular column.",
+    "implementation": "TabularUtilities",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 1024,
+          "description": "One-based numeric column to replace."
+        },
+        "header": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pass the first row unchanged."
+        },
+        "function": {
+          "type": "string",
+          "default": "sqrt",
+          "maxLength": 16,
+          "description": "Unary numeric function.",
+          "enum": [
+            "log",
+            "log10",
+            "exp",
+            "floor",
+            "ceil",
+            "sqrt"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "params": {},
+    "upstream": {
+      "repository": "https://github.com/galaxyproject/tools-iuc",
+      "path": "tools/table_compute/table_compute.xml"
+    },
+    "scope": "UTF-8 TSV with an optional first-row header. Replaces one column with six-decimal output. Only the six upstream unary functions are available. Rejects invalid domains and overflow.",
+    "fixture": {
+      "data": "site\tvalue\nnorth\t4\nsouth\t9\n",
+      "expected": "site\tvalue\nnorth\t2.000000\nsouth\t3.000000\n",
+      "params": {}
+    },
+    "categories": [
+      "Galaxy",
+      "Tabular data"
+    ],
+    "inputs": {
+      "source": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      }
+    },
+    "documentation": {
+      "inputs": {
+        "source": "UTF-8 bytes stream. UTF-8 TSV with an optional first-row header. Replaces one column with six-decimal output. Only the six upstream unary functions are available. Rejects invalid domains and overflow."
+      },
+      "outputs": {
+        "result": "Apply a numeric function to one tabular column. UTF-8 TSV with an optional first-row header. Replaces one column with six-decimal output. Only the six upstream unary functions are available. Rejects invalid domains and overflow."
+      },
+      "parameters": {
+        "column": {
+          "description": "One-based numeric column to replace.",
+          "help": "One-based numeric column to replace. UTF-8 TSV with an optional first-row header. Replaces one column with six-decimal output. Only the six upstream unary functions are available. Rejects invalid domains and overflow.",
+          "example": 2
+        },
+        "header": {
+          "description": "Pass the first row unchanged.",
+          "help": "Pass the first row unchanged. UTF-8 TSV with an optional first-row header. Replaces one column with six-decimal output. Only the six upstream unary functions are available. Rejects invalid domains and overflow.",
+          "example": true
+        },
+        "function": {
+          "description": "Unary numeric function.",
+          "help": "Unary numeric function. UTF-8 TSV with an optional first-row header. Replaces one column with six-decimal output. Only the six upstream unary functions are available. Rejects invalid domains and overflow.",
+          "example": "sqrt"
+        }
+      },
+      "example_job": "name: Apply a numeric function to one tabular column.\nsteps:\n- id: read\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/table_compute.txt\n    view: bytes\n- id: process\n  operator: galaxy_table_compute@1.0\n  inputs:\n    source: read\n  params: {}\n- id: client_sink\n  operator: client_sink@1.0\n  inputs:\n    result: process\n"
+    },
+    "icon": {
+      "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
+    }
+  },
+  "summary_statistics": {
+    "name": "galaxy_summary_statistics",
+    "version": "1.0",
+    "entrypoint": "xstream.galaxy.TabularSummaryStatistics",
+    "description": "Report summary statistics and quartiles for a tabular column.",
+    "implementation": "TabularUtilities",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 1024,
+          "description": "One-based column to summarize."
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "params": {},
+    "upstream": {
+      "repository": "https://github.com/bgruening/galaxytools",
+      "path": "tools/rpy_statistics_collection/gsummary.xml"
+    },
+    "scope": "Supports plain one-based column selection. Skips empty values, NA and comment rows. Computes sample standard deviation and R type-7 quartiles from up to 100000 finite observations. No R expressions.",
+    "fixture": {
+      "data": "1\nNA\n2\n3\n4\n",
+      "expected": "#sum\tmean\tstdev\t0%\t25%\t50%\t75%\t100%\n10.000000\t2.500000\t1.290994\t1.000000\t1.750000\t2.500000\t3.250000\t4.000000\n",
+      "params": {}
+    },
+    "categories": [
+      "Galaxy",
+      "Tabular data",
+      "Statistics"
+    ],
+    "inputs": {
+      "source": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      }
+    },
+    "documentation": {
+      "inputs": {
+        "source": "UTF-8 bytes stream. Supports plain one-based column selection. Skips empty values, NA and comment rows. Computes sample standard deviation and R type-7 quartiles from up to 100000 finite observations. No R expressions."
+      },
+      "outputs": {
+        "result": "Report summary statistics and quartiles for a tabular column. Supports plain one-based column selection. Skips empty values, NA and comment rows. Computes sample standard deviation and R type-7 quartiles from up to 100000 finite observations. No R expressions."
+      },
+      "parameters": {
+        "column": {
+          "description": "One-based column to summarize.",
+          "help": "One-based column to summarize. Supports plain one-based column selection. Skips empty values, NA and comment rows. Computes sample standard deviation and R type-7 quartiles from up to 100000 finite observations. No R expressions.",
+          "example": 1
+        }
+      },
+      "example_job": "name: Report summary statistics and quartiles for a tabular column.\nsteps:\n- id: read\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/summary_statistics.txt\n    view: bytes\n- id: process\n  operator: galaxy_summary_statistics@1.0\n  inputs:\n    source: read\n  params: {}\n- id: client_sink\n  operator: client_sink@1.0\n  inputs:\n    result: process\n"
+    },
+    "icon": {
+      "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
+    }
+  },
+  "table_to_geojson": {
+    "name": "galaxy_table_to_geojson",
+    "version": "1.0",
+    "entrypoint": "xstream.galaxy.TableToGeoJson",
+    "description": "Convert WGS 84 table rows into GeoJSON Point features.",
+    "implementation": "TabularUtilities",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "latitude_column": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "One-based WGS 84 latitude column."
+        },
+        "longitude_column": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "One-based WGS 84 longitude column."
+        },
+        "has_header": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use the first row as property names."
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "params": {},
+    "upstream": {
+      "repository": "https://github.com/galaxyproject/tools-iuc",
+      "path": "tools/geopandas/table2geojson.xml"
+    },
+    "scope": "UTF-8 TSV with at most 128 columns. Input coordinates must already be WGS 84. Writes one FeatureCollection with longitude first and other fields as string properties.",
+    "fixture": {
+      "data": "lat\tlon\tname\n10\t20\tLake\n",
+      "expected": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[20.0,10.0]},\"properties\":{\"name\":\"Lake\"}}]}\n",
+      "params": {}
+    },
+    "categories": [
+      "Galaxy",
+      "Tabular data",
+      "Geospatial"
+    ],
+    "inputs": {
+      "source": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      }
+    },
+    "documentation": {
+      "inputs": {
+        "source": "UTF-8 bytes stream. UTF-8 TSV with at most 128 columns. Input coordinates must already be WGS 84. Writes one FeatureCollection with longitude first and other fields as string properties."
+      },
+      "outputs": {
+        "result": "Convert WGS 84 table rows into GeoJSON Point features. UTF-8 TSV with at most 128 columns. Input coordinates must already be WGS 84. Writes one FeatureCollection with longitude first and other fields as string properties."
+      },
+      "parameters": {
+        "latitude_column": {
+          "description": "One-based WGS 84 latitude column.",
+          "help": "One-based WGS 84 latitude column. UTF-8 TSV with at most 128 columns. Input coordinates must already be WGS 84. Writes one FeatureCollection with longitude first and other fields as string properties.",
+          "example": 1
+        },
+        "longitude_column": {
+          "description": "One-based WGS 84 longitude column.",
+          "help": "One-based WGS 84 longitude column. UTF-8 TSV with at most 128 columns. Input coordinates must already be WGS 84. Writes one FeatureCollection with longitude first and other fields as string properties.",
+          "example": 2
+        },
+        "has_header": {
+          "description": "Use the first row as property names.",
+          "help": "Use the first row as property names. UTF-8 TSV with at most 128 columns. Input coordinates must already be WGS 84. Writes one FeatureCollection with longitude first and other fields as string properties.",
+          "example": true
+        }
+      },
+      "example_job": "name: Convert WGS 84 table rows into GeoJSON Point features.\nsteps:\n- id: read\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/table_to_geojson.txt\n    view: bytes\n- id: process\n  operator: galaxy_table_to_geojson@1.0\n  inputs:\n    source: read\n  params: {}\n- id: client_sink\n  operator: client_sink@1.0\n  inputs:\n    result: process\n"
+    },
+    "icon": {
+      "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
+    }
+  },
+  "jq_path": {
+    "name": "galaxy_jq_path",
+    "version": "1.0",
+    "entrypoint": "xstream.galaxy.JsonPathProjection",
+    "description": "Project a JSON field or array element from each input record.",
+    "implementation": "TabularUtilities",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pointer": {
+          "type": "string",
+          "default": "/a/1",
+          "maxLength": 256,
+          "description": "JSON Pointer. Use /key/0 for a nested array element, or an empty string for identity."
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "params": {},
+    "upstream": {
+      "repository": "https://github.com/galaxyproject/tools-iuc",
+      "path": "tools/jq/jq.xml"
+    },
+    "scope": "One complete JSON value per nonblank UTF-8 input line. Supports the jq field/index projection subset via RFC 6901 JSON Pointer. Outputs compact JSON and null for missing paths. Does not evaluate jq programs.",
+    "fixture": {
+      "data": "{\"a\":[5,8]}\n{\"a\":[]}\n",
+      "expected": "8\nnull\n",
+      "params": {}
+    },
+    "categories": [
+      "Galaxy",
+      "JSON",
+      "Text processing"
+    ],
+    "inputs": {
+      "source": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      }
+    },
+    "documentation": {
+      "inputs": {
+        "source": "UTF-8 bytes stream. One complete JSON value per nonblank UTF-8 input line. Supports the jq field/index projection subset via RFC 6901 JSON Pointer. Outputs compact JSON and null for missing paths. Does not evaluate jq programs."
+      },
+      "outputs": {
+        "result": "Project a JSON field or array element from each input record. One complete JSON value per nonblank UTF-8 input line. Supports the jq field/index projection subset via RFC 6901 JSON Pointer. Outputs compact JSON and null for missing paths. Does not evaluate jq programs."
+      },
+      "parameters": {
+        "pointer": {
+          "description": "JSON Pointer. Use /key/0 for a nested array element, or an empty string for identity.",
+          "help": "JSON Pointer. Use /key/0 for a nested array element, or an empty string for identity. One complete JSON value per nonblank UTF-8 input line. Supports the jq field/index projection subset via RFC 6901 JSON Pointer. Outputs compact JSON and null for missing paths. Does not evaluate jq programs.",
+          "example": "/a/1"
+        }
+      },
+      "example_job": "name: Project a JSON field or array element from each input record.\nsteps:\n- id: read\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/jq_path.txt\n    view: bytes\n- id: process\n  operator: galaxy_jq_path@1.0\n  inputs:\n    source: read\n  params: {}\n- id: client_sink\n  operator: client_sink@1.0\n  inputs:\n    result: process\n"
+    },
+    "icon": {
+      "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
+    }
+  },
+  "interval_weighted_average": {
+    "name": "galaxy_interval_weighted_average",
+    "version": "1.0",
+    "entrypoint": "xstream.galaxy.IntervalWeightedAverage",
+    "description": "Compute interval overlap-weighted averages from a reference stream.",
+    "implementation": "IntervalPairs",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 4,
+          "maximum": 1024,
+          "description": "One-based reference column containing numeric values."
+        },
+        "allow_zeros": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include zero-valued reference intervals in the weights."
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    },
+    "params": {},
+    "upstream": {
+      "repository": "https://github.com/galaxyproject/tools-devteam",
+      "path": "tools/weightedaverage/WeightedAverage.xml"
+    },
+    "scope": "BED3 source and tabular reference with BED3 coordinates and a numeric value. Uses half-open overlaps, including overlapping reference rows independently. Outputs four decimals or NA.",
+    "fixture": {
+      "data": "chr1\t0\t10\nchr2\t0\t1\n",
+      "expected": "chr1\t0\t10\t3.6000\nchr2\t0\t1\tNA\n",
+      "params": {},
+      "inputs": {
+        "reference": "chr1\t0\t4\t0\nchr1\t0\t6\t2\nchr1\t6\t10\t6\n"
+      }
+    },
+    "categories": [
+      "Galaxy",
+      "Tabular data",
+      "Intervals"
+    ],
+    "inputs": {
+      "source": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      },
+      "reference": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      }
+    },
+    "documentation": {
+      "inputs": {
+        "source": "UTF-8 bytes stream. BED3 source and tabular reference with BED3 coordinates and a numeric value. Uses half-open overlaps, including overlapping reference rows independently. Outputs four decimals or NA.",
+        "reference": "UTF-8 bytes stream. BED3 source and tabular reference with BED3 coordinates and a numeric value. Uses half-open overlaps, including overlapping reference rows independently. Outputs four decimals or NA."
+      },
+      "outputs": {
+        "result": "Compute interval overlap-weighted averages from a reference stream. BED3 source and tabular reference with BED3 coordinates and a numeric value. Uses half-open overlaps, including overlapping reference rows independently. Outputs four decimals or NA."
+      },
+      "parameters": {
+        "column": {
+          "description": "One-based reference column containing numeric values.",
+          "help": "One-based reference column containing numeric values. BED3 source and tabular reference with BED3 coordinates and a numeric value. Uses half-open overlaps, including overlapping reference rows independently. Outputs four decimals or NA.",
+          "example": 4
+        },
+        "allow_zeros": {
+          "description": "Include zero-valued reference intervals in the weights.",
+          "help": "Include zero-valued reference intervals in the weights. BED3 source and tabular reference with BED3 coordinates and a numeric value. Uses half-open overlaps, including overlapping reference rows independently. Outputs four decimals or NA.",
+          "example": false
+        }
+      },
+      "example_job": "name: Compute interval overlap-weighted averages from a reference stream.\nsteps:\n- id: read\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/interval_weighted_average.txt\n    view: bytes\n- id: read_reference\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/interval_weighted_average-reference.txt\n    view: bytes\n- id: process\n  operator: galaxy_interval_weighted_average@1.0\n  inputs:\n    source: read\n    reference: read_reference\n  params: {}\n- id: client_sink\n  operator: client_sink@1.0\n  inputs:\n    result: process\n"
+    },
+    "icon": {
+      "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
+    }
+  },
+  "draw_stacked_barplot": {
+    "name": "galaxy_draw_stacked_barplot",
+    "version": "1.0",
+    "entrypoint": "xstream.galaxy.DrawStackedBarplot",
+    "description": "Render tabular category counts as an SVG stacked bar chart.",
+    "implementation": "TabularUtilities",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false,
+      "required": []
+    },
+    "params": {},
+    "upstream": {
+      "repository": "https://github.com/galaxyproject/tools-devteam",
+      "path": "tools/draw_stacked_barplots/draw_stacked_barplots.xml"
+    },
+    "scope": "Tab-separated header and category rows. Up to 24 criteria and 24 categories, with nonnegative values. Emits a self-contained SVG instead of the upstream PDF.",
+    "fixture": {
+      "data": "category\tmorning\nA&B\t2\n",
+      "expected": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 340\" role=\"img\">\n<title>Stacked counts by criterion</title>\n<rect x=\"42\" y=\"26.000000\" width=\"66\" height=\"230.000000\" fill=\"#2563eb\"><title>A&amp;B: 2.0</title></rect>\n<text x=\"42\" y=\"276\">morning</text>\n<text x=\"42\" y=\"310\" fill=\"#2563eb\">A&amp;B</text>\n</svg>\n",
+      "params": {}
+    },
+    "categories": [
+      "Galaxy",
+      "Tabular data",
+      "Visualization"
+    ],
+    "inputs": {
+      "source": {
+        "representations": [
+          "bytes"
+        ],
+        "formats": []
+      }
+    },
+    "documentation": {
+      "inputs": {
+        "source": "UTF-8 bytes stream. Tab-separated header and category rows. Up to 24 criteria and 24 categories, with nonnegative values. Emits a self-contained SVG instead of the upstream PDF."
+      },
+      "outputs": {
+        "result": "Render tabular category counts as an SVG stacked bar chart. Tab-separated header and category rows. Up to 24 criteria and 24 categories, with nonnegative values. Emits a self-contained SVG instead of the upstream PDF."
+      },
+      "parameters": {},
+      "example_job": "name: Render tabular category counts as an SVG stacked bar chart.\nsteps:\n- id: read\n  operator: item_source@1.0\n  inputs: {}\n  params:\n    uri: context:/galaxy/extended/draw_stacked_barplot.txt\n    view: bytes\n- id: process\n  operator: galaxy_draw_stacked_barplot@1.0\n  inputs:\n    source: read\n  params: {}\n- id: client_sink\n  operator: client_sink@1.0\n  inputs:\n    result: process\n"
+    },
+    "icon": {
+      "path": "M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5"
+    }
   }
 }

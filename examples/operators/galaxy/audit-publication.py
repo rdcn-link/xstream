@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit all public public Galaxy manifests, source archives and runnable artifacts."""
+"""Audit published Scala Galaxy manifests, source archives and artifacts."""
 import argparse
 import hashlib
 import io
@@ -18,7 +18,7 @@ def main():
     parser.add_argument('--url', default='http://127.0.0.1:8820')
     parser.add_argument('--verification-directory', type=Path, help='Private publisher output parent; match passed artifact tests by SHA-256.')
     parser.add_argument('--report', type=Path, default=HERE / 'verification-public-catalog.json')
-    parser.add_argument('--expected-count', type=int, default=200)
+    parser.add_argument('--expected-count', type=int)
     args = parser.parse_args()
     def fetch(path):
         with urlopen(args.url.rstrip('/') + path, timeout=60) as response:
@@ -29,10 +29,12 @@ def main():
         assert hashlib.sha256(data).hexdigest() == ref['sha256'], ref
         return data
     specs = json.loads((HERE / 'catalog.json').read_text())
-    assert len(specs) == args.expected_count
+    expected = args.expected_count if args.expected_count is not None else len(specs)
+    assert len(specs) == expected
     public = json.loads(fetch('/v1/operators'))
-    galaxy = {x['name'] for x in public if x['name'].startswith('galaxy_')}
-    assert len(galaxy) == args.expected_count, ('public distinct count', len(galaxy))
+    galaxy = {x['name'] for x in public
+              if x['name'].startswith('galaxy_') and x['execution']['executor'] == 'jvm'}
+    assert galaxy == {s['name'] for s in specs.values()}, ('public distinct count', len(galaxy), 'expected', expected)
     tests = {}
     if args.verification_directory:
         for path in args.verification_directory.glob('*/*-test.json'):

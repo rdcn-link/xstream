@@ -30,7 +30,7 @@ For the example below, the registration file contains:
 example.FolderCatalogProvider
 ```
 
-Compile against `io.github.rdcn-link %% xstream-data-core` using the host's matching version as `Provided`, and the matching Scala version. Install the plugin JAR and its private dependencies in `plugin_directory` or the host classpath, without duplicating host API JARs. A directory backend additionally needs `xstream-data-files`. Restart to discover the plugin; no central registry edits or client changes are required.
+Compile against `cn.conodata %% xstream-data-core` using the host's matching version as `Provided`, and the matching Scala version. Install the plugin JAR and its private dependencies in `plugin_directory` or the host classpath, without duplicating host API JARs. A directory backend additionally needs `xstream-data-files`. Restart to discover the plugin; no central registry edits or client changes are required.
 
 ## A complete provider example
 

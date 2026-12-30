@@ -44,7 +44,7 @@ Every operator must implement [structure inference](structure-inference.md). Thi
 Upstream and downstream steps run concurrently with bounded buffering. Failure, cancellation and timeout cancel the attempt and release resources. Whole-Job retries and timeouts are configured in a separate [execution policy YAML](execution-policy.md). Retries can repeat external side effects; operators must provide appropriate idempotency.
 
 
-See the [operator catalog](https://github.com/rdcn-link/xstream-codex/blob/main/docs/operator-catalog.md) for currently published collaboration operators, parameters and complete input/output examples.
+See the [operator catalog](https://github.com/rdcn-link/xstream/blob/main/docs/operator-catalog.md) for currently published collaboration operators, parameters and complete input/output examples.
 
 
 An optional step `description` contains up to 8192 characters of multiline documentation. It is retained in saved and dispatched Jobs and does not affect execution. Example:

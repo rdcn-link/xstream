@@ -1,0 +1,17 @@
+name: Apply a numeric function to one tabular column.
+steps:
+- id: read
+  operator: item_source@1.0
+  inputs: {}
+  params:
+    uri: context:/galaxy/extended/table_compute.txt
+    view: bytes
+- id: process
+  operator: galaxy_table_compute@1.0
+  inputs:
+    source: read
+  params: {}
+- id: client_sink
+  operator: client_sink@1.0
+  inputs:
+    result: process

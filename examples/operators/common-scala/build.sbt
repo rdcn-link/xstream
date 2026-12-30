@@ -8,7 +8,7 @@ libraryDependencies ++= Seq(
   "org.apache.arrow" % "arrow-memory-netty" % "18.3.0" % Provided,
   "com.fasterxml.jackson.core" % "jackson-databind" % "2.18.3" % Provided)
 Compile / mainClass := Some("dacp.common.Verify")
-libraryDependencies += "io.github.rdcn-link" %% "xstream-operator-sdk" % "0.1.0-SNAPSHOT" % Provided
+libraryDependencies += "cn.conodata" %% "xstream-operator-sdk" % "0.1.0-SNAPSHOT" % Provided
 lazy val verifyOperators = taskKey[Unit]("Verify every common Scala operator")
 verifyOperators := {
   val cp = (Compile / fullClasspath).value.files.mkString(java.io.File.pathSeparator)

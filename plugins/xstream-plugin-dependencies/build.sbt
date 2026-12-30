@@ -1,4 +1,4 @@
-organization := "io.github.rdcn-link"
+organization := "cn.conodata"
 version := "0.1.0-SNAPSHOT"
 name := "xstream-plugin-dependencies"
 scalaVersion := "2.13.16"

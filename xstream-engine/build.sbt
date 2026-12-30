@@ -1,11 +1,16 @@
-organization := "io.github.rdcn-link"
+organization := "cn.conodata"
 name := "xstream-engine"
 version := "0.1.0-SNAPSHOT"
 scalaVersion := "2.13.16"
 lazy val XstreamOperatorInference = RootProject(file("../xstream-operator-inference"))
 dependsOn(XstreamOperatorInference)
-libraryDependencies += "io.github.rdcn-link" %% "xstream-execution-api" % "0.1.0-SNAPSHOT"
+lazy val executionApi = RootProject(file("../xstream-execution-api"))
+dependsOn(executionApi)
 libraryDependencies ++= Seq("com.github.docker-java" % "docker-java-core" % "3.4.1", "com.github.docker-java" % "docker-java-transport-httpclient5" % "3.4.1", "org.scalatest" %% "scalatest" % "3.2.19" % Test)
+// Keep Maven's nearest dependency selection compatible with the bundled format plugins.
+libraryDependencies ++= Seq(
+  "commons-io" % "commons-io" % "2.20.0",
+  "commons-codec" % "commons-codec" % "1.19.0")
 Test / fork := true
 Test / javaOptions ++= Seq("--add-opens=java.base/java.nio=ALL-UNNAMED", "-Dio.netty.tryReflectionSetAccessible=true")
 libraryDependencies ++= Seq("org.apache.arrow" % "arrow-memory-netty" % "18.3.0")
@@ -13,8 +18,6 @@ lazy val testDatasets = RootProject(file("../xstream-data/xstream-data-files"))
 lazy val testStatic = RootProject(file("../xstream-data/xstream-data-catalog-static"))
 lazy val testFormats = RootProject(file("../xstream-data/xstream-data-formats-basic"))
 dependsOn(testDatasets % "test->compile", testStatic % "test->compile", testFormats % "test->compile")
-
-libraryDependencies += "io.github.rdcn-link" %% "xstream-plugin-execution-file" % "0.1.0-SNAPSHOT" % "test"
 
 enablePlugins(JavaAppPackaging)
 Compile / mainClass := Some("xstream.runner.Main")
@@ -27,7 +30,8 @@ lazy val bundledFormats = RootProject(file("../xstream-data/xstream-data-formats
 dependsOn(bundledDatasets % "runtime->compile", bundledCatalog % "runtime->compile", bundledFormats % "runtime->compile")
 lazy val XstreamPluginOperatorExecutors = RootProject(file("../plugins/xstream-plugin-operator-executors"))
 dependsOn(XstreamPluginOperatorExecutors % "runtime->compile")
-libraryDependencies += "io.github.rdcn-link" %% "xstream-plugin-execution-file" % "0.1.0-SNAPSHOT" % "runtime"
+lazy val executionFile = RootProject(file("../plugins/xstream-plugin-execution-file"))
+dependsOn(executionFile % "runtime->compile;test->compile")
 
 lazy val dataScientificcodecs = RootProject(file("../xstream-data/xstream-data-scientific-views"))
 dependsOn(dataScientificcodecs % "runtime->compile;test->compile")

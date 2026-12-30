@@ -2,7 +2,13 @@
 
 [中文](galaxy-operators_zh.md)
 
-The example repository provides 200 distinct Galaxy operators; the extension families are listed below. Exact public versions and tested artifact hashes are recorded in the [catalog audit](../examples/operators/galaxy/verification-public-catalog.json). Each uses Arrow bytes inputs (`source`, and `reference` for paired adapters) and a `result` bytes output; no filesystem path or intermediate file is required. A stream interface does not imply constant memory: whole-stream sorting and reversal use bounded buffers; biological tools may buffer one bounded record. All normalized text output uses LF and JVM Unicode lexical order where sorting is involved.
+The public repository provides 500 distinct Galaxy operators. The table below describes 188 of the 208 Scala operators. Exact public versions and tested artifact hashes are recorded in the [catalog audit](../examples/operators/galaxy/verification-public-catalog.json). Each uses Arrow bytes inputs (`source`, and `reference` for paired adapters) and a `result` bytes output; no filesystem path or intermediate file is required. A stream interface does not imply constant memory: whole-stream sorting and reversal use bounded buffers; biological tools may buffer one bounded record. All normalized text output uses LF and JVM Unicode lexical order where sorting is involved.
+
+## Python operators
+
+The other 292 operators use `python-arrow@2.0` or the registered `galaxy-jq@1.0` runtime. The [usage and publishing guide](../examples/operators/galaxy/portable/README.md) covers formats and scope. The [public catalog audit](../examples/operators/galaxy/verification-portable-catalog.json) records the source, artifact and example Job verification results.
+
+## Extended Scala operators
 
 | Operator | Purpose | Supported scope |
 | --- | --- | --- |
@@ -36,6 +42,21 @@ The example repository provides 200 distinct Galaxy operators; the extension fam
 | `galaxy_find_subsequences@1.0` | Find IUPAC nucleotide motifs in FASTA and emit zero-based half-open BED6 locations. | Uses reverse complement for reverse-strand search, correcting the upstream complement-only bug. Overlapping hits are consistently included. Maximum one million candidate comparisons per record times pattern length is bounded to 64 million. |
 | `galaxy_fasta_stats@1.0` | Compute scaffold, contig and base-composition summary statistics from FASTA. | Statistics TSV output only, no separate gap BED. N-runs split contigs; internal N-runs count as gaps. Uses standard N50 threshold >= half, correcting upstream strict-greater edge. At most 100000 sequences/contigs and one 8 MiB-character record. |
 | `galaxy_motif_flank_counts@1.0` | Count motif-bearing windows upstream and downstream of each indel. | Input has an odd number of tab-separated windows with literal indel in the middle. Motifs are literal case-insensitive DNA strings configured by name=sequence or sequence. Output is row-major then motif order to stream without replaying input; upstream uses motif-major order. Regex motifs are not supported. |
+
+## Tabular utilities, JSON and map output
+
+These eight adapters build with `jvm-items@1.0`, which includes the current JVM Transform contract. The Job examples read bytes and terminate with `client_sink@1.0`. The upstream wrapper or implementation and its pinned source hash are recorded in `upstream-extended-manifest.json`.
+
+| Operator | Supported behavior |
+| --- | --- |
+| `galaxy_concatenate_text@1.0` | Append exactly two UTF-8 streams in source-then-reference order. Normalize line endings to LF. Each input is limited to 8 MiB. |
+| `galaxy_filter_tabular@1.0` | Skip physical lines, remove hash-prefixed comments, select columns in order and optionally append retained-row numbering. |
+| `galaxy_table_compute@1.0` | Apply ln, log10, exp, floor, ceiling or square root to one TSV column. Outputs six decimal places. |
+| `galaxy_summary_statistics@1.0` | Compute sum, mean, sample standard deviation and R type-7 quartiles for up to 100000 observations in one TSV column. |
+| `galaxy_table_to_geojson@1.0` | Convert WGS 84 coordinates in TSV to a GeoJSON Point FeatureCollection. Other columns become string properties. |
+| `galaxy_jq_path@1.0` | Extract an object field or array element by JSON Pointer from each JSON line. Missing paths produce null. |
+| `galaxy_interval_weighted_average@1.0` | Append a numeric average weighted by overlap length in a second half-open interval stream. The aggregate is NA when no eligible value overlaps. |
+| `galaxy_draw_stacked_barplot@1.0` | Draw an SVG with one stacked bar per criterion from up to 24 criteria and 24 category rows. |
 
 ## Develop, verify and run
 
@@ -78,7 +99,7 @@ python3 examples/operators/galaxy/verify-extended-jobs.py
 python3 examples/operators/galaxy/audit-publication.py --url http://127.0.0.1:8820
 ```
 
-[Public catalog audit](../examples/operators/galaxy/verification-public-catalog.json) checks 200 distinct names, exact versions, complete port/parameter documentation, usage examples, anonymously downloadable source/artifact hashes, entrypoint classes and embedded license notices. The recorded audit also matches every artifact to its passed repository-build test report. [Extended Job checks](../examples/operators/galaxy/verification-extended-jobs.json) compare each of the 180 extension Jobs with independently specified fixture output. [Pipeline verification](../examples/operators/galaxy/verification-extended-pipeline.json) covers composition with the original FASTA length adapter. The [safety report](../examples/operators/galaxy/verification-safety.json) records four passing safety suites; `ExtendedSafetyCheck` exercises 2039 cases, including cancellation, I/O failures, invalid UTF-8, line limits, upstream golden fixtures and malformed biological input. Administrator trust scores do not replace these supported-scope and resource limits.
+[Public catalog audit](../examples/operators/galaxy/verification-public-catalog.json) checks 208 distinct names, exact versions, complete port/parameter documentation, usage examples, anonymously downloadable source/artifact hashes, entrypoint classes and embedded license notices. The recorded audit also matches every artifact to its passed repository-build test report. [Extended Job checks](../examples/operators/galaxy/verification-extended-jobs.json) compare each of the 188 extension Jobs with independently specified fixture output. [Pipeline verification](../examples/operators/galaxy/verification-extended-pipeline.json) covers composition with the original FASTA length adapter. The [safety report](../examples/operators/galaxy/verification-safety.json) records four passing safety suites; `ExtendedSafetyCheck` exercises 2039 cases, including cancellation, I/O failures, invalid UTF-8, line limits, upstream golden fixtures and malformed biological input. Administrator trust scores do not replace these supported-scope and resource limits.
 
 ## Coordinate and publication-format adapters
 
@@ -146,7 +167,7 @@ All interfaces remain `source` → `result` Arrow bytes streams. FASTQ is four-l
 
 ### Verification and provenance
 
-`extended-regressions.json` includes upstream golden cases and malformed-input cases. `upstream-golden-cases.json` records outputs produced by the pinned seqtk and BEDTools reference programs; `upstream-dependencies-manifest.json` records the actual seqtk and Galaxy sequence utility source hashes and licenses in addition to Galaxy wrappers. Every published thin JAR is built by the repository and tested over real chunked Arrow IPC before approval. The publication audit matches public downloads to their artifact test hashes. The complete engine-job report covers the 180 extension examples.
+`extended-regressions.json` includes upstream golden cases and malformed-input cases. `upstream-golden-cases.json` records outputs produced by the pinned seqtk and BEDTools reference programs; `upstream-dependencies-manifest.json` records the actual seqtk and Galaxy sequence utility source hashes and licenses in addition to Galaxy wrappers. Every published thin JAR is built by the repository and tested over real chunked Arrow IPC before approval. The publication audit matches public downloads to their artifact test hashes. The complete engine-job report covers the 188 extension examples.
 
 ```mermaid
 flowchart LR

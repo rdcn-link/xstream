@@ -1,0 +1,17 @@
+name: Report summary statistics and quartiles for a tabular column.
+steps:
+- id: read
+  operator: item_source@1.0
+  inputs: {}
+  params:
+    uri: context:/galaxy/extended/summary_statistics.txt
+    view: bytes
+- id: process
+  operator: galaxy_summary_statistics@1.0
+  inputs:
+    source: read
+  params: {}
+- id: client_sink
+  operator: client_sink@1.0
+  inputs:
+    result: process

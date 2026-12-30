@@ -1,5 +1,5 @@
 name := "xstream-scala-piflow"
-organization := "io.github.rdcn-link"
+organization := "cn.conodata"
 version := "2.0"
 scalaVersion := "2.13.16"
 lazy val sdk = RootProject(file("../../../xstream-operator-sdk/jvm"))

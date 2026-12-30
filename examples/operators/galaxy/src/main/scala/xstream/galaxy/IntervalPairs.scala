@@ -55,6 +55,24 @@ abstract class IntervalPairs(op:String) extends PairedStreams(op){
     case "bed_coverage"=>val covered=union(hits.map(y=>math.max(x.start,y.start)->math.min(x.end,y.end))).map(v=>v._2-v._1).sum;row(s"${x.text}\t${hits.size}\t$covered\t${x.end-x.start}\t${fmt(covered.toDouble/(x.end-x.start))}")
     case "bed_map"=>val col=param(p,"column").asInt-1;val values=hits.map{y=>require(col<y.fields.size,"mapped column missing");val v=y.fields(col).toDouble;require(v.isFinite&&math.abs(v)<=1e100,"finite bounded number required");v};val result=if(values.isEmpty)"."else{val v=param(p,"operation").asText match{case "sum"=>values.sum;case "mean"=>values.sum/values.size;case "min"=>values.min;case "max"=>values.max};require(v.isFinite,"numeric overflow");fmt(v)};row(x.text+"\t"+result)
     case "bed_annotate"=>val covered=union(hits.map(y=>math.max(x.start,y.start)->math.min(x.end,y.end))).map(v=>v._2-v._1).sum;row(s"${x.text}\t${hits.size}\t${fmt(covered.toDouble/(x.end-x.start))}")
+    case "interval_weighted_average" =>
+     val column=param(p,"column").asInt-1
+     val allowZeros=param(p,"allow_zeros").asBoolean
+     var totalWeight=0L
+     var weighted=0d
+     hits.foreach { reference =>
+      require(column<reference.fields.size,"reference value column is missing")
+      val value=reference.fields(column).toDouble
+      require(value.isFinite && math.abs(value)<=1e100,"expected a bounded finite reference value")
+      if(allowZeros || value!=0){
+       val weight=overlap(x,reference)
+       weighted+=value*weight
+       totalWeight+=weight
+      }
+     }
+     val result=if(totalWeight==0)"NA"
+      else String.format(java.util.Locale.ROOT,"%.4f",Double.box(weighted/totalWeight))
+     row(x.text+"\t"+result)
     case _=>throw new IllegalArgumentException("unknown paired interval operation")
    }
   }

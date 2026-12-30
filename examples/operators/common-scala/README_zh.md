@@ -20,7 +20,7 @@ CSV 要求唯一表头及一致的行宽，支持引号、转义引号、单元�
 
 构建脚本生成独立入口，编译薄 JAR，并执行 100 个输入输出示例校验；结果在 `examples/operators/common-scala/target/catalog`。发布复用代码、运行环境和源码 blob，通过带令牌的 HTTP API 逐个发布，一条成功即可在网站看到。版本不可覆盖，变更代码应使用新版本。重复发布只接受完全相同的清单。远程发布应使用 HTTPS。下载的源码归档提供实现、构建文件、入口、测试样例与中英文说明；它依赖项目中的 SDK 及构建辅助程序，按本文命令从项目根目录构建。
 
-在工作流中引用 `operator: scala_text_uppercase@1.0`，输入绑定到 `source`，输出依赖使用 `port: result`；例如 `scala_text_replace@1.0` 使用 `params: {old: ",", new: ";"}`。可参照 [完整 Union 工作流](https://github.com/rdcn-link/xstream-codex/blob/main/examples/xstream/read.yaml) 和 [算子编写指南](../../../docs/operator-authoring_zh.md)。
+在工作流中引用 `operator: scala_text_uppercase@1.0`，输入绑定到 `source`，输出依赖使用 `port: result`；例如 `scala_text_replace@1.0` 使用 `params: {old: ",", new: ";"}`。可参照 [完整 Union 工作流](https://github.com/rdcn-link/xstream/blob/main/examples/xstream/read.yaml) 和 [算子编写指南](../../../docs/operator-authoring_zh.md)。
 
 ## 参数及输入输出示例
 

@@ -22,7 +22,7 @@ cd examples/operators/scala
 sbt package
 ```
 
-构建依赖为 `"io.github.rdcn-link" %% "xstream-operator-sdk" % "0.1.0-SNAPSHOT" % Provided`。共享 JVM 运行时通过 `/opt/lib/*` 提供 SDK，更新后需要重建运行时镜像。
+构建依赖为 `"cn.conodata" %% "xstream-operator-sdk" % "0.1.0-SNAPSHOT" % Provided`。共享 JVM 运行时通过 `/opt/lib/*` 提供 SDK，更新后需要重建运行时镜像。
 
 ```scala
 import com.fasterxml.jackson.databind.JsonNode

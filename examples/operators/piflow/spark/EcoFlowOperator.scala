@@ -21,30 +21,49 @@ import scala.jdk.CollectionConverters._
 
 /** Shared Spark environment, thin wrappers, explicit bounded input materialization. */
 abstract class EcoFlowOperator(className:String,ports:Map[String,String],required:Set[String]) extends TransformOperator {
-  final def inferOutputs(inputs:Map[String,xstream.execution.StreamDescriptor],params:JsonNode):xstream.execution.InferenceResult={
-    require(required.subsetOf(params.fieldNames.asScala.toSet),"missing required parameters")
-    xstream.execution.InferenceResult(Map("result"->xstream.execution.StreamDescriptor(Set("records"),Set("arrow"),certainty="unknown")),
-      Vector(xstream.execution.InferenceDiagnostic("warning","spark_dynamic_schema","Spark output schema requires execution")))
+  private val number = "[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+  private val field = "[A-Za-z_][A-Za-z0-9_]{0,99}"
+  private val numeric = Set("longitude","latitude","maxValue","minValue","flagValue","qualityControlMarkerValue",
+    "multiple","para_H","equipmentHeightDifference","time_interval","partitionNum","mdv_num")
+  private val comparison = s"$field\\s*(?:<=|>=|<>|!=|=|<|>)\\s*$number"
+
+  private def validated(params:JsonNode):Map[String,Any]={
+    require(params.isObject && params.fieldNames.asScala.toSet==required,"missing or unexpected parameters")
+    params.fields.asScala.map { entry =>
+      val key=entry.getKey
+      val value=entry.getValue
+      require(value.isTextual,"parameter must be a string: "+key)
+      val text=value.asText
+      require(text.length<=2048,"parameter is too long: "+key)
+      if (key=="additionalCondition")
+        require(text.isEmpty || text.matches(s"(?i)$comparison(?:\\s+(?:AND|OR)\\s+$comparison)*"),"expected numeric column comparisons")
+      else if (key=="statisticalType") require(Set("stddev","variance")(text),"expected stddev or variance")
+      else if (numeric(key)) {
+        val parts=text.split(",",-1).map(_.trim)
+        require((parts.length==1 || key=="equipmentHeightDifference") &&
+          parts.forall(p=>p.matches(number) && p.toDouble.isFinite),"expected finite numeric value: "+key)
+        if (key=="partitionNum") require(text.toInt>=1 && text.toInt<=8,"partitionNum must be between 1 and 8")
+        if (key=="mdv_num") require(text.toInt>=1 && text.toInt<=365,"mdv_num must be between 1 and 365")
+      } else require(text.split(",",-1).forall(_.trim.matches(field)),"expected column identifiers: "+key)
+      key->text
+    }.toMap
   }
 
-  override def previewOutputs(inputs:Map[String,xstream.execution.StreamDescriptor],params:JsonNode,limits:xstream.execution.PreviewLimits):Map[String,xstream.execution.OutputSample]=
-    throw new IllegalArgumentException("This Spark adapter cannot safely preview arbitrary upstream EcoFlow programs")
+  final def inferOutputs(inputs:Map[String,StreamDescriptor],params:JsonNode):InferenceResult={
+    require(inputs.keySet==ports.keySet,"unexpected input ports")
+    validated(params)
+    InferenceResult(Map("result"->StreamDescriptor(Set("records"),Set("arrow"),certainty="unknown")),
+      Vector(InferenceDiagnostic("warning","spark_dynamic_schema","Spark output schema requires execution")))
+  }
+
+  override def previewOutputs(inputs:Map[String,StreamDescriptor],params:JsonNode,limits:PreviewLimits):Map[String,OutputSample]=
+    Map.empty
 
   def process(ctx:OperatorContext):Unit={
     require(ctx.inputNames.toSet==ports.keySet,"unexpected input ports")
-    require(ctx.params.fieldNames.asScala.toSet==required,"missing or unexpected parameters")
+    val p=validated(ctx.params)
     val stop=Class.forName(className).getDeclaredConstructor().newInstance().asInstanceOf[ConfigurableStop]
-    val p=ctx.params.fields.asScala.map { e=>
-      val v=e.getValue
-      val value:Any=if(e.getKey=="flagValue" && className.endsWith("ReichsteinCheck")){
-        require(v.isIntegralNumber && v.canConvertToInt,"flagValue must be an integer");Integer.valueOf(v.asInt)
-      }else if(e.getKey=="percentFlux"){
-        require(v.isNumber,"percentFlux must be numeric");v.asDouble
-      }else {require(v.isTextual,"parameter must be a string: "+e.getKey);v.asText}
-      e.getKey->value
-    }.toMap
     stop.setProperties(p)
-    p.get("percentFlux").foreach(x=>require(x.toString.toDouble>0 && x.toString.toDouble<=1,"percentFlux must be in (0,1]"))
     if(className.contains("StorageItemPM_")){
       val heights=p("equipmentHeightDifference").toString.split(",").map(_.trim.toDouble)
       require(heights.length==7 && heights.forall(x=>x.isFinite && x>=0),"seven finite nonnegative layer heights required")

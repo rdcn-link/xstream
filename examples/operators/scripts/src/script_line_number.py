@@ -1,5 +1,6 @@
 """Prefix UTF-8 lines with consecutive numbers; preserve line endings."""
 from script_support import parameters, lines, infer, preview
+from script_transforms import number_lines
 from xstream_operator import run_operator
 
 
@@ -16,11 +17,8 @@ def validate(params):
 def process(ctx):
     p = validate(ctx.params)
     out = ctx.bytes_output('result', 'text')
-    number = p.get('start', 1)
-    for line in lines(ctx.input('source')):
-        out.write((str(number) + p.get('separator', '\t')).encode('utf-8'))
-        out.write(line.encode('utf-8'))
-        number += 1
+    for chunk in number_lines(lines(ctx.input('source')), p.get('start', 1), p.get('separator', '\t')):
+        out.write(chunk.encode('utf-8'))
 
 
 def infer_outputs(inputs, params):

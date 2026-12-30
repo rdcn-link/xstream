@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the reviewable source archive shared by the four submission definitions."""
+"""Create the reviewable source archive shared by the submission definitions."""
 from pathlib import Path
 import zipfile
 

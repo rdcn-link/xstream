@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "distinct_operators": 200,
+  "distinct_operators": 208,
   "operators": [
     {
       "operator": "galaxy_change_case@1.0",
@@ -4332,6 +4332,182 @@
           "path": "tools/emboss_5/emboss_pepwheel.xml"
         },
         "scope": "Exactly one standard20-residue FASTA sequence,1..36 residues. Fixed400x400 SVG, first residue at right, later residues advance clockwise by angle; repeated angles use inward ring offsets. Numeric geometry and validated residue labels only, no scripts; no native custom shape markup.",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "galaxy_concatenate_text@1.0",
+      "artifact_sha256": "68911c14f96d42293cf1abefed53c8e6cbfcb66033ca50e5b5307c159d00fde7",
+      "source_sha256": "253a88b0f384f70afc95dcb7ded83b7566d8c1a687745f3f7246b422de01d7c5",
+      "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+      "status": "passed",
+      "artifact_tests": {
+        "operator": "galaxy_concatenate_text@1.0",
+        "artifact_sha256": "68911c14f96d42293cf1abefed53c8e6cbfcb66033ca50e5b5307c159d00fde7",
+        "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+        "execution_cases": 1,
+        "inference_preview_cases": 1,
+        "invalid_parameter_cases": 2,
+        "encoding_cases": 1,
+        "upstream": {
+          "repository": "https://github.com/bgruening/galaxytools",
+          "path": "tools/text_processing/text_processing/cat.xml"
+        },
+        "scope": "Exactly two inputs of the same logical format, source then reference. Normalizes line endings to LF and terminates the last line. Each input is limited to 8 MiB.",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "galaxy_filter_tabular@1.0",
+      "artifact_sha256": "1839f518fae71c478c9910886c9486f0d4fe7a8ef55b1e7427e7700b2cf9c49f",
+      "source_sha256": "971bd00db742c7d1f721c599c3f324c44a92fbe8b263f7ede60fb7b59b53ef86",
+      "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+      "status": "passed",
+      "artifact_tests": {
+        "operator": "galaxy_filter_tabular@1.0",
+        "artifact_sha256": "1839f518fae71c478c9910886c9486f0d4fe7a8ef55b1e7427e7700b2cf9c49f",
+        "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+        "execution_cases": 1,
+        "inference_preview_cases": 1,
+        "invalid_parameter_cases": 2,
+        "encoding_cases": 1,
+        "upstream": {
+          "repository": "https://github.com/galaxyproject/tools-iuc",
+          "path": "tools/query_tabular/filter_tabular.xml"
+        },
+        "scope": "UTF-8 TSV. Supports the upstream skip, comment removal, ordered column selection, and append line number filters. Line numbers count retained rows. No executable expressions or regular-expression filters.",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "galaxy_table_compute@1.0",
+      "artifact_sha256": "f55089ea5f88736ec5b3094298f1c6e0674224c00abf2185ea6c79f6e0aa5e68",
+      "source_sha256": "bc18daedf45523638ff7a56fde5e79f192702bf58223bb275b69dd5eff4f729e",
+      "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+      "status": "passed",
+      "artifact_tests": {
+        "operator": "galaxy_table_compute@1.0",
+        "artifact_sha256": "f55089ea5f88736ec5b3094298f1c6e0674224c00abf2185ea6c79f6e0aa5e68",
+        "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+        "execution_cases": 1,
+        "inference_preview_cases": 1,
+        "invalid_parameter_cases": 2,
+        "encoding_cases": 1,
+        "upstream": {
+          "repository": "https://github.com/galaxyproject/tools-iuc",
+          "path": "tools/table_compute/table_compute.xml"
+        },
+        "scope": "UTF-8 TSV with an optional first-row header. Replaces one column with six-decimal output. Only the six upstream unary functions are available. Rejects invalid domains and overflow.",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "galaxy_summary_statistics@1.0",
+      "artifact_sha256": "14b4f007120768c326a898f46c7eb96103233e7f6046aee189aec6f632f9f9b9",
+      "source_sha256": "cd817613e0eee05e3c7a9f6d69556e3808ec6be9111fbf893cebe4f0251bef93",
+      "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+      "status": "passed",
+      "artifact_tests": {
+        "operator": "galaxy_summary_statistics@1.0",
+        "artifact_sha256": "14b4f007120768c326a898f46c7eb96103233e7f6046aee189aec6f632f9f9b9",
+        "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+        "execution_cases": 1,
+        "inference_preview_cases": 1,
+        "invalid_parameter_cases": 2,
+        "encoding_cases": 1,
+        "upstream": {
+          "repository": "https://github.com/bgruening/galaxytools",
+          "path": "tools/rpy_statistics_collection/gsummary.xml"
+        },
+        "scope": "Supports plain one-based column selection. Skips empty values, NA and comment rows. Computes sample standard deviation and R type-7 quartiles from up to 100000 finite observations. No R expressions.",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "galaxy_table_to_geojson@1.0",
+      "artifact_sha256": "0c7a81b859dd17b0f51a584af6f2539c0c5c3122e02d6181203c221ae2857279",
+      "source_sha256": "d5ff6a98f2e0db3e88ed19485867098eff2a9ec0c08d05a727c317b9c18d1235",
+      "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+      "status": "passed",
+      "artifact_tests": {
+        "operator": "galaxy_table_to_geojson@1.0",
+        "artifact_sha256": "0c7a81b859dd17b0f51a584af6f2539c0c5c3122e02d6181203c221ae2857279",
+        "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+        "execution_cases": 1,
+        "inference_preview_cases": 1,
+        "invalid_parameter_cases": 2,
+        "encoding_cases": 1,
+        "upstream": {
+          "repository": "https://github.com/galaxyproject/tools-iuc",
+          "path": "tools/geopandas/table2geojson.xml"
+        },
+        "scope": "UTF-8 TSV with at most 128 columns. Input coordinates must already be WGS 84. Writes one FeatureCollection with longitude first and other fields as string properties.",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "galaxy_jq_path@1.0",
+      "artifact_sha256": "c20c6b2c85b766c214b9660b63966e1d5452039aa15793266d540915d12d448e",
+      "source_sha256": "b5f293d46f82405b54f9fda69a3787c37d5976e9da2f28449542d5e2dfb1b9d7",
+      "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+      "status": "passed",
+      "artifact_tests": {
+        "operator": "galaxy_jq_path@1.0",
+        "artifact_sha256": "c20c6b2c85b766c214b9660b63966e1d5452039aa15793266d540915d12d448e",
+        "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+        "execution_cases": 1,
+        "inference_preview_cases": 1,
+        "invalid_parameter_cases": 2,
+        "encoding_cases": 1,
+        "upstream": {
+          "repository": "https://github.com/galaxyproject/tools-iuc",
+          "path": "tools/jq/jq.xml"
+        },
+        "scope": "One complete JSON value per nonblank UTF-8 input line. Supports the jq field/index projection subset via RFC 6901 JSON Pointer. Outputs compact JSON and null for missing paths. Does not evaluate jq programs.",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "galaxy_interval_weighted_average@1.0",
+      "artifact_sha256": "1b1e2a9981657912411fb3843a019d40a60599d95a40bc345f61234e2ff30ec0",
+      "source_sha256": "eba6061637f162ea4b4945878089832ef4d8df2229f30b1b62c2855d92a6580e",
+      "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+      "status": "passed",
+      "artifact_tests": {
+        "operator": "galaxy_interval_weighted_average@1.0",
+        "artifact_sha256": "1b1e2a9981657912411fb3843a019d40a60599d95a40bc345f61234e2ff30ec0",
+        "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+        "execution_cases": 1,
+        "inference_preview_cases": 1,
+        "invalid_parameter_cases": 2,
+        "encoding_cases": 1,
+        "upstream": {
+          "repository": "https://github.com/galaxyproject/tools-devteam",
+          "path": "tools/weightedaverage/WeightedAverage.xml"
+        },
+        "scope": "BED3 source and tabular reference with BED3 coordinates and a numeric value. Uses half-open overlaps, including overlapping reference rows independently. Outputs four decimals or NA.",
+        "status": "passed"
+      }
+    },
+    {
+      "operator": "galaxy_draw_stacked_barplot@1.0",
+      "artifact_sha256": "fcdb157d421161c172a7bca52e30e4bbd2dd1d349aff78df07d51178250b7088",
+      "source_sha256": "8ae1a44b4541c75834501138b6889a3a6b52917fc5d84413d311c7ed3dfb2ab4",
+      "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+      "status": "passed",
+      "artifact_tests": {
+        "operator": "galaxy_draw_stacked_barplot@1.0",
+        "artifact_sha256": "fcdb157d421161c172a7bca52e30e4bbd2dd1d349aff78df07d51178250b7088",
+        "runtime": "sha256:f3fd46d2feb94e722833c1ff0943aa2f182cfa3f615887d546e33de657465c44",
+        "execution_cases": 1,
+        "inference_preview_cases": 1,
+        "invalid_parameter_cases": 2,
+        "encoding_cases": 1,
+        "upstream": {
+          "repository": "https://github.com/galaxyproject/tools-devteam",
+          "path": "tools/draw_stacked_barplots/draw_stacked_barplots.xml"
+        },
+        "scope": "Tab-separated header and category rows. Up to 24 criteria and 24 categories, with nonnegative values. Emits a self-contained SVG instead of the upstream PDF.",
         "status": "passed"
       }
     }

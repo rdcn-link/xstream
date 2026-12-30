@@ -33,3 +33,9 @@ The current local helper scripts invoke Docker through `sudo -n -u cnic -g docke
 The current adapter disables adaptive queries and automatic broadcast joins, limits RPC/shuffle threads, and reduces EC partitions from twenty to two to lower container thread pressure. See the [port review](../review.md) for corrections and unported items. Reichstein uses the Python implementation in the parent directory and is not built with this Spark builder.
 
 The repository accepts source only. Local builds in these examples are for development verification; use the [source submission and review workflow](../../../../docs/operator-submission.md) for public publication.
+
+## Shared published runtime
+
+The repository runtime `piflow-ecoflow-spark@1.0` adds the current XStream execution API, JVM operator SDK, operator contract, data core, Scala compiler and the upstream least-squares helper to the Spark base using `RepositoryRuntime.Dockerfile`. Place those JARs in the build context's `lib/` directory. Preserve the base's Spark distribution and supply its local image identity as `SPARK_BASE`. Save the resulting image as a gzip-compressed Docker archive and pass it with its image identity to `register_runtime.py`. The compiler and execution runtime share the archive. Source packages build through the repository and use the runtime's libraries.
+
+The adapter accepts simple column identifiers and typed numeric strings. The optional threshold condition accepts column-to-number comparisons combined with `AND` or `OR`. The Designer can show the declared records output, with the concrete output schema available when the Spark step runs.

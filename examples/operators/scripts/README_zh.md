@@ -2,13 +2,13 @@
 
 [English](README.md)
 
-四个纯 Python 脚本算子，不调用外部命令，不依赖额外的第三方应用库。通过共享 XStream SDK 实现 `process`、`infer_outputs` 和 `preview_outputs`。Python 解释器、Arrow 与 SDK 由 `python-arrow@2.0` 提供；源码的 `pyproject.toml` 声明 `dependencies = []`。Python 依赖提供器生成锁定环境，与使用相同 Runtime 和依赖锁的其他算子共享。
+三个文本与 JSONL 算子以 `type: script` 提交，使用 Python 执行器。`src/script_transforms.py` 的转换函数仅用 Python 标准库。入口适配代码使用 XStream SDK 处理流传输、结构推导和有界预览。Records 转 JSONL 示例直接读取 Arrow 记录批次，使用 `type: sdk`。三个脚本算子使用 `python-arrow@2.1`，records 示例使用 `python-arrow@2.0`，均无需额外依赖。
 
 这些算子具有独立名称，共用一个小型代码包，无需修改核心注册表或服务器。分类由管理员指定，不由开发者声明。包内不包含 SDK、Python 解释器或 Arrow 库。仓库编译生成字节码 ZIP，不需要原生二进制程序或 Shell 解释器。
 
 ## 算子列表
 
-所有算子的输入端口为 `source`，输出端口为 `result`，版本均为 `1.0`。
+所有算子的输入端口为 `source`，输出端口为 `result`。三个脚本算子的版本为 `1.1`，records 示例的版本为 `1.0`。
 
 | 算子 | 输入 → 输出 | 参数 | 行为 |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Records 编码保留 JSON 可表达的嵌套结构和 null。日期与时间转�
 
 ## 示例
 
-`workflow.yaml` 在 records 读取步骤后串联四个脚本：
+`workflow.yaml` 在 records 读取步骤后串联四个算子：
 
 ```mermaid
 flowchart LR
@@ -64,6 +64,6 @@ xstream-operator submit examples/operators/scripts/text_replace.yaml \
   --url http://localhost:8820 --token-file /path/to/publisher.token
 ```
 
-同样逐个提交 `line_number.yaml`、`jsonl_project.yaml` 和 `records_to_jsonl.yaml`。源码归档包含四个脚本、共享辅助模块和依赖声明。只有经管理员审核的版本才会公开下载。向其他仓库发布前，应选择包含相同 SDK、且 Python/Arrow 版本兼容的已注册 Runtime。
+以同样方式提交 `line_number.yaml` 和 `jsonl_project.yaml`。在新的仓库上也可用相同命令提交 SDK 示例 `records_to_jsonl.yaml`。源码归档包含算子入口、共享辅助模块和依赖声明。只有经管理员审核的版本才会公开下载。向其他仓库发布前，应选择包含相同 SDK、且 Python/Arrow 版本兼容的已注册 Runtime。
 
 测试覆盖真实 SDK 流输入输出、UTF-8 与任意块边界、增量读取、非法 JSON、有界行、结构化值、参数校验、结构推导及输出样例。同一测试也可在依赖环境内验证仓库编译出的 ZIP：设置 `SCRIPT_CODE=/path/to/operator.zip`，用该环境的 Python 运行 `test.py`，即可加载包内代码而非工作区源码。

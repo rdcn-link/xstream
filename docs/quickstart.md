@@ -7,8 +7,8 @@ Start here to read a local JSONL file as a record stream. No data server or oper
 Use JDK 17 and sbt 1.10.x. Run from the repository root:
 
 ```bash
-git clone https://github.com/rdcn-link/xstream-codex.git
-cd xstream-codex
+git clone https://github.com/rdcn-link/xstream.git
+cd xstream
 scripts/bootstrap-local.sh
 (cd xstream-engine && sbt stage)
 ```

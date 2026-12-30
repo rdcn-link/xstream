@@ -7,8 +7,8 @@
 使用 JDK 17 和 sbt 1.10.x。在仓库根目录执行：
 
 ```bash
-git clone https://github.com/rdcn-link/xstream-codex.git
-cd xstream-codex
+git clone https://github.com/rdcn-link/xstream.git
+cd xstream
 scripts/bootstrap-local.sh
 (cd xstream-engine && sbt stage)
 ```

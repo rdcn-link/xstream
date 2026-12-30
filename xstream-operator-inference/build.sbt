@@ -1,10 +1,11 @@
 name := "xstream-operator-inference"
-organization := "io.github.rdcn-link"
+organization := "cn.conodata"
 version := "0.1.0-SNAPSHOT"
 scalaVersion := "2.13.16"
 lazy val operatorContract = RootProject(file("../xstream-operator-sdk/contract"))
 dependsOn(operatorContract)
-libraryDependencies += "io.github.rdcn-link" %% "xstream-execution-api" % "0.1.0-SNAPSHOT"
+lazy val executionApi = RootProject(file("../xstream-execution-api"))
+dependsOn(executionApi)
 libraryDependencies ++= Seq(
   "com.github.docker-java" % "docker-java-core" % "3.4.1",
   "com.github.docker-java" % "docker-java-transport-httpclient5" % "3.4.1",

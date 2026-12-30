@@ -26,6 +26,7 @@
 - [执行策略、整 Job 重跑与结果提交](execution-policy_zh.md)
 - [算子同进程合并执行](operator-fusion_zh.md)
 - [XStream 执行引擎](xstream_zh.md)
+- [导入 JVM 依赖](maven-dependencies_zh.md)
 - [执行历史 API](execution-history_zh.md)
 
 ## 开发指南 · 算子开发

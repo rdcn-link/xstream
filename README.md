@@ -2,7 +2,7 @@
 
 <img src="assets/xstream-logo.svg" alt="XStream" width="96">
 
-[中文](README_zh.md) · [Official website](https://xstream.conox.cn/)
+[中文](README_zh.md) · [Official website](https://xstream.conodata.cn/)
 
 XStream provides Dataset management and Job execution through a Scala data SDK, an embeddable streaming engine and a browser-based visual designer. Steps consume and produce streams; intermediate data need not be saved as files. Explicit execution policies enable whole-Job recovery when required.
 
@@ -27,13 +27,15 @@ XStream executes every Job step locally. Remote `item_source` URIs provide data 
 
 Run [your first Job](docs/quickstart.md), then use the [documentation index](docs/README.md) for data management, operator development and embedding APIs.
 
+To use XStream from another JVM project, see [sbt, Maven and Gradle dependencies](docs/maven-dependencies.md).
+
 ## Build
 
 Use JDK 17 and sbt 1.10.x. Building requires only this checkout, without DACP source or DACP artifacts. The bootstrap script publishes XStream development artifacts to the local repository in dependency order.
 
 ```bash
-git clone git@github.com:rdcn-link/xstream-codex.git
-cd xstream-codex
+git clone git@github.com:rdcn-link/xstream.git
+cd xstream
 scripts/bootstrap-local.sh
 sbt test
 (cd xstream-engine && sbt stage)

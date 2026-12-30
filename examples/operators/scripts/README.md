@@ -2,13 +2,13 @@
 
 [中文](README_zh.md)
 
-Four pure Python script operators, with no external command invocation or third-party application dependencies. They implement `process`, `infer_outputs` and `preview_outputs` using the shared XStream SDK. The Python interpreter, Arrow and SDK are supplied by `python-arrow@2.0`; source `pyproject.toml` declares `dependencies = []`. The Python dependency provider produces a locked environment shared with other operators using the same Runtime and lock.
+The three text and JSONL operators are submitted as `type: script` with the Python executor. Their transformation functions in `src/script_transforms.py` use the Python standard library. Thin entrypoints use the XStream SDK for stream transport, inference and bounded previews. The records-to-JSONL example uses `type: sdk` because it reads Arrow record batches directly. The three script operators use `python-arrow@2.1`. The records example uses `python-arrow@2.0`. Neither requires extra dependencies.
 
 These are independent named operators backed by a small shared code bundle. No core registry or server changes are needed. Administrator-assigned categories are not declared by developers. Packages contain no SDK, Python interpreter or Arrow library. Repository compilation creates bytecode ZIPs; no native binary or shell interpreter is required.
 
 ## Operators
 
-All operators have input `source` and output `result`, version `1.0`.
+All operators have input `source` and output `result`. The three script definitions are version `1.1`, and the records example is version `1.0`.
 
 | Operator | Input → output | Parameters | Behavior |
 |---|---|---|---|
@@ -25,7 +25,7 @@ The processing code creates no files and does not materialize intermediate resul
 
 ## Example
 
-`workflow.yaml` connects all four scripts after a records read:
+`workflow.yaml` connects all four operators after a records read:
 
 ```mermaid
 flowchart LR
@@ -64,6 +64,6 @@ xstream-operator submit examples/operators/scripts/text_replace.yaml \
   --url http://localhost:8820 --token-file /path/to/publisher.token
 ```
 
-Submit `line_number.yaml`, `jsonl_project.yaml` and `records_to_jsonl.yaml` in the same way, one at a time. The source archive includes the four scripts, their shared helper and dependency declaration. Only administrator-approved versions become publicly downloadable. Before publishing to another repository, choose a registered Runtime containing the same SDK and compatible Python/Arrow versions.
+Submit `line_number.yaml` and `jsonl_project.yaml` in the same way. On a fresh repository the same command can submit the SDK example `records_to_jsonl.yaml`. The source archive includes the entrypoints, shared helpers and dependency declaration. Only administrator-approved versions become publicly downloadable. Before publishing to another repository, choose a registered Runtime containing the same SDK and compatible Python/Arrow versions.
 
 Tests exercise real SDK stream input/output, UTF-8 and arbitrary chunk boundaries, incremental consumption, invalid JSON, bounded lines, structured values, parameter validation, inference and output samples. The same test can verify a repository-built ZIP inside its environment: set `SCRIPT_CODE=/path/to/operator.zip` and run `test.py` using that environment's Python. This path selects packaged code instead of checkout sources.

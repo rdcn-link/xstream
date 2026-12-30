@@ -1,6 +1,6 @@
 # Dataset providers
 
-A Dataset is a logical namespace. Providers decide how to construct it; clients continue to use public paths, `list`, `open`, and `count`. The implementation is in [DatasetPublication.scala](https://github.com/rdcn-link/xstream-codex/blob/main/xstream-data/xstream-data-files/src/main/scala/xstream/data/files/DatasetPublication.scala).
+A Dataset is a logical namespace. Providers decide how to construct it; clients continue to use public paths, `list`, `open`, and `count`. The implementation is in [DatasetPublication.scala](https://github.com/rdcn-link/xstream/blob/main/xstream-data/xstream-data-files/src/main/scala/xstream/data/files/DatasetPublication.scala).
 
 ## Built-in providers
 
@@ -81,7 +81,7 @@ Native providers can implement streams directly, so MongoDB need not be modeled 
 
 Dataset providers, [container readers](format-handlers.md#container-readers), and [format handlers](format-handlers.md) have separate responsibilities: constructing a namespace, browsing embedded containers, and interpreting data content. `mixed` and `sqldb` reuse `NamespaceAdapter`; the directory provider constructs scoped namespaces as filesystem paths are discovered. Step outputs are transient streams and do not enter the dataset namespace.
 
-`DatasetContext` supplies batch settings, generic source settings and the current PluginEnvironment, and `createDataset` for composing installed providers, without exposing server implementation classes. Native backends can implement access directly. The server closes each request access handle; implement `PublishedDataset.close` to release provider-level resources at shutdown. Use [PluginChecks](https://github.com/rdcn-link/xstream-codex/blob/main/xstream-data/xstream-data-core/src/main/scala/xstream/data/PluginChecks.scala) in contributor tests, and the contributor example below.
+`DatasetContext` supplies batch settings, generic source settings and the current PluginEnvironment, and `createDataset` for composing installed providers, without exposing server implementation classes. Native backends can implement access directly. The server closes each request access handle; implement `PublishedDataset.close` to release provider-level resources at shutdown. Use [PluginChecks](https://github.com/rdcn-link/xstream/blob/main/xstream-data/xstream-data-core/src/main/scala/xstream/data/PluginChecks.scala) in contributor tests, and the contributor example below.
 
 ## Records scans
 
@@ -147,7 +147,7 @@ datasets:
 
 Clients read `/records` without receiving `source.file`. Plugins needing per-item mappings receive them through `items` by default, or can override `DatasetProvider.itemSettingsKey` to declare their own configuration key; parsed mappings are always available as `definition.items`. `source` can contain nested plugin-specific parameters; the plugin must validate types, required values, and unknown parameters.
 
-Directory providers use `reader_overrides`, SQLDB uses `tables`, and mixed uses `items`. Directory and SQLDB reject `items`. Native backends such as a future MongoDB provider can implement `PublishedDataset` and `DatasetAccess` directly for listing, metadata, counting, and streaming without mapping to files or SQL. See the [provider development guide](https://github.com/rdcn-link/xstream-codex/blob/main/docs/dataset-providers.md) for interfaces, cancellation, and resource cleanup requirements. MongoDB is not implemented yet.
+Directory providers use `reader_overrides`, SQLDB uses `tables`, and mixed uses `items`. Directory and SQLDB reject `items`. Native backends such as a future MongoDB provider can implement `PublishedDataset` and `DatasetAccess` directly for listing, metadata, counting, and streaming without mapping to files or SQL. See the [provider development guide](https://github.com/rdcn-link/xstream/blob/main/docs/dataset-providers.md) for interfaces, cancellation, and resource cleanup requirements. MongoDB is not implemented yet.
 
 For built-in reader options, container limits and publication metadata, see the [file format and container reference](file-formats.md).
 

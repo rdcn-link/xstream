@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Generate the reviewed adapters' contracts, examples and runnable input fixtures."""
-import json,yaml
+import argparse,json,yaml
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 specs=json.loads((ROOT/'extra-specs.json').read_text())
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('operators',nargs='*',help='Regenerate selected operators, or all when omitted.')
+selected=parser.parse_args().operators or list(specs)
+assert not set(selected)-specs.keys(),'Unknown Galaxy operator'
 DESCRIPTIONS={
 'start':'First line number.','increment':'Positive increment between numbered lines.','width':'Minimum number-label width.','style':'Line-number alignment: ln left, rn right or rz zero-filled.',
 'column':'One-based selected field, or zero for a whole-line key where allowed.','numeric':'Compare keys as finite decimal/scientific numbers.','reverse':'Use descending key order.','ignore_case':'Compare without case differences.','header':'Header line count, or new header label for label-column operators.',
@@ -20,19 +24,21 @@ DESCRIPTIONS={
 'strand':'Search forward, reverse-complement, or both strands.','genome_size':'Estimated genome size for NG50, or zero to omit NG50.','motifs':'Literal DNA motifs, each written as sequence or name=sequence.','windows':'Number of adjacent windows considered on each side of the indel.'}
 sequence={'reverse_complement','translate','codon_count','base_distribution','find_subsequences','fasta_stats','colorspace_to_fasta'}
 genomic={'split_paired_reads','pileup_interval','divide_pg_snp','vcf_to_pgsnp','motif_flank_counts'}
-for name,s in specs.items():
+for name in selected:
+ s=specs[name]
  docs={}
  for key,prop in s['parameters']['properties'].items():
   desc=prop.get("description",DESCRIPTIONS.get(key,key.replace("_"," ").capitalize()+"."));prop['description']=desc
   docs[key]={'description':desc,'help':desc+' '+s['scope'],'example':s['params'].get(key,prop['default'])}
  source='context:/galaxy/extended/'+name+'.txt'
- job={'name':s['description'],'steps':[{'id':'read','operator':'item_source@1.0','inputs':{},'params':{'uri':source,'view':'bytes'}},{'id':'process','operator':s['name']+'@1.0','inputs':{'source':'read'},'params':s['params']}],'outputs':{'result':'process'}}
+ job={'name':s['description'],'steps':[{'id':'read','operator':'item_source@1.0','inputs':{},'params':{'uri':source,'view':'bytes'}},{'id':'process','operator':s['name']+'@'+s['version'],'inputs':{'source':'read'},'params':s['params']}]}
  extra_inputs=s['fixture'].get('inputs',{})
  for port,value in extra_inputs.items():
   read_id='read_'+port
   job['steps'].insert(1,{'id':read_id,'operator':'item_source@1.0','inputs':{},'params':{'uri':'context:/galaxy/extended/'+name+'-'+port+'.txt','view':'bytes'}})
   job['steps'][-1]['inputs'][port]=read_id
   (ROOT/'data/extended'/f'{name}-{port}.txt').write_text(value)
+ job['steps'].append({'id':'client_sink','operator':'client_sink@1.0','inputs':{'result':'process'}})
  s['inputs']={port:{'representations':['bytes'],'formats':[]} for port in ['source',*extra_inputs]}
  s['documentation']={'inputs':{port:'UTF-8 bytes stream. '+s['scope'] for port in s['inputs']},'outputs':{'result':s['description']+' '+s['scope']},'parameters':docs,'example_job':yaml.safe_dump(job,sort_keys=False,allow_unicode=True)}
  s['icon']={'path':'M4 3h12l4 4v14H4zM8 11h8M8 15h8m-8 4h5'}

@@ -17,6 +17,6 @@ Build the runner, Designer and libraries with the commands below.
 | `xstream-engine` | Embedded execution and `xstream-runner` |
 | `xstream-designer` | Visual authoring and previews |
 
-Use JDK 17 and sbt 1.10.x. Run `scripts/bootstrap-local.sh` to publish development dependencies, then `sbt test`. Stage applications with `(cd xstream-engine && sbt stage)` and `(cd xstream-designer && sbt stage)`. Artifacts use organization `io.github.rdcn-link` and version `0.1.0-SNAPSHOT`.
+Use JDK 17 and sbt 1.10.x. Run `scripts/bootstrap-local.sh` to publish development dependencies, then `sbt test`. Stage applications with `(cd xstream-engine && sbt stage)` and `(cd xstream-designer && sbt stage)`. Artifacts use organization `cn.conodata` and version `0.1.0-SNAPSHOT`.
 
 Data contract tests live in `xstream-data/xstream-data-tests`. Designer browser tests in `scripts/test-designer-*.py` require Playwright and Chromium. Run `python3 scripts/check-doc-translations.py` to check translation pairs. Third-party format dependencies belong to plugins; see [plugin development](plugins.md).

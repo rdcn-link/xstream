@@ -2,7 +2,7 @@
 
 <img src="assets/xstream-logo.svg" alt="XStream" width="96">
 
-[English](README.md) · [官方网站](https://xstream.conox.cn/)
+[English](README.md) · [官方网站](https://xstream.conodata.cn/)
 
 XStream 提供 Dataset 管理与 Job 执行，包含 Scala 数据 SDK、可嵌入的流式引擎和浏览器图形设计器。步骤消费和生成数据流，中间数据无需保存为文件；失败恢复采用完整 Job 重跑，最终结果通过 Sink 生命周期提交。
 
@@ -25,13 +25,15 @@ XStream 在本地执行 Job 的每个步骤。远程 `item_source` URI 为本地
 
 先运行[第一个 Job](docs/quickstart_zh.md)，再按[文档目录](docs/README_zh.md)查找数据管理、算子开发和嵌入 API。
 
+在其他 JVM 项目中使用 XStream，参见 [sbt、Maven 和 Gradle 依赖配置](docs/maven-dependencies_zh.md)。
+
 ## 构建
 
 使用 JDK 17 和 sbt 1.10.x。构建只需要本仓库，不需要 DACP 源码或 DACP 制品。初始化脚本按依赖顺序将 XStream 开发制品发布到本机仓库。
 
 ```bash
-git clone git@github.com:rdcn-link/xstream-codex.git
-cd xstream-codex
+git clone git@github.com:rdcn-link/xstream.git
+cd xstream
 scripts/bootstrap-local.sh
 sbt test
 (cd xstream-engine && sbt stage)

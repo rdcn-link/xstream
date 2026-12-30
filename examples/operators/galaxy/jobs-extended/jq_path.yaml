@@ -1,0 +1,17 @@
+name: Project a JSON field or array element from each input record.
+steps:
+- id: read
+  operator: item_source@1.0
+  inputs: {}
+  params:
+    uri: context:/galaxy/extended/jq_path.txt
+    view: bytes
+- id: process
+  operator: galaxy_jq_path@1.0
+  inputs:
+    source: read
+  params: {}
+- id: client_sink
+  operator: client_sink@1.0
+  inputs:
+    result: process

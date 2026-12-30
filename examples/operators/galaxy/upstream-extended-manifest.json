@@ -50,7 +50,11 @@
       "tools/count_gff_features/test-data/count_gff_features_out2.txt": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25",
       "tools/table_annovar/replace_NA.py": "0b630823ddd6527f7054399c7b4dc160375694ee32b033aa0884d9003a46f5c5",
       "tools/correlation/cor.py": "3181587f4f49312c65d0586cec690f68a50d281720b830a444be913abd01282f",
-      "tools/categorize_elements_satisfying_criteria/categorize_elements_satisfying_criteria.pl": "ade8d0ceaf7fe05301a23301c12844f1aa66ed7022e8be79c2c9ed40627272d8"
+      "tools/categorize_elements_satisfying_criteria/categorize_elements_satisfying_criteria.pl": "ade8d0ceaf7fe05301a23301c12844f1aa66ed7022e8be79c2c9ed40627272d8",
+      "tools/weightedaverage/WeightedAverage.xml": "5af1a5183fe6b16235a24e7e53b7c7934ded891ccb48b11b59729b94941f8697",
+      "tools/weightedaverage/WeightedAverage.py": "5182b978fc1a47280aea847b323edf83fb64daa99faac7a580e1fce4be8a4a24",
+      "tools/draw_stacked_barplots/draw_stacked_barplots.xml": "38441447ed6235a9192142ea4b099cc374244884b38a3ea213aaf3a335fa07a5",
+      "tools/draw_stacked_barplots/draw_stacked_barplots.pl": "5f33fd1f70166a73457dff69327a8ecc4a49ef50b4b636f46d25235d3f265ffa"
     }
   },
   "community": {
@@ -229,7 +233,9 @@
       "tools/statistics/statistical_hypothesis_testing.py": "a1f5e7837c0b271725c2dcb651a4bc5cc13248201a8f72638bb4ab3eca2da796",
       "tools/statistics/macros.xml": "826e57a93ab435f53a79003b7be0637b3c0546c9bec3ac5528dc971e971cbc02",
       "tools/text_processing/join_files_on_column_fuzzy/join_files_on_column_fuzzy.xml": "03657ff618f11fcceed2284b5612d952c2dbc803cbeaf5105ce17d10632879bf",
-      "tools/text_processing/join_files_on_column_fuzzy/join_files_on_column_fuzzy.py": "04f95788c2e68e5fa59d5c687d02103939cb9c3117f58ebe0192d33b122133c3"
+      "tools/text_processing/join_files_on_column_fuzzy/join_files_on_column_fuzzy.py": "04f95788c2e68e5fa59d5c687d02103939cb9c3117f58ebe0192d33b122133c3",
+      "tools/rpy_statistics_collection/gsummary.xml": "6bc67e6a01a53c97ea40e5473c3eddad05ed95c1d84ed185cf9610f83fca4e35",
+      "tools/rpy_statistics_collection/gsummary.py": "c05899e7872f7a9f674b5d931ac009b5e82db3d062ccfa6cfd98eec1f964b2c8"
     }
   },
   "iuc": {
@@ -459,7 +465,17 @@
       "tools/emboss_5/emboss_format_corrector.py": "9cfb4a10f4dfacac9b0b3dc7ddaa4909e23988d1e9ec7b268dc32cb154edf84a",
       "tools/emboss_5/emboss_tranalign.xml": "04273d0631cfd3fdc999e0b37f35a28c2901591582b75213479215123dec394f",
       "tools/emboss_5/emboss_octanol.xml": "8cceeffab8fd44e0b9972c66aed224cec733dffca6c780688d81cc2a48acbb62",
-      "tools/emboss_5/emboss_pepwheel.xml": "ff2e95c2f4ac966ede9112a6ec0ef005532605dda8d0e75fe35853c9b6397425"
+      "tools/emboss_5/emboss_pepwheel.xml": "ff2e95c2f4ac966ede9112a6ec0ef005532605dda8d0e75fe35853c9b6397425",
+      "tools/query_tabular/filter_tabular.xml": "e90cecbf198c3d17194fbb6764c9de4edc3f45ee25a41e7b7997d34a9372d928",
+      "tools/query_tabular/filter_tabular.py": "a054d5917d9d11882f225402a7d6df00d759be0d6fcf825b5634434604b5a845",
+      "tools/query_tabular/filters.py": "04fd94f7500d4d5cbb146f559d32539135408d34baaa1139b330cdcad0b0e77e",
+      "tools/query_tabular/LICENSE": "0f54acd17a3b9ba16c310ebd0e817a48abf252438303ffde6d79aad152c80cc4",
+      "tools/table_compute/table_compute.xml": "ac6e40eb826b392be85a60731aaea467fa2ed6a5806d4b0ae2100c17ec835993",
+      "tools/table_compute/allowed_functions.xml": "8fc18d24db08bc8c36aea8555ebdd1edaa93b8bd863709c69a7187370e738c84",
+      "tools/table_compute/scripts/table_compute.py": "6e04fae88faf6c4629465f417f67bc9b6b760e5bf61dabc9f6bc209fb424548b",
+      "tools/geopandas/table2geojson.xml": "001b11025b03cd5cde4fd475d7a1e252238e32cbac052a38d513f4fd489006f9",
+      "tools/jq/jq.xml": "bf14befae102552b5ba7f8c91c9ba7fbb1a05225f793790bea985cd162d78e75",
+      "tools/jq/macros.xml": "2f414b7678b4f3492db3fc375963a2583acf439c6b31c79c40c33230c6aa3845"
     }
   }
 }

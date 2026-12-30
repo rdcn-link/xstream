@@ -30,7 +30,7 @@ META-INF/services/xstream.data.DataCatalogProvider
 example.FolderCatalogProvider
 ```
 
-编译时以 `Provided` 方式依赖与宿主版本匹配的 `io.github.rdcn-link %% xstream-data-core`，Scala 版本也需要匹配。将插件 JAR 及其私有依赖安装到 `plugin_directory` 或宿主 classpath，不重复放入宿主 API JAR。目录后端还需要 `xstream-data-files`。重启后发现插件，无需修改中央注册表或客户端。
+编译时以 `Provided` 方式依赖与宿主版本匹配的 `cn.conodata %% xstream-data-core`，Scala 版本也需要匹配。将插件 JAR 及其私有依赖安装到 `plugin_directory` 或宿主 classpath，不重复放入宿主 API JAR。目录后端还需要 `xstream-data-files`。重启后发现插件，无需修改中央注册表或客户端。
 
 ## 完整提供者示例
 

@@ -1,0 +1,171 @@
+name: RAG data transformation with citations
+operators:
+  parse:
+    type: sdk
+    role: transform
+    runtime: rag_python
+    description: Parse documents.
+    program: {path: ./rag.py}
+    inputs: {source: {representations: [bytes], formats: []}}
+    outputs: {result: {view: records}}
+    parameters:
+      type: object
+      properties:
+        stage: {type: string, enum: [parse]}
+      required: [stage]
+      additionalProperties: false
+  clean:
+    type: sdk
+    role: transform
+    runtime: rag_python
+    description: Clean and structure.
+    program: {path: ./rag.py}
+    inputs: {source: {representations: [records], formats: []}}
+    outputs: {result: {view: records}}
+    parameters:
+      type: object
+      properties:
+        stage: {type: string, enum: [clean]}
+      required: [stage]
+      additionalProperties: false
+  chunk:
+    type: sdk
+    role: transform
+    runtime: rag_python
+    description: Split with overlap.
+    program: {path: ./rag.py}
+    inputs: {source: {representations: [records], formats: []}}
+    outputs: {result: {view: records}}
+    parameters:
+      type: object
+      properties:
+        stage: {type: string, enum: [chunk]}
+        chunk_size: {type: integer, minimum: 64, maximum: 800}
+        overlap: {type: integer, minimum: 0, maximum: 400}
+      required: [stage, chunk_size, overlap]
+      additionalProperties: false
+  index:
+    type: sdk
+    role: transform
+    runtime: rag_python
+    description: Build a lexical index.
+    program: {path: ./rag.py}
+    inputs: {source: {representations: [records], formats: []}}
+    outputs: {result: {view: records}}
+    parameters:
+      type: object
+      properties:
+        stage: {type: string, enum: [index]}
+      required: [stage]
+      additionalProperties: false
+  retrieve:
+    type: sdk
+    role: transform
+    runtime: rag_python
+    description: Retrieve and rerank.
+    program: {path: ./rag.py}
+    inputs: {source: {representations: [records], formats: []}}
+    outputs: {result: {view: records}}
+    parameters:
+      type: object
+      properties:
+        stage: {type: string, enum: [retrieve]}
+        question: {type: string, minLength: 1, maxLength: 500}
+        top_k: {type: integer, minimum: 1, maximum: 8}
+      required: [stage, question, top_k]
+      additionalProperties: false
+  context:
+    type: sdk
+    role: transform
+    runtime: rag_python
+    description: Assemble context.
+    program: {path: ./rag.py}
+    inputs: {source: {representations: [records], formats: []}}
+    outputs: {result: {view: bytes}}
+    parameters:
+      type: object
+      properties:
+        stage: {type: string, enum: [context]}
+        question: {type: string, minLength: 1, maxLength: 500}
+      required: [stage, question]
+      additionalProperties: false
+  generate:
+    type: sdk
+    role: transform
+    runtime: rag_python
+    description: Generate an answer.
+    program: {path: ./rag.py}
+    inputs: {source: {representations: [bytes], formats: []}}
+    outputs: {result: {view: bytes}}
+    parameters:
+      type: object
+      properties:
+        stage: {type: string, enum: [generate]}
+        mode: {type: string, enum: [extractive, local_model]}
+      required: [stage, mode]
+      additionalProperties: false
+  cite:
+    type: sdk
+    role: transform
+    runtime: rag_python
+    description: Validate and attach citations.
+    program: {path: ./rag.py}
+    inputs: {source: {representations: [bytes], formats: []}}
+    outputs: {result: {view: bytes}}
+    parameters:
+      type: object
+      properties:
+        stage: {type: string, enum: [cite]}
+      required: [stage]
+      additionalProperties: false
+steps:
+  - id: read
+    title: Read the raw corpus
+    operator: item_source@1.0
+    inputs: {}
+    params: {uri: $CORPUS_URI, view: bytes}
+  - id: parse
+    title: Parse documents
+    operator: {inline: parse}
+    inputs: {source: "read:result"}
+    params: {stage: parse}
+  - id: clean
+    title: Clean and structure
+    operator: {inline: clean}
+    inputs: {source: "parse:result"}
+    params: {stage: clean}
+  - id: chunk
+    title: Split with overlap
+    operator: {inline: chunk}
+    inputs: {source: "clean:result"}
+    params: {stage: chunk, chunk_size: $CHUNK_SIZE, overlap: $OVERLAP}
+  - id: index
+    title: Build a lexical index
+    operator: {inline: index}
+    inputs: {source: "chunk:result"}
+    params: {stage: index}
+  - id: retrieve
+    title: Retrieve and rerank
+    operator: {inline: retrieve}
+    inputs: {source: "index:result"}
+    params: {stage: retrieve, question: $QUESTION, top_k: $TOP_K}
+  - id: context
+    title: Assemble context
+    operator: {inline: context}
+    inputs: {source: "retrieve:result"}
+    params: {stage: context, question: $QUESTION}
+  - id: generate
+    title: Generate an answer
+    operator: {inline: generate}
+    inputs: {source: "context:result"}
+    params: {stage: generate, mode: $GENERATION}
+  - id: cite
+    title: Validate and attach citations
+    operator: {inline: cite}
+    inputs: {source: "generate:result"}
+    params: {stage: cite}
+  - id: receive
+    title: Return the cited answer
+    operator: client_sink@1.0
+    inputs: {result: "cite:result"}
+    params: {}
